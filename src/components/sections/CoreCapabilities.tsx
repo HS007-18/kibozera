@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, MouseEvent } from "react";
-import Link from "next/link";
 import Reveal from "../ui/Reveal";
 
 interface Capability {
@@ -10,162 +9,89 @@ interface Capability {
   category: string;
   title: string;
   description: string;
+  tools: string[];
   deliverables: string[];
   accentColor: string;
 }
 
 const capabilities: Capability[] = [
   {
-    id: "ai-automation",
-    icon: "rocket_launch",
-    category: "INTELLIGENCE",
-    title: "AI Automation",
-    description: "Streamline complex workflows with adaptive AI systems that learn from your data and continuously improve over time.",
-    deliverables: [
-      "Workflow mapping & bottleneck analysis",
-      "Trigger-based automation pipelines",
-      "Adaptive learning & self-optimization",
-      "Real-time monitoring dashboards",
-    ],
-    accentColor: "#b8c3ff",
-  },
-  {
     id: "ai-agents",
-    icon: "support_agent",
-    category: "AUTONOMY",
-    title: "AI Agents",
-    description: "Deploy autonomous digital workers capable of handling customer service, data ops, and complex multi-step reasoning 24/7.",
+    icon: "smart_toy",
+    category: "LOCAL AI & AGENTS",
+    title: "AI Agents & Local AI Infrastructure",
+    description:
+      "Custom autonomous AI agents and private, local-first LLM setups that run on-premise or dedicated hardware for complete data privacy and zero per-token API bills.",
+    tools: ["Ollama", "vLLM", "Python", "FastAPI", "Docker"],
     deliverables: [
-      "24/7 autonomous task execution",
-      "Multi-step reasoning & decision making",
-      "CRM & support system integration",
-      "Escalation handling & human handoff",
-    ],
-    accentColor: "#d0bcff",
-  },
-  {
-    id: "business-process-automation",
-    icon: "settings_suggest",
-    category: "AUTOMATION",
-    title: "Business Process Automation",
-    description: "Eliminate bottlenecks and manual overhead with intelligent RPA, document automation, and integrated software workflows.",
-    deliverables: [
-      "Robotic Process Automation (RPA)",
-      "Document parsing & data extraction",
-      "Approval workflow orchestration",
-      "Cross-system data synchronization",
-    ],
-    accentColor: "#ffb59b",
-  },
-  {
-    id: "custom-ai-solutions",
-    icon: "architecture",
-    category: "ENGINEERING",
-    title: "Custom AI Solutions",
-    description: "Bespoke model training, RAG systems, and deployment pipelines tailored precisely to your unique enterprise requirements.",
-    deliverables: [
-      "LLM fine-tuning on proprietary data",
-      "Retrieval-Augmented Generation (RAG)",
-      "Custom training pipelines",
-      "Model evaluation & deployment",
+      "Private local LLM setup & inference optimization",
+      "Autonomous task-executing agents with tool access",
+      "On-premise hardware evaluation & deployment",
+      "Zero-data-leakage architecture with local logging",
     ],
     accentColor: "#b8c3ff",
   },
   {
-    id: "data-intelligence",
+    id: "rag-systems",
     icon: "database",
-    category: "ANALYTICS",
-    title: "Data Intelligence",
-    description: "Uncover hidden opportunities through advanced machine learning, predictive analytics, and interactive business dashboards.",
+    category: "RAG & FINE-TUNING",
+    title: "RAG Systems & Model Training",
+    description:
+      "Domain-specific Retrieval-Augmented Generation pipelines and custom model training or fine-tuning trained on your company's documents, databases, and operational data.",
+    tools: ["PostgreSQL (pgvector)", "Pinecone", "PyTorch", "Python"],
     deliverables: [
-      "ML-powered forecasting models",
-      "Interactive analytics dashboards",
-      "Anomaly detection & alerting",
-      "Data pipeline architecture",
+      "Document ingestion, chunking & semantic search",
+      "Fine-tuned models for domain terminology",
+      "Evaluation suites testing retrieval accuracy",
+      "Production inference API with versioned knowledge stores",
     ],
     accentColor: "#d0bcff",
   },
   {
-    id: "ai-integration",
-    icon: "join_inner",
-    category: "CONNECTIVITY",
-    title: "AI Integration",
-    description: "Seamlessly connect legacy systems with the latest AI frameworks, APIs, and cloud platforms with zero disruption.",
+    id: "workflow-automation",
+    icon: "schema",
+    category: "WORKFLOW AUTOMATION",
+    title: "Workflow, WhatsApp & Browser Automation",
+    description:
+      "Practical workflow automations connecting your systems using self-hosted OpenWA for WhatsApp, Playwright for browser interactions, and Zapier for webhook pipelines.",
+    tools: ["OpenWA (WhatsApp)", "Playwright", "Zapier", "n8n", "Python"],
     deliverables: [
-      "Legacy system modernization",
-      "REST / GraphQL API mesh",
-      "Real-time data sync & webhooks",
-      "Third-party AI platform connectors",
+      "Self-hosted OpenWA WhatsApp automation servers",
+      "Headless Playwright scripts for web portals & data entry",
+      "Zapier & webhook sync pipelines connecting your tools",
+      "Automated failure recovery & operational audit logs",
     ],
     accentColor: "#ffb59b",
-  },
-  {
-    id: "uiux-web-design",
-    icon: "palette",
-    category: "DESIGN",
-    title: "UI/UX & Web Design",
-    description: "Crafting modern, intuitive, and responsive interfaces that captivate users, elevate brand identity, and drive conversions.",
-    deliverables: [
-      "Design systems & component libraries",
-      "Responsive web application builds",
-      "Conversion rate optimization (CRO)",
-      "Brand identity & motion design",
-    ],
-    accentColor: "#b8c3ff",
   },
   {
     id: "ai-chatbots",
-    icon: "chat",
-    category: "COMMUNICATION",
-    title: "AI Chatbots & Virtual Assistants",
-    description: "Intelligent conversational agents that handle customer queries, lead qualification, and internal helpdesks — trained on your business knowledge.",
+    icon: "forum",
+    category: "AI SUPPORT",
+    title: "AI Support Chatbots",
+    description:
+      "Custom web and WhatsApp support chatbots connected directly to your documentation and product catalog, handling customer queries with accurate, cited answers.",
+    tools: ["OpenWA", "Next.js", "FastAPI", "Vector Search", "Claude / OpenAI"],
     deliverables: [
-      "Custom-trained chatbot on your data",
-      "Multi-channel deployment (web, WhatsApp, Slack)",
-      "Lead capture & qualification flows",
-      "Seamless live agent handoff",
-    ],
-    accentColor: "#d0bcff",
-  },
-  {
-    id: "ai-marketing-automation",
-    icon: "trending_up",
-    category: "GROWTH",
-    title: "AI-Powered Marketing Automation",
-    description: "Leverage AI to personalise campaigns at scale, automate email sequences, and make data-driven decisions that maximise ROI.",
-    deliverables: [
-      "Hyper-personalised email & SMS campaigns",
-      "AI-driven content generation pipelines",
-      "Audience segmentation & targeting",
-      "Campaign performance analytics",
-    ],
-    accentColor: "#ffb59b",
-  },
-  {
-    id: "computer-vision",
-    icon: "visibility",
-    category: "VISION",
-    title: "Computer Vision Solutions",
-    description: "Automate visual inspection, object detection, and image analysis tasks using deep learning models trained for your use case.",
-    deliverables: [
-      "Defect & anomaly detection systems",
-      "Real-time object & face recognition",
-      "Document & receipt OCR pipelines",
-      "Video analytics & surveillance AI",
+      "Embeddable web chat widget customized to your UI",
+      "24/7 WhatsApp customer support bot integration",
+      "Grounded answers sourced strictly from your knowledge base",
+      "Clean escalation and human operator handoff",
     ],
     accentColor: "#b8c3ff",
   },
   {
-    id: "cloud-ai-infrastructure",
-    icon: "cloud_sync",
-    category: "INFRASTRUCTURE",
-    title: "Cloud AI Infrastructure",
-    description: "Design, deploy, and manage scalable AI infrastructure on AWS, GCP, or Azure — so your models run fast, reliably, and cost-efficiently.",
+    id: "website-design-hosting",
+    icon: "web",
+    category: "WEB ENGINEERING",
+    title: "Website Design & Hosting",
+    description:
+      "Clean, fast websites designed, hosted, and wired directly into your AI chatbots, lead capture forms, and automation workflows.",
+    tools: ["Next.js", "React 19", "Tailwind CSS", "Docker", "Cloud Hosting"],
     deliverables: [
-      "Cloud architecture design & setup",
-      "Model serving & API deployment",
-      "Auto-scaling & cost optimisation",
-      "CI/CD pipelines for AI models",
+      "Responsive, clean developer-designed web interface",
+      "Server-side rendering (SSR) and Technical SEO setup",
+      "Integrated contact forms & AI chatbot embeds",
+      "Production deployment, SSL certificates & ongoing hosting",
     ],
     accentColor: "#d0bcff",
   },
@@ -180,90 +106,94 @@ function ServiceCard({ cap, idx }: { cap: Capability; idx: number }) {
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const cx = rect.width / 2;
-    const cy = rect.height / 2;
-    const rotX = ((cy - y) / cy) * 10;
-    const rotY = ((x - cx) / cx) * 10;
-    card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
     card.style.setProperty("--x", `${x}px`);
     card.style.setProperty("--y", `${y}px`);
   };
 
-  const handleMouseLeave = () => {
-    const card = cardRef.current;
-    if (!card) return;
-    card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)";
-  };
-
   return (
-    <Reveal delay={idx * 80} direction="up" className="h-full">
+    <Reveal delay={idx * 60} direction="up" className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
       <div
         id={cap.id}
         ref={cardRef}
         onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="glass-card group relative rounded-2xl p-6 flex flex-col gap-3 cursor-default select-none"
+        className="glass-card group relative rounded-2xl p-6 flex flex-col justify-between h-full select-none"
       >
-        {/* Mouse-following spotlight glow */}
+        {/* Subtle hover spotlight */}
         <div className="card-spotlight" />
 
-        {/* Top accent line — fades in on hover */}
+        {/* Top accent line */}
         <div
-          className="absolute top-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-          style={{ background: `linear-gradient(90deg, transparent, ${cap.accentColor}60, transparent)` }}
+          className="absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          style={{ background: `linear-gradient(90deg, transparent, ${cap.accentColor}, transparent)` }}
         />
 
-        {/* Category badge */}
-        <div className="relative z-10">
-          <span
-            className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-widest border"
-            style={{
-              color: cap.accentColor,
-              borderColor: `${cap.accentColor}30`,
-              background: `${cap.accentColor}10`,
-            }}
-          >
-            {cap.category}
-          </span>
-        </div>
-
-        {/* Icon + Title */}
-        <div className="relative z-10 flex items-start gap-3">
-          <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
-            style={{ background: `${cap.accentColor}12`, border: `1px solid ${cap.accentColor}25` }}
-          >
-            <span className="material-symbols-outlined text-2xl" style={{ color: cap.accentColor }}>
-              {cap.icon}
+        <div className="relative z-10 flex flex-col gap-3">
+          {/* Category badge */}
+          <div>
+            <span
+              className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold tracking-widest border"
+              style={{
+                color: cap.accentColor,
+                borderColor: `${cap.accentColor}30`,
+                background: `${cap.accentColor}10`,
+              }}
+            >
+              {cap.category}
             </span>
           </div>
-          <h3 className="font-headline-md text-lg font-bold text-white leading-tight mt-1">{cap.title}</h3>
+
+          {/* Icon + Title */}
+          <div className="flex items-start gap-3 mt-1">
+            <div
+              className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+              style={{ background: `${cap.accentColor}12`, border: `1px solid ${cap.accentColor}25` }}
+            >
+              <span className="material-symbols-outlined text-2xl" style={{ color: cap.accentColor }}>
+                {cap.icon}
+              </span>
+            </div>
+            <h3 className="font-headline-md text-lg font-bold text-white leading-snug">{cap.title}</h3>
+          </div>
+
+          {/* Description */}
+          <p className="text-on-surface-variant text-sm leading-relaxed mt-1">
+            {cap.description}
+          </p>
+
+          {/* Tools Used */}
+          <div className="pt-2">
+            <p className="text-[10px] uppercase tracking-wider text-on-surface-variant/70 font-label-sm mb-1.5 font-semibold">
+              Tools &amp; Stack
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {cap.tools.map((tool) => (
+                <span
+                  key={tool}
+                  className="px-2 py-0.5 rounded text-xs bg-white/5 border border-white/10 text-on-surface"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Description — always visible */}
-        <p className="relative z-10 text-on-surface-variant text-sm leading-relaxed">
-          {cap.description}
-        </p>
-
-        {/* Deliverables — smoothly expand on hover using CSS grid trick */}
-        <div className="relative z-10 grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-in-out">
-          <div className="overflow-hidden">
-            <div className="h-px bg-white/5 mt-1 mb-3" />
-            <p className="text-[10px] uppercase tracking-widest text-on-surface-variant/40 font-label-sm mb-2">
-              What you get
-            </p>
-            <ul className="space-y-1.5 pb-1">
-              {cap.deliverables.map((d, i) => (
-                <li key={i} className="flex items-start gap-2 text-xs text-on-surface-variant/80">
-                  <span
-                    className="mt-1.5 w-1 h-1 rounded-full flex-shrink-0"
-                    style={{ background: cap.accentColor }}
-                  />
-                  {d}
-                </li>
-              ))}
-            </ul>
-          </div>
+        {/* Deliverables */}
+        <div className="relative z-10 mt-5 pt-4 border-t border-white/8">
+          <p className="text-[10px] uppercase tracking-wider text-on-surface-variant/70 font-label-sm mb-2 font-semibold">
+            Key Deliverables
+          </p>
+          <ul className="space-y-1.5">
+            {cap.deliverables.map((d, i) => (
+              <li key={i} className="flex items-start gap-2 text-xs text-on-surface-variant">
+                <span
+                  className="mt-1.5 w-1 h-1 rounded-full flex-shrink-0"
+                  style={{ background: cap.accentColor }}
+                />
+                <span>{d}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </Reveal>
@@ -271,47 +201,36 @@ function ServiceCard({ cap, idx }: { cap: Capability; idx: number }) {
 }
 
 interface CoreCapabilitiesProps {
-  limit?: number;
   showTitle?: boolean;
 }
 
-export default function CoreCapabilities({ limit, showTitle = true }: CoreCapabilitiesProps) {
-  const displayed = limit ? capabilities.slice(0, limit) : capabilities;
-
+export default function CoreCapabilities({ showTitle = true }: CoreCapabilitiesProps) {
   return (
-    <section className="py-16 md:py-24 relative z-10">
+    <section className="py-14 md:py-20 relative z-10" id="services-list">
       <div className="max-w-container-max mx-auto px-5 md:px-margin-desktop">
         {showTitle && (
           <Reveal>
-            <div className="text-center mb-12 md:mb-16">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-4">
+            <div className="text-center mb-10 md:mb-14">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-3">
                 WHAT WE BUILD
               </div>
-              <h2 className="font-headline-md text-headline-md mb-4 text-white">Kibozera&apos;s Core AI Capabilities &amp; Solutions</h2>
-              <div className="h-1 w-20 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-4" />
-              <p className="text-on-surface-variant text-sm max-w-xl mx-auto leading-relaxed">
-                Eleven specialised disciplines. One mission: transform how your business operates.
+              <h2 className="font-headline-md text-2xl md:text-4xl font-bold text-white mb-3">
+                Our 5 Engineering Disciplines
+              </h2>
+              <div className="h-0.5 w-16 bg-primary/40 mx-auto rounded-full mb-3" />
+              <p className="text-on-surface-variant text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+                Focused systems engineered for reliability, lower operating costs, and clean integration into your business.
               </p>
             </div>
           </Reveal>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {displayed.map((cap, idx) => (
-            <ServiceCard key={cap.title} cap={cap} idx={idx} />
+        {/* Balanced layout: 3 on top, 2 centered below */}
+        <div className="flex flex-wrap justify-center gap-6">
+          {capabilities.map((cap, idx) => (
+            <ServiceCard key={cap.id} cap={cap} idx={idx} />
           ))}
         </div>
-
-        {limit && limit < capabilities.length && (
-          <Reveal delay={400} direction="up" className="text-center mt-12">
-            <Link href="/services">
-              <button className="inline-flex items-center gap-2 px-7 py-3.5 border border-primary/30 hover:border-primary text-primary hover:bg-primary/5 rounded-xl font-bold transition-all cursor-pointer text-sm">
-                <span>Explore All Services</span>
-                <span className="material-symbols-outlined text-base">arrow_forward</span>
-              </button>
-            </Link>
-          </Reveal>
-        )}
       </div>
     </section>
   );

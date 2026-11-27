@@ -19,14 +19,24 @@ export default function Reveal({
   const elementRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Check if user prefers reduced motion
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          observer.unobserve(entry.target); // Trigger only once
+          observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.1 }
+      {
+        threshold: 0.05,
+        rootMargin: "0px 0px -40px 0px",
+      }
     );
 
     const currentElement = elementRef.current;
@@ -44,13 +54,13 @@ export default function Reveal({
   const getDirectionClass = () => {
     switch (direction) {
       case "up":
-        return "translate-y-8";
+        return "translate-y-4";
       case "down":
-        return "-translate-y-8";
+        return "-translate-y-4";
       case "left":
-        return "translate-x-8";
+        return "translate-x-4";
       case "right":
-        return "-translate-x-8";
+        return "-translate-x-4";
       case "none":
       default:
         return "";
@@ -61,10 +71,10 @@ export default function Reveal({
     <div
       ref={elementRef}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-1000 cubic-bezier(0.16, 1, 0.3, 1) ${
+      className={`transition-all duration-400 ease-out ${
         isVisible
-          ? "opacity-100 translate-x-0 translate-y-0 filter-none"
-          : `opacity-0 ${getDirectionClass()} blur-sm`
+          ? "opacity-100 translate-x-0 translate-y-0"
+          : `opacity-0 ${getDirectionClass()}`
       } ${className}`}
     >
       {children}

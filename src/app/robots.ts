@@ -4,39 +4,38 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        // All bots: index everything except API routes
+        // General search & indexing bots: allow all public routes, disallow API
         userAgent: "*",
-        allow: ["/", "/about", "/services", "/contact"],
-        disallow: ["/api/", "/_next/", "/static/"],
+        allow: ["/", "/about", "/services", "/contact", "/guides", "/privacy", "/terms"],
+        disallow: ["/api/"],
       },
       {
-        // Googlebot: allow all, explicitly disallow API
         userAgent: "Googlebot",
         allow: "/",
         disallow: "/api/",
       },
       {
-        // Bingbot
         userAgent: "Bingbot",
         allow: "/",
         disallow: "/api/",
       },
       {
-        // Block AI training scrapers that don't respect content rights
-        userAgent: "GPTBot",
-        disallow: "/",
+        // OpenAI Search & Answer Engine
+        userAgent: "OAI-SearchBot",
+        allow: "/",
+        disallow: "/api/",
       },
       {
-        userAgent: "Google-Extended",
-        disallow: "/",
+        // Perplexity AI search crawler
+        userAgent: "PerplexityBot",
+        allow: "/",
+        disallow: "/api/",
       },
       {
-        userAgent: "CCBot",
-        disallow: "/",
-      },
-      {
-        userAgent: "anthropic-ai",
-        disallow: "/",
+        // Anthropic Claude search bot
+        userAgent: "ClaudeBot",
+        allow: "/",
+        disallow: "/api/",
       },
     ],
     sitemap: "https://www.kibozera.com/sitemap.xml",

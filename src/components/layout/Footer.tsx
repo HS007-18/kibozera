@@ -8,18 +8,21 @@ export default function Footer() {
     {
       label: "Services",
       links: [
-        { name: "AI Automation", href: "/services#ai-automation" },
-        { name: "AI Agents", href: "/services#ai-agents" },
-        { name: "Business Process Automation", href: "/services#business-process-automation" },
-        { name: "Custom AI Solutions", href: "/services#custom-ai-solutions" },
-        { name: "UI/UX & Web Design", href: "/services#uiux-web-design" },
+        { name: "AI Agents & Local AI Infrastructure", href: "/services#ai-agents" },
+        { name: "RAG Systems & Model Training", href: "/services#rag-systems" },
+        { name: "Workflow, WhatsApp & Browser Automation", href: "/services#workflow-automation" },
+        { name: "AI Support Chatbots", href: "/services#ai-chatbots" },
+        { name: "Website Design & Hosting", href: "/services#website-design-hosting" },
       ],
     },
     {
       label: "Company",
       links: [
         { name: "About Kibozera", href: "/about" },
-        { name: "Contact Us", href: "/contact" },
+        { name: "Contact", href: "/contact" },
+        { name: "Guides & Docs", href: "/guides" },
+        { name: "Privacy Policy", href: "/privacy" },
+        { name: "Terms of Service", href: "/terms" },
       ],
     },
   ];
@@ -51,13 +54,12 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full bg-surface-container-lowest border-t border-white/5 mt-auto" aria-label="Kibozera site footer">
+    <footer className="w-full bg-[#0c0e12] border-t border-white/10 mt-auto" aria-label="Kibozera site footer">
       <div className="max-w-container-max mx-auto px-5 md:px-margin-desktop py-12 md:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand col */}
           <div className="sm:col-span-2 lg:col-span-2">
-            <div className="flex items-center gap-3 mb-5">
+            <div className="flex items-center gap-3 mb-4">
               <Image
                 src="/kz.png"
                 alt="Kibozera Logo"
@@ -65,14 +67,23 @@ export default function Footer() {
                 height={32}
                 className="h-8 w-8 object-contain rounded-md border border-white/10"
               />
-              <span className="text-headline-md font-headline-md font-bold text-primary">Kibozera</span>
+              <span className="text-xl font-bold font-headline-md text-primary">Kibozera</span>
             </div>
-            <p className="text-on-surface-variant text-sm mb-3 max-w-xs leading-relaxed">
-              Kibozera — India&apos;s AI automation company. We engineer intelligent AI agents, workflow automation, RPA, and custom AI solutions that help businesses scale faster.
+            <p className="text-on-surface-variant text-sm mb-3 max-w-sm leading-relaxed">
+              An independent AI and automation engineering studio. We build private local AI setups, custom agents, workflow automations, and fast websites for businesses worldwide.
             </p>
-            <p className="text-on-surface-variant/50 text-xs mb-6">
-              📍 Tiruppur, Tamil Nadu, India &nbsp;|&nbsp; Serving clients worldwide
-            </p>
+            <div className="flex flex-col gap-1.5 text-xs text-on-surface-variant mb-6">
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-sm text-primary">location_on</span>
+                <span>Tiruppur, Tamil Nadu, India · Serving worldwide</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-sm text-primary">mail</span>
+                <a href="mailto:kibozera.services@gmail.com" className="text-white hover:text-primary transition-colors underline-offset-2 hover:underline">
+                  kibozera.services@gmail.com
+                </a>
+              </div>
+            </div>
 
             {/* Socials */}
             <div className="flex items-center gap-3">
@@ -83,7 +94,7 @@ export default function Footer() {
                   target={s.href.startsWith("http") ? "_blank" : undefined}
                   rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   aria-label={s.label}
-                  className="w-10 h-10 rounded-xl border border-white/10 bg-white/3 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all duration-300"
+                  className="w-9 h-9 rounded-lg border border-white/10 bg-white/[0.02] flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-all duration-200"
                 >
                   {s.icon}
                 </a>
@@ -91,33 +102,48 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Nav groups */}
-          {navGroups.map((group) => (
-            <div key={group.label}>
-              <h3 className="font-bold mb-5 text-white text-sm tracking-wide">{group.label}</h3>
-              <ul className="space-y-3">
-                {group.links.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="text-on-surface-variant text-sm hover:text-primary transition-colors duration-200"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {/* Services nav */}
+          <div className="lg:col-span-2">
+            <h3 className="font-bold mb-4 text-white text-sm tracking-wide">Engineering Disciplines</h3>
+            <ul className="space-y-2.5">
+              {navGroups[0].links.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    className="text-on-surface-variant text-xs md:text-sm hover:text-white transition-colors duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company nav */}
+          <div>
+            <h3 className="font-bold mb-4 text-white text-sm tracking-wide">Company &amp; Legal</h3>
+            <ul className="space-y-2.5">
+              {navGroups[1].links.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    className="text-on-surface-variant text-xs md:text-sm hover:text-white transition-colors duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 md:mt-14 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-on-surface-variant text-xs opacity-50 text-center sm:text-left">
-            © {currentYear} Kibozera AI Automation. Tiruppur, Tamil Nadu, India. All rights reserved.
+        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant">
+          <p className="text-center sm:text-left">
+            © {currentYear} Kibozera. All rights reserved. Registered in Tiruppur, Tamil Nadu, India.
           </p>
-          <p className="text-on-surface-variant text-xs opacity-40">
-            AI Automation · AI Agents · RPA · Custom AI Solutions
+          <p className="text-center sm:text-right">
+            AI Agents · Local AI · RAG · OpenWA · Playwright · Web Engineering
           </p>
         </div>
       </div>

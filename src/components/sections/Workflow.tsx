@@ -13,66 +13,65 @@ const steps: Step[] = [
     num: 1,
     icon: "hearing",
     tag: "DISCOVERY",
-    title: "Listen & Analyze",
+    title: "Listen & Audit",
     description:
-      "We study your workflows, map every manual process, and pinpoint the best areas to automate.",
+      "We inspect your daily manual workflows, review existing software tools, and identify the exact bottlenecks worth automating.",
   },
   {
     num: 2,
-    icon: "architecture",
+    icon: "schema",
     tag: "ARCHITECTURE",
-    title: "Design",
+    title: "System Design",
     description:
-      "We create a clear blueprint of the AI systems, models, and integrations needed for your stack.",
+      "We design the technical architecture—choosing between local inference or APIs, selecting automation triggers, and scoping data privacy.",
   },
   {
     num: 3,
     icon: "code",
     tag: "ENGINEERING",
-    title: "Develop",
+    title: "Build & Test",
     description:
-      "We build your custom AI agents and automation pipelines with regular prototype checks.",
+      "We implement modular agents, Playwright scrapers, WhatsApp handlers, and API integrations with rigorous edge-case testing.",
   },
   {
     num: 4,
-    icon: "rocket_launch",
+    icon: "deployed_code",
     tag: "DEPLOYMENT",
-    title: "Deploy & Monitor",
+    title: "Deploy & Handover",
     description:
-      "We roll out secure systems and monitor performance to ensure long-term efficiency.",
+      "We deploy to your server or cloud, establish failure alerting, document system maintenance, and hand over complete ownership.",
   },
 ];
 
 export default function Workflow() {
   return (
-    <section className="py-16 md:py-24 relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
-
+    <section className="py-14 md:py-20 relative overflow-hidden bg-[#050608]">
       <div className="max-w-container-max mx-auto px-5 md:px-margin-desktop relative z-10">
         <Reveal>
-          <div className="text-center mb-12 md:mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-4">
+          <div className="text-center mb-10 md:mb-14">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-3">
               OUR PROCESS
             </div>
-            <h2 className="font-headline-md text-headline-md text-white mb-4">The Path To Intelligence</h2>
-            <div className="h-1 w-20 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-4" />
-            <p className="text-on-surface-variant text-sm max-w-xl mx-auto leading-relaxed">
-              A structured, transparent approach that takes you from problem to production-ready AI system.
+            <h2 className="font-headline-md text-2xl md:text-4xl font-bold text-white mb-3">
+              How We Work
+            </h2>
+            <div className="h-0.5 w-16 bg-primary/40 mx-auto rounded-full mb-3" />
+            <p className="text-on-surface-variant text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+              A transparent, 4-step engineering process taking you from problem audit to reliable production systems.
             </p>
           </div>
         </Reveal>
 
-        {/* Steps grid */}
-        <div className="relative grid grid-cols-1 md:grid-cols-4 gap-6">
+        {/* Steps grid with equalized heights */}
+        <div className="relative grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch">
           {/* Connecting dashed line — desktop only */}
           <div className="hidden md:flex absolute top-9 left-0 w-full items-center pointer-events-none z-0 px-[calc(12.5%+22px)]">
             <div className="flex-1 border-t-2 border-dashed border-primary/20" />
           </div>
 
           {steps.map((step, idx) => (
-            <Reveal key={step.num} delay={idx * 150} direction="up">
-              <div className="relative z-10 flex flex-col items-start md:items-center gap-4 group">
+            <Reveal key={step.num} delay={idx * 100} direction="up" className="h-full">
+              <div className="relative z-10 flex flex-col items-start md:items-center gap-4 group h-full">
                 {/* Number circle */}
                 <div className="relative flex-shrink-0">
                   <div className="w-[44px] h-[44px] rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center group-hover:bg-primary/20 group-hover:border-primary/60 transition-all duration-300">
@@ -84,14 +83,13 @@ export default function Workflow() {
                   </div>
                 </div>
 
-                {/* Content card */}
-                <div className="w-full glass-card rounded-2xl p-5 md:p-6 flex flex-col gap-2 group-hover:border-primary/25 transition-colors duration-300">
-                  {/* Tag */}
-                  <span className="text-[9px] font-bold tracking-[0.2em] text-primary/60 uppercase">{step.tag}</span>
-                  {/* Title */}
-                  <h4 className="font-bold text-base md:text-lg text-white leading-tight">{step.title}</h4>
-                  {/* Description */}
-                  <p className="text-xs md:text-sm text-on-surface-variant leading-relaxed">{step.description}</p>
+                {/* Content card — equalized height */}
+                <div className="w-full glass-card rounded-2xl p-5 md:p-6 flex flex-col justify-between flex-1 group-hover:border-primary/25 transition-colors duration-300">
+                  <div className="flex flex-col gap-2">
+                    <span className="text-[9px] font-bold tracking-[0.2em] text-primary/70 uppercase font-mono">{step.tag}</span>
+                    <h3 className="font-bold text-base md:text-lg text-white leading-tight">{step.title}</h3>
+                    <p className="text-xs md:text-sm text-on-surface-variant leading-relaxed">{step.description}</p>
+                  </div>
                 </div>
 
                 {/* Mobile connector */}

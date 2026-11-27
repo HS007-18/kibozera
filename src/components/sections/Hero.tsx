@@ -3,9 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import GlowEffect from "../ui/GlowEffect";
-import ParticleGrid from "../ui/ParticleGrid";
-import Reveal from "../ui/Reveal";
 
 const FULL_HEADLINE = "We Listen Before We Automate";
 
@@ -15,7 +12,7 @@ export default function Hero() {
   const [done, setDone] = useState(true);
 
   useEffect(() => {
-    // Start typewriter after hydration — re-animate from empty to full
+    // Start typewriter after hydration
     setDisplayed("");
     setDone(false);
     setIsTyping(true);
@@ -30,103 +27,94 @@ export default function Hero() {
           setDone(true);
           setIsTyping(false);
         }
-      }, 65);
+      }, 55);
       return () => clearInterval(interval);
-    }, 300);
+    }, 200);
     return () => clearTimeout(startTimeout);
   }, []);
 
   return (
     <section
-      className="relative min-h-[90vh] md:min-h-[95vh] flex items-center overflow-hidden py-16 md:py-24 bg-[#050608]"
-      aria-label="Kibozera — AI Automation Company India"
+      className="relative flex items-center justify-center overflow-hidden py-10 md:py-16 bg-[#050608]"
+      aria-label="Kibozera — AI & Automation Studio"
     >
-      {/* Cover image background — decorative, preloaded via layout <link rel="preload"> */}
-      <div className="absolute inset-0 z-0" aria-hidden="true">
+      {/* Background image — preloaded via layout */}
+      <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
         <Image
           src="/kz.png"
           alt=""
           fill
           priority
           fetchPriority="high"
-          className="object-cover object-center opacity-[0.12]"
+          className="object-cover object-center opacity-[0.07]"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050608]/80 via-[#050608]/60 to-[#050608]/90" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050608]/70 via-transparent to-[#050608]/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050608]/90 via-[#050608]/70 to-[#050608]" />
       </div>
 
-      <GlowEffect />
-      <ParticleGrid />
+      <div className="max-w-4xl mx-auto px-5 md:px-margin-desktop flex flex-col items-center justify-center gap-4 w-full relative z-10 text-center">
+        {/* Live indicator badge */}
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary font-label-sm text-label-sm">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+          </span>
+          AI &amp; AUTOMATION STUDIO · TIRUPPUR, INDIA
+        </div>
 
-      <div className="max-w-4xl mx-auto px-5 md:px-margin-desktop flex flex-col items-center justify-center gap-4 md:gap-6 w-full relative z-10 text-center">
-
-        <Reveal delay={0} direction="up" className="flex justify-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-            </span>
-            KIBOZERA AI &amp; AUTOMATION
-          </div>
-        </Reveal>
-
-        {/* H1 — SSR-safe: full text is always in the DOM for Google crawling.
-            Typewriter runs client-side, never hides branded server content. */}
-        <div className="min-h-[100px] sm:min-h-[130px] md:min-h-[150px] flex items-center justify-center w-full my-4 md:my-6">
-          <h1 className="font-display-lg text-3xl sm:text-5xl md:text-[62px] font-bold leading-[1.15] text-white uppercase">
+        {/* H1 — SSR-safe: full text always in DOM for Google & LLM crawling */}
+        <div className="min-h-[64px] sm:min-h-[80px] md:min-h-[100px] flex items-center justify-center w-full my-2">
+          <h1 className="font-display-lg text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold leading-[1.15] text-white">
             {/* Semantic text for crawlers and screen readers */}
-            <span className="sr-only">Kibozera — Enterprise AI &amp; Workflow Automation Company India</span>
+            <span className="sr-only">Kibozera — AI Agents, Workflow Automation &amp; Web Studio</span>
             
             {/* Visual typewriter for human visitors */}
             <span aria-hidden="true">
               {displayed || FULL_HEADLINE}
               {!done && isTyping && (
-                <span className="inline-block animate-blink border-r-4 border-cyan-400 ml-0.5 h-[0.85em] align-middle" />
+                <span className="inline-block animate-blink border-r-4 border-primary ml-1 h-[0.85em] align-middle" />
               )}
             </span>
           </h1>
         </div>
 
-        <Reveal delay={200} direction="up" className="w-full flex justify-center">
-          <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed mt-2 sm:mt-4 text-base md:text-lg">
-            Kibozera is an AI automation company that engineers AI agents, workflow automation,
-            RPA, and custom AI systems — eliminating operational friction and scaling business
-            intelligence with precision architecture.
-          </p>
-        </Reveal>
+        {/* Value proposition — direct, plain English */}
+        <p className="font-body-md text-on-surface max-w-2xl leading-relaxed text-base md:text-lg">
+          We build custom AI agents, local-first model setups, practical WhatsApp &amp; browser automations, and fast websites for businesses worldwide.
+        </p>
 
-        <Reveal delay={350} direction="up" className="w-full flex justify-center">
-          <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 md:gap-4 mt-2 w-full px-4 sm:px-0">
-            <Link href="/contact">
-              <button className="w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-primary-container to-secondary-container text-white rounded-xl font-bold hover:scale-105 hover:shadow-[0_0_20px_rgba(45,91,255,0.4)] active:scale-95 transition-all cursor-pointer text-sm md:text-base">
-                Request Free AI Consultation
-              </button>
-            </Link>
-            <Link href="/services">
-              <button className="w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 border border-white/10 hover:border-white/30 rounded-xl font-bold transition-all bg-white/5 backdrop-blur-sm hover:scale-105 active:scale-95 cursor-pointer text-sm md:text-base">
-                View AI Automation Services
-              </button>
-            </Link>
-          </div>
-        </Reveal>
+        {/* CTAs using unified button system */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-3 w-full sm:w-auto">
+          <Link href="/contact" className="w-full sm:w-auto">
+            <button className="btn-primary w-full sm:w-auto text-sm md:text-base px-6 py-3">
+              <span>Start a Project</span>
+              <span className="material-symbols-outlined text-base">arrow_forward</span>
+            </button>
+          </Link>
+          <Link href="/services" className="w-full sm:w-auto">
+            <button className="btn-secondary w-full sm:w-auto text-sm md:text-base px-6 py-3">
+              Explore Our Services
+            </button>
+          </Link>
+        </div>
 
-        <Reveal delay={500} direction="up" className="w-full flex justify-center">
-          <div className="mt-8 pt-6 border-t border-white/5 flex flex-wrap justify-center gap-x-8 gap-y-3 text-xs tracking-wider uppercase text-on-surface-variant/60 font-label-sm w-full">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[16px] text-cyan-400" aria-hidden="true">lock</span>
-              Enterprise-grade AI automation
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[16px] text-cyan-400" aria-hidden="true">psychology</span>
-              Human-first AI engineering
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[16px] text-cyan-400" aria-hidden="true">token</span>
-              Secure, scalable, modular AI
-            </div>
+        {/* Trust strip — single clean row on desktop, wrapping cleanly on mobile */}
+        <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap justify-center gap-x-6 gap-y-2.5 text-xs text-on-surface-variant font-label-sm w-full">
+          <div className="flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">security</span>
+            <span>Private &amp; Local-First AI</span>
           </div>
-        </Reveal>
+          <span className="hidden sm:inline text-white/20">•</span>
+          <div className="flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">terminal</span>
+            <span>OpenWA &amp; Playwright Tooling</span>
+          </div>
+          <span className="hidden sm:inline text-white/20">•</span>
+          <div className="flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">public</span>
+            <span>Based in Tamil Nadu · Serving Worldwide</span>
+          </div>
+        </div>
       </div>
     </section>
   );

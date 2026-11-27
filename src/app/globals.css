@@ -153,43 +153,91 @@ body {
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
 }
 
 .glass-card:hover {
-  border-color: rgba(184, 195, 255, 0.35);
-  background: rgba(255, 255, 255, 0.05);
-  transform: translateY(-6px);
-  box-shadow: 0 20px 40px -15px rgba(139, 92, 246, 0.25), 
-              0 0 1px 1px rgba(255, 255, 255, 0.05) inset;
+  border-color: rgba(184, 195, 255, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -10px rgba(45, 91, 255, 0.15);
 }
 
-/* Spotlight element for 3D card tilts */
+/* Spotlight element for cards */
 .card-spotlight {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(184, 195, 255, 0.06), transparent 40%);
+  background: radial-gradient(600px circle at var(--x, 0px) var(--y, 0px), rgba(184, 195, 255, 0.04), transparent 40%);
   pointer-events: none;
   z-index: 1;
 }
 
-.ai-glow {
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, rgba(139, 92, 246, 0) 70%);
-  z-index: -1;
-  filter: blur(50px);
-  pointer-events: none;
+/* Unified Button Design System */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-primary-container);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  border-radius: 0.625rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: #3b68ff;
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px -2px rgba(45, 91, 255, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  color: #e2e2e8;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  border-radius: 0.625rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(184, 195, 255, 0.3);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
 }
 
 .scrollbar-custom::-webkit-scrollbar {
@@ -210,54 +258,10 @@ body {
 }
 
 /* Animations */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
 @keyframes blink {
-  50% { border-color: transparent }
+  50% { border-color: transparent; }
 }
 
 .animate-blink {
   animation: blink 0.75s step-end infinite;
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes spin-reverse-slow {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-
-@keyframes scanline {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100%); }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 35s linear infinite;
-}
-
-.animate-spin-reverse-slow {
-  animation: spin-reverse-slow 45s linear infinite;
-}
-
-.animate-scanline {
-  animation: scanline 8s linear infinite;
-}
-
-/* Coordinate Grid Background for Orchestration panel */
-.coordinate-grid {
-  background-size: 20px 20px;
-  background-image: 
-    linear-gradient(to right, rgba(184, 195, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(184, 195, 255, 0.04) 1px, transparent 1px);
 }

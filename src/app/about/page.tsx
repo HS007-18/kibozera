@@ -1,48 +1,39 @@
 import type { Metadata } from "next";
 import Workflow from "@/components/sections/Workflow";
 import TechShowcase from "@/components/sections/TechShowcase";
-import Industries from "@/components/sections/Industries";
 import CTA from "@/components/sections/CTA";
-import GlowEffect from "@/components/ui/GlowEffect";
 import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
-  title: "About Kibozera | AI Automation Startup — Founded in Tamil Nadu, India",
+  title: "About Kibozera — AI & Automation Engineering Studio",
   description:
-    "Learn about Kibozera — an AI automation startup founded by engineers from KIT Tiruppur. We build custom AI agents, workflow automation, and intelligent systems for enterprises worldwide. Discover our mission, tech stack, and the industries we serve.",
+    "Learn about Kibozera — an independent AI and automation engineering studio based in Tiruppur, Tamil Nadu, India. Discover our engineering philosophy, our 4-step workflow, and our real technology stack.",
   keywords: [
     "about Kibozera",
-    "Kibozera founders",
-    "Kibozera company",
-    "AI automation startup India",
-    "AI company Tamil Nadu",
-    "AI startup Tiruppur",
-    "KIT Tiruppur AI startup",
-    "AI automation pioneers India",
-    "enterprise AI India",
+    "Kibozera studio",
+    "AI engineering studio India",
+    "automation studio Tamil Nadu",
+    "Tiruppur AI studio",
+    "local AI engineering",
+    "OpenWA automation",
   ],
   alternates: {
     canonical: "https://www.kibozera.com/about",
-    languages: {
-      "x-default": "https://www.kibozera.com/about",
-      "en": "https://www.kibozera.com/about",
-      "en-IN": "https://www.kibozera.com/about",
-    },
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "https://www.kibozera.com/about",
-    title: "About Kibozera | AI Automation Startup Founded in Tamil Nadu",
+    title: "About Kibozera — AI & Automation Engineering Studio",
     description:
-      "Kibozera is an AI automation startup from KIT Tiruppur, Tamil Nadu. We build custom AI agents, workflow automation, and intelligent enterprise systems for businesses worldwide.",
+      "Kibozera is an independent AI and automation studio based in Tiruppur, Tamil Nadu, serving clients worldwide with clean, practical engineering.",
     siteName: "Kibozera",
     images: [
       {
         url: "/kz.png",
         width: 1200,
         height: 630,
-        alt: "About Kibozera — AI Automation Startup India",
+        alt: "About Kibozera",
         type: "image/png",
       },
     ],
@@ -50,104 +41,35 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@kibozera",
-    title: "About Kibozera | AI Automation Startup — Tamil Nadu, India",
+    title: "About Kibozera — Engineering Studio in Tamil Nadu, India",
     description:
-      "Kibozera builds custom AI agents, workflow automation, and intelligent enterprise systems. Founded by engineers from KIT Tiruppur, serving clients worldwide.",
+      "Independent AI and automation studio building local-first AI, custom agents, RAG pipelines, and WhatsApp automations.",
     images: ["/kz.png"],
   },
 };
 
 export default function AboutPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    name: "About Kibozera — AI Automation Company",
-    url: "https://www.kibozera.com/about",
-    description:
-      "Kibozera is an AI automation startup founded by three engineers from KIT Tiruppur, Tamil Nadu, India. We build intelligent automation systems, AI agents, and custom AI solutions for enterprises worldwide.",
-    keywords: "Kibozera, AI automation India, AI startup Tamil Nadu, workflow automation, AI agents",
-    mainEntity: {
-      "@type": "Organization",
-      name: "Kibozera",
-      url: "https://www.kibozera.com",
-      logo: "https://www.kibozera.com/kz.png",
-      foundingDate: "2024",
-      foundingLocation: {
-        "@type": "Place",
-        name: "Tiruppur, Tamil Nadu, India",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Tiruppur",
-          addressRegion: "Tamil Nadu",
-          addressCountry: "IN",
-        },
-      },
-      description:
-        "Kibozera builds AI-powered automation systems — AI agents, RPA, custom AI models, and data intelligence platforms — that reduce manual work and help businesses scale through precision engineering.",
-      slogan: "We Listen Before We Automate",
-      areaServed: "Worldwide",
-      serviceType: [
-        "AI Automation",
-        "Workflow Automation",
-        "AI Agents",
-        "Business Process Automation",
-        "Custom AI Solutions",
-        "Data Intelligence",
-        "Computer Vision",
-        "AI Chatbots",
-      ],
-      employee: [
-        {
-          "@type": "Person",
-          name: "Hari Siddesh M",
-          jobTitle: "CEO & Chief AI/Automation Officer",
-          sameAs: "https://www.linkedin.com/in/hari-siddesh-m",
-          alumniOf: { "@type": "EducationalOrganization", name: "KIT Tiruppur" },
-        },
-        {
-          "@type": "Person",
-          name: "Varun Prasath D",
-          jobTitle: "CMO & Client Success Lead",
-          sameAs: "https://www.linkedin.com/in/varun-prasath-d-2a5236328",
-          alumniOf: { "@type": "EducationalOrganization", name: "KIT Tiruppur" },
-        },
-        {
-          "@type": "Person",
-          name: "Dharanidharan V",
-          jobTitle: "CPO & Operations Lead",
-          sameAs: "https://www.linkedin.com/in/dharanidharan-v-796b0b32b",
-          alumniOf: { "@type": "EducationalOrganization", name: "KIT Tiruppur" },
-        },
-      ],
-      sameAs: [
-        "https://www.linkedin.com/company/kibozera/",
-        "https://www.instagram.com/kibo_zera",
-      ],
-    },
-  };
-
   const breadcrumbJsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      "itemListElement": [
+      itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://www.kibozera.com" },
-        { "@type": "ListItem", position: 2, name: "About Kibozera", item: "https://www.kibozera.com/about" },
+        { "@type": "ListItem", position: 2, name: "About", item: "https://www.kibozera.com/about" },
       ],
     },
     {
       "@context": "https://schema.org",
-      "@type": "WebPage",
+      "@type": "AboutPage",
       "@id": "https://www.kibozera.com/about#webpage",
       url: "https://www.kibozera.com/about",
-      name: "About Kibozera — AI Automation Startup Tamil Nadu India",
-      description: "Kibozera is an AI automation startup from KIT Tiruppur. We build AI agents, workflow automation, and custom AI solutions.",
+      name: "About Kibozera — AI & Automation Engineering Studio",
+      description:
+        "Kibozera is an independent AI and automation engineering studio based in Tiruppur, Tamil Nadu, India. We build private local AI setups, custom agents, RAG systems, and practical automations for clients worldwide.",
       isPartOf: { "@id": "https://www.kibozera.com/#website" },
       about: { "@id": "https://www.kibozera.com/#organization" },
       inLanguage: "en-IN",
-      dateModified: "2026-07-14T20:00:00Z",
     },
-    jsonLd,
   ];
 
   return (
@@ -157,34 +79,61 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <div className="relative min-h-[90vh] overflow-hidden py-16">
-        <GlowEffect />
-
-        {/* Header Banner */}
-        <div className="max-w-container-max mx-auto px-5 md:px-margin-desktop text-center mt-8 md:mt-12 mb-10 md:mb-16 relative z-10">
-          <Reveal direction="up" delay={0}>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-stack-md">
-              ABOUT KIBOZERA
-            </div>
-          </Reveal>
-          <Reveal direction="up" delay={150}>
-            <h1 className="font-display-lg text-display-lg-mobile md:text-5xl font-bold mb-stack-md leading-tight text-white">
-              About Kibozera — Pioneering Business Intelligence
-            </h1>
-          </Reveal>
-          <Reveal direction="up" delay={300}>
-            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
-              Kibozera is an AI automation startup founded by engineers from KIT Tiruppur, Tamil Nadu.
-              We combine advanced machine learning, robust software architecture, and a client-first listening model
-              to deploy state-of-the-art enterprise automation — serving clients worldwide.
-            </p>
-          </Reveal>
+      <div className="relative min-h-[90vh] overflow-hidden py-10 md:py-16 bg-[#050608]">
+        {/* Header Banner — renders immediately with crisp visibility */}
+        <div className="max-w-container-max mx-auto px-5 md:px-margin-desktop text-center mt-4 md:mt-8 mb-12 relative z-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-3">
+            ABOUT KIBOZERA
+          </div>
+          <h1 className="font-display-lg text-3xl sm:text-4xl md:text-5xl font-bold mb-4 leading-tight text-white">
+            About Kibozera
+          </h1>
+          <p className="font-body-md text-base md:text-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+            An independent AI and automation engineering studio based in Tiruppur, Tamil Nadu, India, serving clients worldwide.
+          </p>
         </div>
 
+        {/* Engineering Philosophy Section */}
+        <section className="max-w-4xl mx-auto px-5 md:px-margin-desktop mb-16 relative z-10">
+          <div className="glass-card rounded-2xl p-6 md:p-10 border border-white/8">
+            <h2 className="text-xl md:text-2xl font-bold text-white mb-4">
+              Our Engineering Philosophy
+            </h2>
+            <div className="space-y-4 text-sm md:text-base text-on-surface-variant leading-relaxed">
+              <p>
+                We founded Kibozera around a simple premise: <strong className="text-white">listen before automating</strong>. Too many businesses are sold bloated, complex SaaS subscriptions or generic AI hype that creates more friction than it removes.
+              </p>
+              <p>
+                Instead, we sit down with you, audit your manual operational workflows, and identify the smallest, highest-impact automation to build first. Whether that means a self-hosted WhatsApp customer bot on OpenWA, a headless Playwright script to eliminate repetitive web-portal data entry, a private local LLM running on your own hardware, or a clean Next.js website—we build practical, dependable software with zero unnecessary recurring overhead.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/8 mt-6">
+                <div>
+                  <h3 className="font-bold text-white text-sm mb-1">Local &amp; Private</h3>
+                  <p className="text-xs text-on-surface-variant leading-normal">
+                    We deploy on-premise or dedicated instances whenever data confidentiality or token costs matter.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-bold text-white text-sm mb-1">Battle-Tested Tools</h3>
+                  <p className="text-xs text-on-surface-variant leading-normal">
+                    We choose proven frameworks like OpenWA, Playwright, Python, and Next.js over short-lived hype.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-bold text-white text-sm mb-1">Honest Scoping</h3>
+                  <p className="text-xs text-on-surface-variant leading-normal">
+                    If a workflow doesn&apos;t need an AI model, we don&apos;t force one. Plain scripts often win.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Process and Tech Stack — clean, non-duplicated flow */}
         <div className="relative z-10 space-y-0">
           <Workflow />
           <TechShowcase />
-          <Industries />
         </div>
 
         <CTA />

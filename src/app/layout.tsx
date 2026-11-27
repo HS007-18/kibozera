@@ -25,66 +25,54 @@ const geist = Geist({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.kibozera.com"),
   title: {
-    default: "Kibozera | AI Automation Company India — Intelligent Business Automation",
-    template: "%s | Kibozera AI Automation",
+    default: "Kibozera — AI Agents, Local AI & Workflow Automation Studio",
+    template: "%s | Kibozera",
   },
   description:
-    "Kibozera is India's leading AI automation company. We build AI agents, workflow automation, RPA, and custom AI solutions that reduce manual work and help businesses scale faster. Based in Tamil Nadu — serving clients worldwide.",
+    "Kibozera is an AI and automation engineering studio based in Tiruppur, Tamil Nadu. We build custom AI agents, private local AI infrastructure, RAG systems, OpenWA WhatsApp automations, and fast websites for businesses worldwide.",
   keywords: [
     // Brand
     "Kibozera",
     "Kibozera AI",
     "Kibozera automation",
-    "Kibozera services",
-    // Core service keywords
-    "AI automation company India",
-    "AI automation startup India",
-    "workflow automation India",
-    "business process automation India",
-    "AI agents India",
-    "RPA automation India",
-    "intelligent automation India",
-    "enterprise AI solutions India",
-    // Long-tail
-    "AI automation company Tamil Nadu",
-    "AI automation Tiruppur",
-    "custom AI solutions India",
-    "AI integration services India",
-    "machine learning solutions India",
-    "AI chatbot development India",
-    "computer vision solutions India",
-    "cloud AI infrastructure India",
-    "AI marketing automation India",
-    // Generic high-value
-    "AI automation",
-    "workflow automation",
-    "business automation",
+    "Kibozera studio",
+    // Core services & tooling
     "AI agents",
-    "machine learning solutions",
-    "enterprise AI",
-    "operations optimization AI",
-    "data intelligence platform",
+    "local AI infrastructure",
+    "RAG systems",
+    "OpenWA WhatsApp automation",
+    "Playwright automation",
+    "browser automation",
+    "custom AI chatbot",
+    "Next.js web development",
+    "workflow automation",
+    // Location & studio
+    "AI studio India",
+    "automation studio Tamil Nadu",
+    "AI company Tiruppur",
+    "custom AI engineering",
+    "private LLM deployment",
   ],
-  authors: [{ name: "Kibozera Team", url: "https://www.kibozera.com/about" }],
+  authors: [{ name: "Kibozera Engineering", url: "https://www.kibozera.com/about" }],
   creator: "Kibozera",
   publisher: "Kibozera",
   category: "Technology",
-  classification: "AI Automation Services",
+  classification: "AI & Automation Engineering",
   openGraph: {
     type: "website",
     locale: "en_IN",
     alternateLocale: ["en_US", "en_GB"],
     url: "https://www.kibozera.com",
-    title: "Kibozera | AI Automation Company India — Intelligent Business Automation",
+    title: "Kibozera — AI Agents, Local AI & Workflow Automation Studio",
     description:
-      "Kibozera builds AI-powered automation systems — AI agents, workflow automation, RPA, and custom AI solutions that reduce manual work and help businesses scale. Based in Tamil Nadu, India.",
+      "Kibozera builds private local AI setups, custom agents, RAG systems, OpenWA WhatsApp automations, and fast websites. Based in Tiruppur, India — serving clients worldwide.",
     siteName: "Kibozera",
     images: [
       {
         url: "/kz.png",
         width: 1200,
         height: 630,
-        alt: "Kibozera — AI Automation Company India",
+        alt: "Kibozera — AI & Automation Engineering Studio",
         type: "image/png",
       },
     ],
@@ -93,16 +81,16 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@kibozera",
     creator: "@kibozera",
-    title: "Kibozera | AI Automation Company India",
+    title: "Kibozera — AI Agents, Local AI & Automation",
     description:
-      "AI agents, workflow automation, RPA, and custom AI solutions. Kibozera helps businesses eliminate manual work and scale with precision AI engineering.",
+      "Custom AI agents, local LLM setups, RAG systems, OpenWA WhatsApp bots, and fast websites. Based in Tamil Nadu, serving worldwide.",
     images: ["/kz.png"],
   },
   alternates: {
     canonical: "https://www.kibozera.com",
     languages: {
       "x-default": "https://www.kibozera.com",
-      "en": "https://www.kibozera.com",
+      en: "https://www.kibozera.com",
       "en-IN": "https://www.kibozera.com",
     },
   },
@@ -165,7 +153,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-body-md text-body-md scrollbar-custom bg-[#050608] text-[#e2e2e8]">
         <Header />
-        <main className="flex-grow pt-16 md:pt-20">{children}</main>
+        <main className="flex-grow pt-16 md:pt-18">{children}</main>
         <Footer />
       </body>
     </html>

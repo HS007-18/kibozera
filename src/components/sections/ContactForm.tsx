@@ -7,7 +7,7 @@ export default function ContactForm() {
     name: "",
     email: "",
     company: "",
-    subject: "AI Automation Workflow",
+    subject: "AI Agents & Local AI Infrastructure",
     message: "",
   });
 
@@ -23,7 +23,7 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus({ type: "loading", message: "Sending your automation request..." });
+    setStatus({ type: "loading", message: "Sending your project inquiry..." });
 
     try {
       const res = await fetch("/api/contact", {
@@ -37,53 +37,51 @@ export default function ContactForm() {
       if (res.ok) {
         setStatus({
           type: "success",
-          message: "Thank you! Your message has been sent to our automation engineers.",
+          message: "Thank you. Your message has been sent directly to our engineering team. We will review it and reply within one business day.",
         });
         setFormData({
           name: "",
           email: "",
           company: "",
-          subject: "AI Automation Workflow",
+          subject: "AI Agents & Local AI Infrastructure",
           message: "",
         });
       } else {
-        throw new Error(data.error || "Failed to send email.");
+        throw new Error(data.error || "Failed to submit form.");
       }
     } catch (error: any) {
       setStatus({
         type: "error",
-        message: error.message || "An unexpected error occurred. Please try again later.",
+        message: error.message || "An unexpected error occurred. Please reach out to kibozera.services@gmail.com directly.",
       });
     }
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto glass-card p-8 md:p-10 rounded-2xl relative overflow-hidden">
-      <div className="absolute -inset-10 bg-gradient-to-r from-primary/5 to-secondary/5 rounded-full blur-3xl opacity-20 pointer-events-none"></div>
-      
-      <h3 className="font-headline-md text-2xl font-bold mb-2">Send an Automation Request</h3>
-      <p className="text-on-surface-variant text-sm mb-8">
-        Describe your manual workflow or the automation goals you want to achieve.
+    <div className="w-full max-w-2xl mx-auto glass-card p-6 md:p-8 rounded-2xl relative overflow-hidden">
+      <h3 className="font-headline-md text-xl md:text-2xl font-bold mb-2 text-white">Start a Project</h3>
+      <p className="text-on-surface-variant text-sm mb-6 leading-relaxed">
+        Tell us what you want to automate, build, or deploy. We respond with technical feedback within one business day.
       </p>
 
       {status.type === "success" ? (
         <div className="bg-emerald-950/30 border border-emerald-500/30 rounded-xl p-6 text-center text-emerald-300">
-          <span className="material-symbols-outlined text-5xl mb-4 text-emerald-400">check_circle</span>
-          <p className="font-semibold text-lg mb-2">Message Sent Successfully</p>
+          <span className="material-symbols-outlined text-4xl mb-3 text-emerald-400">check_circle</span>
+          <p className="font-semibold text-base mb-1">Message Received</p>
           <p className="text-sm opacity-90">{status.message}</p>
           <button
             onClick={() => setStatus({ type: "idle", message: "" })}
-            className="mt-6 px-6 py-2.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 rounded-lg text-sm transition-all cursor-pointer"
+            className="mt-5 px-5 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 rounded-lg text-sm transition-all cursor-pointer font-medium"
           >
-            Send Another Message
+            Send Another Inquiry
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label htmlFor="name" className="block text-xs uppercase tracking-wider text-on-surface-variant font-label-sm mb-2">
-                Name *
+              <label htmlFor="name" className="block text-xs uppercase tracking-wider text-on-surface font-label-sm mb-1.5 font-semibold">
+                Your Name *
               </label>
               <input
                 type="text"
@@ -93,13 +91,13 @@ export default function ContactForm() {
                 autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="John Doe"
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-white placeholder-white/20 transition-colors"
+                placeholder="Jane Doe"
+                className="w-full bg-[#111317] border border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary text-white placeholder-on-surface-variant/50 transition-colors"
               />
             </div>
             <div>
-              <label htmlFor="email" className="block text-xs uppercase tracking-wider text-on-surface-variant font-label-sm mb-2">
-                Email Address *
+              <label htmlFor="email" className="block text-xs uppercase tracking-wider text-on-surface font-label-sm mb-1.5 font-semibold">
+                Work Email *
               </label>
               <input
                 type="email"
@@ -109,16 +107,16 @@ export default function ContactForm() {
                 autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="john@company.com"
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-white placeholder-white/20 transition-colors"
+                placeholder="jane@company.com"
+                className="w-full bg-[#111317] border border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary text-white placeholder-on-surface-variant/50 transition-colors"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label htmlFor="company" className="block text-xs uppercase tracking-wider text-on-surface-variant font-label-sm mb-2">
-                Company Name
+              <label htmlFor="company" className="block text-xs uppercase tracking-wider text-on-surface font-label-sm mb-1.5 font-semibold">
+                Company / Organization
               </label>
               <input
                 type="text"
@@ -127,73 +125,78 @@ export default function ContactForm() {
                 autoComplete="organization"
                 value={formData.company}
                 onChange={handleChange}
-                placeholder="Acme Corp"
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-white placeholder-white/20 transition-colors"
+                placeholder="Company Name"
+                className="w-full bg-[#111317] border border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary text-white placeholder-on-surface-variant/50 transition-colors"
               />
             </div>
             <div>
-              <label htmlFor="subject" className="block text-xs uppercase tracking-wider text-on-surface-variant font-label-sm mb-2">
+              <label htmlFor="subject" className="block text-xs uppercase tracking-wider text-on-surface font-label-sm mb-1.5 font-semibold">
                 Primary Automation Need *
               </label>
-              <select
-                id="subject"
-                name="subject"
-                required
-                value={formData.subject}
-                onChange={handleChange}
-                className="w-full bg-[#111317] border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-white transition-colors"
-              >
-                <option value="AI Automation Workflow">AI Automation Workflow</option>
-                <option value="Autonomous AI Agents">Autonomous AI Agents</option>
-                <option value="Business Process Optimization">Business Process Optimization</option>
-                <option value="Custom Enterprise AI Model">Custom Enterprise AI Model</option>
-                <option value="Data Intelligence Pipeline">Data Intelligence Pipeline</option>
-                <option value="System & API Integration">System & API Integration</option>
-              </select>
+              <div className="relative">
+                <select
+                  id="subject"
+                  name="subject"
+                  required
+                  value={formData.subject}
+                  onChange={handleChange}
+                  className="w-full bg-[#111317] border border-white/15 rounded-xl pl-4 pr-10 py-2.5 text-sm focus:outline-none focus:border-primary text-white transition-colors appearance-none cursor-pointer"
+                >
+                  <option value="AI Agents & Local AI Infrastructure">AI Agents &amp; Local AI Infrastructure</option>
+                  <option value="RAG Systems & Model Training">RAG Systems &amp; Model Training</option>
+                  <option value="Workflow, WhatsApp & Browser Automation">Workflow, WhatsApp &amp; Browser Automation</option>
+                  <option value="AI Support Chatbots">AI Support Chatbots</option>
+                  <option value="Website Design & Hosting">Website Design &amp; Hosting</option>
+                  <option value="Other / General Inquiry">Other / General Inquiry</option>
+                </select>
+                <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-lg" aria-hidden="true">
+                  expand_more
+                </span>
+              </div>
             </div>
           </div>
 
           <div>
-            <label htmlFor="message" className="block text-xs uppercase tracking-wider text-on-surface-variant font-label-sm mb-2">
-              Workflow Details / Message *
+            <label htmlFor="message" className="block text-xs uppercase tracking-wider text-on-surface font-label-sm mb-1.5 font-semibold">
+              Project Details &amp; Current Workflow *
             </label>
             <textarea
               id="message"
               name="message"
               required
-              rows={5}
+              rows={4}
               value={formData.message}
               onChange={handleChange}
-              placeholder="Tell us about the processes you want to automate, tools you use, or metrics you want to improve..."
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-white placeholder-white/20 transition-colors resize-none"
+              placeholder="Tell us about the manual tasks, data pipelines, tools, or website requirements you want addressed..."
+              className="w-full bg-[#111317] border border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary text-white placeholder-on-surface-variant/50 transition-colors resize-none leading-relaxed"
             />
           </div>
 
           {status.type === "error" && (
-            <div className="bg-rose-950/20 border border-rose-500/30 rounded-xl p-4 text-sm text-rose-300">
+            <div className="bg-rose-950/30 border border-rose-500/30 rounded-xl p-3.5 text-sm text-rose-300">
               {status.message}
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
             <button
               type="submit"
               disabled={status.type === "loading"}
-              className="w-full sm:w-auto px-8 py-3.5 bg-primary text-on-primary-fixed font-bold rounded-xl hover:scale-105 active:scale-95 disabled:scale-100 disabled:opacity-50 transition-all shadow-lg shadow-primary/10 flex items-center justify-center gap-2 cursor-pointer"
+              className="btn-primary w-full sm:w-auto px-7 py-3"
             >
               {status.type === "loading" ? (
                 <>
-                  <span className="animate-spin rounded-full h-4 w-4 border-2 border-on-primary-fixed border-t-transparent" />
-                  Sending Request...
+                  <span className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
+                  <span>Submitting...</span>
                 </>
               ) : (
                 <>
-                  <span className="material-symbols-outlined text-sm">send</span>
-                  Submit Request
+                  <span>Send Inquiry</span>
+                  <span className="material-symbols-outlined text-base">send</span>
                 </>
               )}
             </button>
-            <span className="text-xs text-on-surface-variant/50">* Required fields</span>
+            <span className="text-xs text-on-surface-variant/70">* Required fields</span>
           </div>
         </form>
       )}

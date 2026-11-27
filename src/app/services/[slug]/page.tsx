@@ -2,9 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { services } from "@/data/services";
-import GlowEffect from "@/components/ui/GlowEffect";
 import Reveal from "@/components/ui/Reveal";
-import FAQ from "@/components/sections/FAQ";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -92,8 +90,6 @@ export default async function ServicePage({ params }: PageProps) {
       />
 
       <div className="relative min-h-[90vh] overflow-hidden py-12 bg-[#050608]">
-        <GlowEffect />
-
         {/* Hero Section */}
         <div className="max-w-container-max mx-auto px-5 md:px-margin-desktop relative z-10 pt-8 md:pt-12 mb-16 text-center">
           <Reveal direction="up" delay={0}>
@@ -115,8 +111,8 @@ export default async function ServicePage({ params }: PageProps) {
           <Reveal direction="up" delay={450}>
             <div className="flex justify-center gap-4">
               <Link href="/contact">
-                <button className="px-6 py-3.5 bg-gradient-to-r from-primary-container to-secondary-container text-white rounded-xl font-bold hover:scale-105 hover:shadow-[0_0_20px_rgba(45,91,255,0.4)] active:scale-95 transition-all cursor-pointer text-sm">
-                  Request Free AI Consultation
+                <button className="btn-primary px-8 py-3.5 text-base">
+                  Start a Project
                 </button>
               </Link>
             </div>
