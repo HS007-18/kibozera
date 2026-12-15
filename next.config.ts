@@ -74,13 +74,6 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      // Enforce apex canonical domain https://kibozera.com
-      {
-        source: "/(.*)",
-        has: [{ type: "host", value: "www.kibozera.com" }],
-        destination: "https://kibozera.com/:path*",
-        statusCode: 301,
-      },
       // Legacy route 301 redirects to preserve equity and prevent 404s
       { source: "/about", destination: "/#process", statusCode: 301 },
       { source: "/contact", destination: "/#contact", statusCode: 301 },
