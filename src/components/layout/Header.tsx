@@ -9,7 +9,6 @@ const NAV_LINKS = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
   { name: "About", href: "/about" },
-  { name: "Contact", href: "/contact" },
 ] as const;
 
 function isLinkActive(pathname: string, href: string) {
@@ -20,6 +19,7 @@ function isLinkActive(pathname: string, href: string) {
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const [indicator, setIndicator] = useState<{
     left: number;
     width: number;
@@ -32,14 +32,15 @@ export default function Header() {
 
   const activeHref =
     NAV_LINKS.find((link) => isLinkActive(pathname, link.href))?.href ?? null;
+  const targetHref = hoveredHref ?? activeHref;
 
   useLayoutEffect(() => {
     const updateIndicator = () => {
-      if (!activeHref) {
+      if (!targetHref) {
         setIndicator((prev) => (prev.visible ? { ...prev, visible: false } : prev));
         return;
       }
-      const el = linkRefs.current[activeHref];
+      const el = linkRefs.current[targetHref];
       const track = navTrackRef.current;
       if (!el || !track) return;
 
@@ -57,7 +58,7 @@ export default function Header() {
     const observer = new ResizeObserver(updateIndicator);
     observer.observe(track);
     return () => observer.disconnect();
-  }, [activeHref]);
+  }, [targetHref]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -106,14 +107,15 @@ export default function Header() {
             </span>
           </Link>
 
-          {/* Desktop Frosted Pill Nav with Sliding Active Indicator */}
+          {/* Desktop Transparent Nav with Cursor-Following Sliding Pill */}
           <div
             ref={navTrackRef}
-            className="relative hidden items-center rounded-full border border-white/10 bg-white/[0.03] p-1 md:flex"
+            onPointerLeave={() => setHoveredHref(null)}
+            className="relative hidden items-center gap-1 md:flex"
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-1 left-0 rounded-full border border-primary/30 bg-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-[transform,width,opacity] duration-250 ease-[var(--ease-in-out)]"
+              className="pointer-events-none absolute inset-y-0 left-0 rounded-full border border-primary/30 bg-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-[transform,width,opacity] duration-200 ease-[var(--ease-out)]"
               style={{
                 width: `${indicator.width}px`,
                 transform: `translate3d(${indicator.left}px, 0, 0)`,
@@ -123,6 +125,7 @@ export default function Header() {
 
             {NAV_LINKS.map((link) => {
               const active = activeHref === link.href;
+              const highlighted = targetHref === link.href;
               return (
                 <Link
                   key={link.href}
@@ -130,9 +133,14 @@ export default function Header() {
                   ref={(el) => {
                     linkRefs.current[link.href] = el;
                   }}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "mouse") {
+                      setHoveredHref(link.href);
+                    }
+                  }}
                   aria-current={active ? "page" : undefined}
-                  className={`pressable relative z-10 rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                    active
+                  className={`pressable relative z-10 rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    highlighted
                       ? "text-white"
                       : "text-on-surface-variant hover:text-white"
                   }`}
