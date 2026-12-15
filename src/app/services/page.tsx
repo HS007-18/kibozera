@@ -128,16 +128,11 @@ export default function ServicesPage() {
         {/* Page Header */}
         <div className="max-w-container-max mx-auto px-5 md:px-margin-desktop text-center mt-4 md:mt-8 mb-4 relative z-10">
           <Reveal direction="up" delay={0}>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-3">
-              WHAT WE BUILD
-            </div>
-          </Reveal>
-          <Reveal direction="up" delay={80}>
             <h1 className="font-display-lg text-3xl sm:text-4xl md:text-5xl font-bold mb-3 leading-tight text-white">
               Engineering Disciplines &amp; Deliverables
             </h1>
           </Reveal>
-          <Reveal direction="up" delay={160}>
+          <Reveal direction="up" delay={80}>
             <p className="font-body-md text-base md:text-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
               We focus on five practical disciplines: private local AI setups, domain RAG pipelines, OpenWA WhatsApp automations, Playwright browser scripts, and fast websites.
             </p>

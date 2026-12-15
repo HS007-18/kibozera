@@ -53,15 +53,6 @@ export default function Hero() {
       </div>
 
       <div className="max-w-4xl mx-auto px-5 md:px-margin-desktop flex flex-col items-center justify-center gap-4 w-full relative z-10 text-center">
-        {/* Live indicator badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary font-label-sm text-label-sm">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-          </span>
-          AI &amp; AUTOMATION STUDIO · TIRUPPUR, INDIA
-        </div>
-
         {/* H1 — SSR-safe: full text always in DOM for Google & LLM crawling */}
         <div className="min-h-[64px] sm:min-h-[80px] md:min-h-[100px] flex items-center justify-center w-full my-2">
           <h1 className="font-display-lg text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold leading-[1.15] text-white">

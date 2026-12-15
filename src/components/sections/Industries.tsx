@@ -59,9 +59,6 @@ export default function Industries() {
       <div className="max-w-container-max mx-auto px-5 md:px-margin-desktop">
         <Reveal>
           <div className="text-center mb-12 md:mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-4">
-              INDUSTRIES
-            </div>
             <h2 className="font-headline-md text-headline-md text-white mb-4">Tailored For Every Sector</h2>
             <div className="h-1 w-20 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-4" />
             <p className="text-on-surface-variant text-sm max-w-xl mx-auto leading-relaxed">

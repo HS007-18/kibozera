@@ -98,9 +98,6 @@ export default function ContactPage() {
             {/* Left Column: Direct info rendered immediately without blur/blank loading */}
             <div className="lg:col-span-5 flex flex-col gap-6">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-xs mb-3">
-                  CONTACT US
-                </div>
                 <h1 className="font-display-lg text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white mb-3">
                   Start a Project
                 </h1>

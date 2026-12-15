@@ -6,9 +6,6 @@ export default function CTA() {
     <section className="py-16 md:py-24 relative overflow-hidden bg-[#050608] border-t border-white/5">
       <div className="max-w-4xl mx-auto px-5 md:px-margin-desktop text-center relative z-10">
         <Reveal direction="up" delay={0}>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-4">
-            LET&apos;S TALK
-          </div>
           <h2 className="font-display-lg text-2xl sm:text-3xl md:text-5xl font-bold mb-4 text-white">
             Start a Project with Kibozera
           </h2>

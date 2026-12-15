@@ -82,9 +82,6 @@ export default function AboutPage() {
       <div className="relative min-h-[90vh] overflow-hidden py-10 md:py-16 bg-[#050608]">
         {/* Header Banner — renders immediately with crisp visibility */}
         <div className="max-w-container-max mx-auto px-5 md:px-margin-desktop text-center mt-4 md:mt-8 mb-12 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-3">
-            ABOUT KIBOZERA
-          </div>
           <h1 className="font-display-lg text-3xl sm:text-4xl md:text-5xl font-bold mb-4 leading-tight text-white">
             About Kibozera
           </h1>

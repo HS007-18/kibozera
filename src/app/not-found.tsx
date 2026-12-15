@@ -14,9 +14,6 @@ export default function NotFound() {
   return (
     <div className="min-h-[75vh] flex flex-col items-center justify-center px-5 text-center bg-[#050608]">
       <div className="max-w-xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-xs mb-4">
-          404 — PAGE NOT FOUND
-        </div>
         <h1 className="font-display-lg text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
           This Page Doesn&apos;t Exist
         </h1>

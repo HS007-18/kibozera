@@ -98,12 +98,6 @@ export default async function LocationPage({ params }: PageProps) {
         {/* Hero Banner */}
         <div className="max-w-container-max mx-auto px-5 md:px-margin-desktop relative z-10 pt-8 md:pt-12 mb-16 text-center">
           <Reveal direction="up" delay={0}>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              {loc.badge}
-            </div>
-          </Reveal>
-          <Reveal direction="up" delay={150}>
             <h1 className="font-display-lg text-display-lg-mobile md:text-5xl font-bold mb-6 leading-tight text-white uppercase">
               {loc.h1}
             </h1>

@@ -211,9 +211,6 @@ export default function CoreCapabilities({ showTitle = true }: CoreCapabilitiesP
         {showTitle && (
           <Reveal>
             <div className="text-center mb-10 md:mb-14">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-3">
-                WHAT WE BUILD
-              </div>
               <h2 className="font-headline-md text-2xl md:text-4xl font-bold text-white mb-3">
                 Our 5 Engineering Disciplines
               </h2>

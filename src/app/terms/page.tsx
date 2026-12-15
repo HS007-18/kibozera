@@ -27,9 +27,6 @@ export default function TermsPage() {
       />
       <div className="max-w-3xl mx-auto px-5 md:px-8 py-14 md:py-20 text-[#e2e2e8]">
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-xs mb-3">
-            LEGAL &amp; AGREEMENTS
-          </div>
           <h1 className="font-display-lg text-3xl md:text-4xl font-bold text-white mb-2">
             Terms of Service
           </h1>

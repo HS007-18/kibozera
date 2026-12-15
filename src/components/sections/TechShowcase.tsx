@@ -64,9 +64,6 @@ export default function TechShowcase() {
         {/* Header */}
         <Reveal>
           <div className="text-center mb-10 md:mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-3">
-              BUILT WITH REAL TOOLS
-            </div>
             <h2 className="font-headline-md text-2xl md:text-4xl font-bold text-white mb-3">
               Our Technology Stack
             </h2>

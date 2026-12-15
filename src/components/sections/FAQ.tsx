@@ -21,9 +21,6 @@ export default function FAQ() {
       <div className="max-w-3xl mx-auto px-5 md:px-margin-desktop relative z-10">
         <Reveal>
           <div className="text-center mb-10 md:mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm mb-3">
-              FREQUENTLY ASKED QUESTIONS
-            </div>
             <h2 className="font-headline-md text-2xl md:text-4xl font-bold text-white mb-3">
               Common Questions
             </h2>
