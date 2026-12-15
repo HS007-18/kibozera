@@ -308,6 +308,22 @@ body {
   will-change: transform, opacity;
 }
 
+.hero-orbit-stage {
+  --orbit-r: 112px;
+}
+
+@media (min-width: 640px) {
+  .hero-orbit-stage {
+    --orbit-r: 164px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-orbit-stage {
+    --orbit-r: 172px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
