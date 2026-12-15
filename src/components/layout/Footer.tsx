@@ -38,12 +38,6 @@ export default function Footer() {
             >
               Terms of Service
             </Link>
-            <a
-              href="/llms.txt"
-              className="rounded text-[#93948E]/80 transition-colors duration-150 hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DAFF01]"
-            >
-              llms.txt
-            </a>
           </div>
         </div>
       </div>
