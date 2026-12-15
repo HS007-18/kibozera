@@ -1,205 +1,474 @@
 "use client";
 
-import { useState } from "react";
-import { CONTACT_INFO } from "@/data/contact";
+import Script from "next/script";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { BRAND, PROJECT_TYPES, type ProjectType } from "@/data/site";
+import { SELECT_PROJECT_EVENT } from "@/lib/projectSelect";
 
-export default function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    subject: "AI Agents & Local AI Infrastructure",
-    message: "",
-  });
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        container: HTMLElement,
+        options: {
+          sitekey: string;
+          theme?: "light" | "dark" | "auto";
+          callback?: (token: string) => void;
+          "expired-callback"?: () => void;
+          "error-callback"?: () => void;
+        }
+      ) => string;
+      reset: (widgetId?: string) => void;
+    };
+  }
+}
+
+interface ContactFormProps {
+  nonce?: string;
+  initialProjectType?: ProjectType;
+}
+
+const TURNSTILE_SITE_KEY =
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || "";
+
+export default function ContactForm({
+  nonce,
+  initialProjectType = PROJECT_TYPES[0],
+}: ContactFormProps) {
+  const [fullName, setFullName] = useState("");
+  const [workEmail, setWorkEmail] = useState("");
+  const [projectType, setProjectType] = useState<ProjectType>(initialProjectType);
+  const [summary, setSummary] = useState("");
+  const [websiteUrl, setWebsiteUrl] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const [status, setStatus] = useState<{
     type: "idle" | "loading" | "success" | "error";
     message: string;
   }>({ type: "idle", message: "" });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const turnstileContainerRef = useRef<HTMLDivElement>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus({ type: "loading", message: "Sending your project inquiry..." });
+  const mountTurnstile = useCallback(() => {
+    if (
+      !TURNSTILE_SITE_KEY ||
+      !turnstileContainerRef.current ||
+      !window.turnstile ||
+      turnstileWidgetIdRef.current !== null
+    ) {
+      return;
+    }
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await res.json();
-
-      if (res.ok) {
-        setStatus({
-          type: "success",
-          message: "Thank you. Your message has been sent directly to our engineering team. We will review it and reply within one business day.",
-        });
-        setFormData({
-          name: "",
-          email: "",
-          company: "",
-          subject: "AI Agents & Local AI Infrastructure",
-          message: "",
-        });
-      } else {
-        throw new Error(data.error || "Failed to submit form.");
+    turnstileWidgetIdRef.current = window.turnstile.render(
+      turnstileContainerRef.current,
+      {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: "dark",
+        callback: (token: string) => setTurnstileToken(token),
+        "expired-callback": () => setTurnstileToken(""),
+        "error-callback": () => setTurnstileToken(""),
       }
-    } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : "";
+    );
+  }, []);
+
+  useEffect(() => {
+    const handleSelectProject = (event: Event) => {
+      const customEvent = event as CustomEvent<ProjectType>;
+      if (
+        customEvent.detail &&
+        (PROJECT_TYPES as readonly string[]).includes(customEvent.detail)
+      ) {
+        setProjectType(customEvent.detail);
+        setStatus((prev) =>
+          prev.type === "success" ? { type: "idle", message: "" } : prev
+        );
+        window.setTimeout(() => {
+          nameInputRef.current?.focus({ preventScroll: true });
+        }, 250);
+      }
+    };
+
+    window.addEventListener(SELECT_PROJECT_EVENT, handleSelectProject);
+    return () =>
+      window.removeEventListener(SELECT_PROJECT_EVENT, handleSelectProject);
+  }, []);
+
+  useEffect(() => {
+    mountTurnstile();
+  }, [mountTurnstile]);
+
+  useEffect(() => {
+    if (!dropdownOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setDropdownOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [dropdownOpen]);
+
+  function handleSelectKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
+    const currentIdx = PROJECT_TYPES.indexOf(projectType);
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      if (!dropdownOpen) {
+        setDropdownOpen(true);
+      } else {
+        const nextIdx = (currentIdx + 1) % PROJECT_TYPES.length;
+        setProjectType(PROJECT_TYPES[nextIdx]);
+      }
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!dropdownOpen) {
+        setDropdownOpen(true);
+      } else {
+        const prevIdx =
+          (currentIdx - 1 + PROJECT_TYPES.length) % PROJECT_TYPES.length;
+        setProjectType(PROJECT_TYPES[prevIdx]);
+      }
+    }
+  }
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
       setStatus({
         type: "error",
-        message: errorMessage || `An unexpected error occurred. Please reach out to ${CONTACT_INFO.email} directly.`,
+        message: "Please complete the verification check before submitting.",
       });
+      return;
     }
-  };
+
+    setStatus({ type: "loading", message: "Sending project brief..." });
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName,
+          workEmail,
+          projectType,
+          summary,
+          website_url: websiteUrl,
+          cfTurnstileToken: turnstileToken,
+        }),
+      });
+
+      const data = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+        error?: string;
+      };
+
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to send project brief.");
+      }
+
+      setStatus({
+        type: "success",
+        message:
+          data.message ||
+          "Thank you. Your project brief has been received. We will reply within one business day.",
+      });
+      setFullName("");
+      setWorkEmail("");
+      setSummary("");
+      setWebsiteUrl("");
+      setTurnstileToken("");
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+      }
+    } catch (error: unknown) {
+      const message =
+        error instanceof Error && error.message
+          ? error.message
+          : `Unable to submit right now. Please email ${BRAND.email} directly.`;
+      setStatus({ type: "error", message });
+    }
+  }
 
   return (
-    <div className="w-full max-w-2xl mx-auto glass-card p-6 md:p-8 rounded-2xl relative overflow-hidden">
-      <h3 className="font-headline-md text-xl md:text-2xl font-bold mb-2 text-white">Start a Project</h3>
-      <p className="text-on-surface-variant text-sm mb-6 leading-relaxed">
-        Tell us what you want to automate, build, or deploy. We respond with technical feedback within one business day.
-      </p>
+    <div className="card-elevation relative rounded-2xl border border-white/14 bg-[#161616] p-6 sm:p-8">
+      {TURNSTILE_SITE_KEY && (
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+          strategy="afterInteractive"
+          nonce={nonce}
+          onLoad={mountTurnstile}
+        />
+      )}
 
       {status.type === "success" ? (
-        <div className="bg-emerald-950/30 border border-emerald-500/30 rounded-xl p-6 text-center text-emerald-300">
-          <span className="material-symbols-outlined text-4xl mb-3 text-emerald-400">check_circle</span>
-          <p className="font-semibold text-base mb-1">Message Received</p>
-          <p className="text-sm opacity-90">{status.message}</p>
+        <div
+          role="status"
+          className="rounded-xl border border-white/12 bg-[#0C0C0C] p-6 text-left"
+        >
+          <h3 className="font-heading text-xl font-bold text-white">
+            Thank you. We have received your inquiry.
+          </h3>
+          <p className="mt-2 text-sm leading-[1.6] text-[#C4C4C4]">
+            {status.message}
+          </p>
           <button
+            type="button"
             onClick={() => setStatus({ type: "idle", message: "" })}
-            className="mt-5 px-5 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 rounded-lg text-sm transition-all cursor-pointer font-medium"
+            className="pressable mt-5 inline-flex cursor-pointer items-center justify-center rounded-full border border-white/16 bg-[#161616] px-4 py-2 text-xs font-medium text-white hover:border-[#DAFF01]"
           >
-            Send Another Inquiry
+            Send Another Brief
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div>
-              <label htmlFor="name" className="block text-xs uppercase tracking-wider text-on-surface font-label-sm mb-1.5 font-semibold">
-                Your Name *
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                autoComplete="name"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="Jane Doe"
-                className="w-full bg-[#111317] border border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary text-white placeholder-on-surface-variant/50 transition-colors"
-              />
-            </div>
-            <div>
-              <label htmlFor="email" className="block text-xs uppercase tracking-wider text-on-surface font-label-sm mb-1.5 font-semibold">
-                Work Email *
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                autoComplete="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="jane@company.com"
-                className="w-full bg-[#111317] border border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary text-white placeholder-on-surface-variant/50 transition-colors"
-              />
-            </div>
-          </div>
+        <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
+          {/* Honeypot input field */}
+          <input
+            type="text"
+            name="website_url"
+            tabIndex={-1}
+            aria-hidden="true"
+            autoComplete="off"
+            value={websiteUrl}
+            onChange={(e) => setWebsiteUrl(e.target.value)}
+            className="honeypot-field"
+          />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
-              <label htmlFor="company" className="block text-xs uppercase tracking-wider text-on-surface font-label-sm mb-1.5 font-semibold">
-                Company / Organization
+              <label
+                htmlFor="contact-full-name"
+                className="mb-1.5 block text-xs font-medium text-white"
+              >
+                Full Name <span className="text-[#DAFF01]">*</span>
               </label>
               <input
+                ref={nameInputRef}
+                id="contact-full-name"
+                name="fullName"
                 type="text"
-                id="company"
-                name="company"
-                autoComplete="organization"
-                value={formData.company}
-                onChange={handleChange}
-                placeholder="Company Name"
-                className="w-full bg-[#111317] border border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary text-white placeholder-on-surface-variant/50 transition-colors"
+                required
+                minLength={2}
+                maxLength={100}
+                autoComplete="name"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="Arun Kumar"
+                className="w-full rounded-xl border border-white/14 bg-[#0C0C0C] px-3.5 py-2.5 text-sm text-white placeholder-[#757671] transition-colors focus:border-[#DAFF01] focus:outline-none"
               />
             </div>
+
             <div>
-              <label htmlFor="subject" className="block text-xs uppercase tracking-wider text-on-surface font-label-sm mb-1.5 font-semibold">
-                Primary Automation Need *
+              <label
+                htmlFor="contact-work-email"
+                className="mb-1.5 block text-xs font-medium text-white"
+              >
+                Work Email <span className="text-[#DAFF01]">*</span>
               </label>
-              <div className="relative">
-                <select
-                  id="subject"
-                  name="subject"
-                  required
-                  value={formData.subject}
-                  onChange={handleChange}
-                  className="w-full bg-[#111317] border border-white/15 rounded-xl pl-4 pr-10 py-2.5 text-sm focus:outline-none focus:border-primary text-white transition-colors appearance-none cursor-pointer"
-                >
-                  <option value="AI Agents & Local AI Infrastructure">AI Agents &amp; Local AI Infrastructure</option>
-                  <option value="RAG Systems & Model Training">RAG Systems &amp; Model Training</option>
-                  <option value="Workflow, WhatsApp & Browser Automation">Workflow, WhatsApp &amp; Browser Automation</option>
-                  <option value="AI Support Chatbots">AI Support Chatbots</option>
-                  <option value="Website Design & Hosting">Website Design &amp; Hosting</option>
-                  <option value="Other / General Inquiry">Other / General Inquiry</option>
-                </select>
-                <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-lg" aria-hidden="true">
-                  expand_more
-                </span>
-              </div>
+              <input
+                id="contact-work-email"
+                name="workEmail"
+                type="email"
+                required
+                maxLength={150}
+                autoComplete="email"
+                value={workEmail}
+                onChange={(e) => setWorkEmail(e.target.value)}
+                placeholder="arun@organization.com"
+                className="w-full rounded-xl border border-white/14 bg-[#0C0C0C] px-3.5 py-2.5 text-sm text-white placeholder-[#757671] transition-colors focus:border-[#DAFF01] focus:outline-none"
+              />
             </div>
           </div>
 
           <div>
-            <label htmlFor="message" className="block text-xs uppercase tracking-wider text-on-surface font-label-sm mb-1.5 font-semibold">
-              Project Details &amp; Current Workflow *
+            <label
+              id="contact-project-type-label"
+              htmlFor="contact-project-type"
+              className="mb-1.5 block text-xs font-medium text-white"
+            >
+              Project Type
+            </label>
+            <div ref={dropdownRef} className="relative">
+              <input type="hidden" name="projectType" value={projectType} />
+              <button
+                ref={triggerRef}
+                id="contact-project-type"
+                type="button"
+                role="combobox"
+                aria-labelledby="contact-project-type-label"
+                aria-haspopup="listbox"
+                aria-expanded={dropdownOpen}
+                aria-controls="contact-project-listbox"
+                onClick={() => setDropdownOpen((prev) => !prev)}
+                onKeyDown={handleSelectKeyDown}
+                className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border bg-[#0C0C0C] px-3.5 py-2.5 text-left text-sm text-white transition-[border-color,box-shadow] duration-150 focus:outline-none ${
+                  dropdownOpen
+                    ? "border-[#DAFF01] shadow-[0_0_0_1px_rgba(218,255,1,0.22)]"
+                    : "border-white/14 hover:border-white/30 focus-visible:border-[#DAFF01]"
+                }`}
+              >
+                <span className="truncate">{projectType}</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                  className={`h-4 w-4 shrink-0 transition-transform duration-200 ease-[var(--ease-out)] ${
+                    dropdownOpen
+                      ? "rotate-180 text-[#DAFF01]"
+                      : "text-[#C4C4C4]"
+                  }`}
+                >
+                  <path
+                    d="M4 6l4 4 4-4"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <ul
+                id="contact-project-listbox"
+                role="listbox"
+                aria-labelledby="contact-project-type-label"
+                aria-hidden={!dropdownOpen}
+                className={`absolute top-[calc(100%+6px)] right-0 left-0 z-30 origin-top rounded-xl border border-white/14 bg-[#141414] p-1.5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.95)] backdrop-blur-xl transition-[opacity,transform] duration-150 ease-[var(--ease-out)] ${
+                  dropdownOpen
+                    ? "translate-y-0 scale-100 opacity-100"
+                    : "pointer-events-none -translate-y-1 scale-[0.98] opacity-0"
+                }`}
+              >
+                {PROJECT_TYPES.map((option) => {
+                  const selected = option === projectType;
+                  return (
+                    <li
+                      key={option}
+                      role="option"
+                      aria-selected={selected}
+                    >
+                      <button
+                        type="button"
+                        tabIndex={dropdownOpen ? 0 : -1}
+                        onClick={() => {
+                          setProjectType(option);
+                          setDropdownOpen(false);
+                          triggerRef.current?.focus();
+                        }}
+                        className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100 ${
+                          selected
+                            ? "bg-[#DAFF01]/14 font-medium text-[#DAFF01]"
+                            : "text-[#C4C4C4] hover:bg-white/[0.06] hover:text-white"
+                        }`}
+                      >
+                        <span className="truncate">{option}</span>
+                        {selected && (
+                          <svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 shrink-0 text-[#DAFF01]"
+                          >
+                            <path
+                              d="M3.5 8.5 6.5 11.5 12.5 4.5"
+                              stroke="currentColor"
+                              strokeWidth="1.75"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="contact-summary"
+              className="mb-1.5 block text-xs font-medium text-white"
+            >
+              Project Summary &amp; Timeline{" "}
+              <span className="text-[#DAFF01]">*</span>
             </label>
             <textarea
-              id="message"
-              name="message"
+              id="contact-summary"
+              name="summary"
               required
+              minLength={10}
+              maxLength={3000}
               rows={4}
-              value={formData.message}
-              onChange={handleChange}
-              placeholder="Tell us about the manual tasks, data pipelines, tools, or website requirements you want addressed..."
-              className="w-full bg-[#111317] border border-white/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary text-white placeholder-on-surface-variant/50 transition-colors resize-none leading-relaxed"
+              value={summary}
+              onChange={(e) => setSummary(e.target.value)}
+              placeholder="Outline your operational requirements, target users, and expected timeline..."
+              className="w-full resize-y rounded-xl border border-white/14 bg-[#0C0C0C] px-3.5 py-2.5 text-sm leading-[1.6] text-white placeholder-[#757671] transition-colors focus:border-[#DAFF01] focus:outline-none"
             />
           </div>
 
+          {TURNSTILE_SITE_KEY && (
+            <div
+              ref={turnstileContainerRef}
+              className="min-h-[65px]"
+              aria-label="Security verification"
+            />
+          )}
+
           {status.type === "error" && (
-            <div className="bg-rose-950/30 border border-rose-500/30 rounded-xl p-3.5 text-sm text-rose-300">
+            <div
+              role="alert"
+              className="rounded-xl border border-red-500/40 bg-red-950/30 px-3.5 py-2.5 text-xs text-red-200"
+            >
               {status.message}
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
-            <button
-              type="submit"
-              disabled={status.type === "loading"}
-              className="btn-primary w-full sm:w-auto px-7 py-3"
+          <button
+            type="submit"
+            disabled={status.type === "loading"}
+            className="pressable group inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#DAFF01]/50 bg-[#DAFF01] px-6 py-2.5 text-sm font-semibold text-[#0C0C0C] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] hover:bg-[#E5FF47] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
+          >
+            <span>
+              {status.type === "loading" ? "Sending..." : "Send Project Brief"}
+            </span>
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+              className="h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-1"
             >
-              {status.type === "loading" ? (
-                <>
-                  <span className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
-                  <span>Submitting...</span>
-                </>
-              ) : (
-                <>
-                  <span>Send Inquiry</span>
-                  <span className="material-symbols-outlined text-base">send</span>
-                </>
-              )}
-            </button>
-            <span className="text-xs text-on-surface-variant/70">* Required fields</span>
-          </div>
+              <path
+                d="M3.5 8h9M8.5 4l4 4-4 4"
+                stroke="currentColor"
+                strokeWidth="1.65"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
         </form>
       )}
     </div>

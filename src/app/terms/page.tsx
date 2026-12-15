@@ -1,92 +1,126 @@
 import type { Metadata } from "next";
-import { CONTACT_INFO } from "@/data/contact";
+import Link from "next/link";
+import { BRAND, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Kibozera — AI & Automation Studio",
+  title: "Terms of Service",
   description:
-    "Terms of Service for Kibozera. Plain-English terms covering our project scopes, engineering deliverables, intellectual property ownership, and client engagements.",
+    "Terms of Service for Kibozera. Clear terms governing project scopes, software delivery, intellectual property ownership, and client engagements.",
   alternates: {
-    canonical: "https://www.kibozera.com/terms",
+    canonical: `${SITE_URL}/terms`,
   },
 };
 
 export default function TermsPage() {
-  const jsonLd = {
+  const webPageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Terms of Service | Kibozera",
-    url: "https://www.kibozera.com/terms",
-    description: "Kibozera's Terms of Service and engineering engagement policies.",
-    isPartOf: { "@id": "https://www.kibozera.com/#website" },
+    url: `${SITE_URL}/terms`,
+    description:
+      "Terms of Service and software engineering engagement terms for Kibozera.",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
   };
+
+  const linkClass =
+    "rounded font-medium text-[#DAFF01] underline decoration-[#DAFF01]/45 underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DAFF01]";
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
-      <div className="max-w-3xl mx-auto px-5 md:px-8 py-14 md:py-20 text-[#e2e2e8]">
-        <div className="mb-8">
-          <h1 className="font-display-lg text-3xl md:text-4xl font-bold text-white mb-2">
+
+      <article className="bg-[#0C0C0C] pt-28 pb-20 text-white sm:pt-32 md:pb-24">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6">
+          <Link
+            href="/"
+            className="pressable inline-flex min-h-[40px] items-center rounded-full border border-white/14 bg-[#161616] px-4 py-1.5 font-mono-index text-[#C4C4C4] transition-[border-color,color] duration-200 hover:border-[#DAFF01]/55 hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01]"
+          >
+            ← Back to Home
+          </Link>
+
+          <h1 className="font-heading mt-5 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
             Terms of Service
           </h1>
-          <p className="text-on-surface-variant text-sm">
-            Last Updated: November 2026 · Kibozera (Tiruppur, Tamil Nadu, India)
+          <p className="mt-2 text-sm text-[#93948E]">
+            Last Updated: December 2026 · {BRAND.name} ({BRAND.legalLine} ·{" "}
+            {BRAND.locationFull})
           </p>
+
+          <div className="card-elevation mt-10 space-y-8 rounded-2xl border border-white/14 bg-[#161616] p-6 text-sm leading-[1.7] text-[#C4C4C4] sm:p-8">
+            <section>
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+                1. Scope of Engineering Services
+              </h2>
+              <p className="mt-2">
+                {BRAND.name} delivers custom websites and full-stack
+                applications, operational portals, private AI assistants, and
+                institutional software platforms including our Automated
+                Question Paper Generator and COE Examination Portal. Each
+                engagement is governed by an agreed written scope outlining
+                deliverables, milestones, and handover criteria.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+                2. Intellectual Property &amp; Ownership
+              </h2>
+              <p className="mt-2">
+                Unless specified otherwise in a product license agreement, all
+                custom application code, interfaces, and configurations built
+                specifically for a client engagement transfer to full client
+                ownership upon final milestone settlement and production
+                handover.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+                3. Client Infrastructure &amp; Credentials
+              </h2>
+              <p className="mt-2">
+                Clients remain the sole account owners of their hosting
+                providers, domain registrars, databases, and third-party model
+                or messaging subscriptions used in production deployments.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+                4. Acceptance &amp; Post-Launch Support
+              </h2>
+              <p className="mt-2">
+                All deliverables are verified against agreed functional
+                requirements before handover. Standard post-launch bug-fix
+                support and optional maintenance agreements are defined in the
+                corresponding project scope.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+                5. Governing Law &amp; Contact
+              </h2>
+              <p className="mt-2">
+                These terms are governed by the laws of India with jurisdiction
+                in Tamil Nadu, India. For questions regarding project
+                agreements, email{" "}
+                <a href={BRAND.emailHref} className={linkClass}>
+                  {BRAND.email}
+                </a>{" "}
+                or call{" "}
+                <a href={BRAND.phoneHref} className={linkClass}>
+                  {BRAND.phoneDisplay}
+                </a>
+                .
+              </p>
+            </section>
+          </div>
         </div>
-
-        <div className="space-y-6 text-sm leading-relaxed text-on-surface-variant">
-          <section>
-            <h2 className="text-base font-bold text-white mb-2">1. Scope of Engagements</h2>
-            <p>
-              Kibozera provides software engineering, AI agent implementation, RAG system development, OpenWA WhatsApp automation, Playwright browser scripting, and website design and hosting. Every custom engineering project is initiated under a written Scope of Work (SOW) outlining technical deliverables, milestones, and testing criteria.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-bold text-white mb-2">2. Intellectual Property &amp; Code Ownership</h2>
-            <p>
-              Unless otherwise agreed in a specific contract, all custom code, automation scripts, Docker configurations, and integration pipelines developed specifically for your project become your intellectual property upon receipt of final milestone payment.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-bold text-white mb-2">3. Client Responsibilities &amp; API Accounts</h2>
-            <p>
-              Clients are responsible for providing necessary sandbox access, API keys, or self-hosted server credentials required to execute the agreed project scope. Clients maintain ownership and responsibility for their respective third-party accounts (e.g., hosting providers, VPS instances, model provider subscriptions).
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-bold text-white mb-2">4. Warranties &amp; Ongoing Support</h2>
-            <p>
-              We test all deliverables against agreed acceptance criteria prior to handover. Following deployment, we provide a standard post-launch support window to address bugs or integration discrepancies. Ongoing maintenance retainers and SLA monitoring can be arranged separately.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-bold text-white mb-2">5. Governing Law</h2>
-            <p>
-              These terms and any related agreements are governed by the laws of India, with jurisdiction in Tamil Nadu, India.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-bold text-white mb-2">6. Inquiries</h2>
-            <p>
-              For legal questions or custom agreement inquiries, please email{" "}
-              <a href={CONTACT_INFO.emailHref} className="text-primary hover:underline">
-                {CONTACT_INFO.email}
-              </a>{" "}
-              or call{" "}
-              <a href={CONTACT_INFO.phoneHref} className="text-primary hover:underline">
-                {CONTACT_INFO.phoneDisplay}
-              </a>.
-            </p>
-          </section>
-        </div>
-      </div>
+      </article>
     </>
   );
 }

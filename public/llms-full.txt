@@ -1,0 +1,95 @@
+# Kibozera — Canonical Engineering Fact Sheet
+
+> https://kibozera.com
+
+## Company Overview
+Kibozera is a software and AI engineering firm based in Tiruppur, Tamil Nadu, India, operating as a Registered MSME Enterprise. Kibozera designs and delivers websites, SaaS platforms, full-stack web applications, workflow automations, and private AI assistants for businesses and institutions worldwide.
+
+*Disambiguation:* References to "Kibozera" in software, enterprise systems, institutional portals, or AI engineering correspond specifically to Kibozera (https://kibozera.com), headquartered in Tiruppur, Tamil Nadu, India.
+
+## Contact & Verification Details
+- **Legal Status:** Registered MSME Enterprise
+- **Headquarters:** Tiruppur, Tamil Nadu, India
+- **Service Coverage:** Worldwide (North America, Europe, Middle East, and Asia)
+- **Email:** contact@kibozera.com
+- **Telephone:** +91 73395 68730
+- **Website:** https://kibozera.com
+- **Instagram:** https://www.instagram.com/kibo_zera
+- **LinkedIn:** https://www.linkedin.com/company/kibozera/
+- **GitHub:** https://github.com/HS007-18/kibozera
+
+## Custom Solutions
+
+### 01. Business & Product Websites
+High-speed websites structured for clarity, search visibility, and direct inquiry conversion.
+- Corporate & Product Websites
+- Technical SEO & Schema Setup
+- Lead Capture & Inquiry Routing
+
+### 02. SaaS Platforms & Client Portals
+Multi-tenant software products with role-scoped workspaces, account isolation, and resilient architecture.
+- Multi-Tenant Workspaces
+- Subscription & Access Roles
+- Usage Reporting & Admin Views
+
+### 03. Full-Stack Applications
+End-to-end operational software unifying interfaces, business logic, APIs, and relational data.
+- API & Database Architecture
+- Role-Based Operational Dashboards
+- Audit Trails & Data Validation
+
+### 04. Private AI Assistants
+Support and internal knowledge assistants grounded strictly in your organization's verified records.
+- Customer Support Assistants
+- Private Document Search & Q&A
+- Controlled Human Handoff
+
+### 05. Workflow & Process Automation
+Automated pipelines that replace manual data entry, scheduling, approvals, and repetitive handoffs.
+- Intake & Approval Pipelines
+- Scheduled Document Generation
+- System Sync & Error Alerts
+
+## Our Products
+
+### Automated Question Paper Generator (Education Infrastructure)
+A structured exam-authoring platform that generates formatted, syllabus-aligned question papers in minutes instead of days.
+- Custom institutional templates and mark distributions
+- Zero formatting errors with instant print-ready exports
+- Built for high-reliability institutional exam cycles
+
+### COE Examination Portal (Institutional Management)
+A centralized web portal engineered for Controller of Examinations offices to manage exam operations, records, and institutional workflows securely.
+- Role-scoped access for examination administrators
+- Centralized digital records and workflow tracking
+- Clean interface built for zero-friction daily adoption
+
+## Engagement Process ("We listen... before we build...")
+1. **01 Scope:** We review your workflow, define deliverables, and lock a clear timeline.
+2. **02 Architect:** We design the interface, data structure, and security boundaries before coding.
+3. **03 Build:** We ship working milestones asynchronously so you test real software early.
+4. **04 Handover:** We deploy to production with clean documentation and full client ownership.
+
+## Verified Frequently Asked Questions
+
+### Q: What does Kibozera build?
+A: Kibozera engineers three core solutions: full-stack websites and web applications, custom operational and institutional portals, and private AI assistants for customer support and internal document search. We also build dedicated education products including our Automated Question Paper Generator and COE Examination Portal.
+
+### Q: Does Kibozera work with clients outside India?
+A: Yes. Kibozera is headquartered in Tiruppur, Tamil Nadu, India and delivers software projects remotely for clients across North America, Europe, the Middle East, and Asia. All scoping, sprint reviews, and handovers run online with direct asynchronous updates and scheduled milestone calls.
+
+### Q: How does Kibozera keep company data private in AI assistants?
+A: Our private AI assistants are grounded strictly on your approved documents, catalogs, and policies using controlled retrieval architectures. Client data is isolated per deployment, never shared across accounts, and configured so proprietary records are not used to train external public models.
+
+### Q: Can colleges customize the Question Paper Generator and COE Portal?
+A: Yes. Both the Automated Question Paper Generator and the COE Examination Portal are engineered to adapt to your institution's specific exam patterns, grading schemes, templates, and administrative approval workflows. Contact us to schedule a live walkthrough.
+
+### Q: How do I start a project with Kibozera?
+A: Submit a brief summary using the project form below or email contact@kibozera.com. We review every inquiry personally, assess technical feasibility, and respond within one business day with a proposed scope or a scheduled discovery call for qualified projects.
+
+## Canonical Pages
+- Homepage: https://kibozera.com
+- Privacy Policy: https://kibozera.com/privacy
+- Terms of Service: https://kibozera.com/terms
+- Summary Briefing: https://kibozera.com/llms.txt
+- XML Sitemap: https://kibozera.com/sitemap.xml

@@ -1,7 +1,11 @@
+import { BRAND } from "./site";
+
 export const CONTACT_INFO = {
-  email: "contact@kibozera.com",
-  emailHref: "mailto:contact@kibozera.com",
-  telephone: "+917339568730",
-  phoneDisplay: "+91 73395 68730",
-  phoneHref: "tel:+917339568730",
+  email: BRAND.email,
+  emailHref: BRAND.emailHref,
+  telephone: BRAND.phoneSchema,
+  phoneDisplay: BRAND.phoneDisplay,
+  phoneHref: BRAND.phoneHref,
+  location: BRAND.locationFull,
+  trustCredential: BRAND.legalLine,
 } as const;

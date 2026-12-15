@@ -1,82 +1,80 @@
 "use client";
 
 import { useState } from "react";
-import Reveal from "../ui/Reveal";
-import { faqs, FAQItem } from "@/data/faqs";
-
-export type { FAQItem };
-
-
+import { FAQ_ITEMS } from "@/data/site";
+import Reveal from "@/components/ui/Reveal";
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggle = (idx: number) => {
-    // Single-open accordion: collapses previous when new one opens
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-14 md:py-20 relative overflow-hidden bg-[#050608]" id="faq">
-      <div className="max-w-3xl mx-auto px-5 md:px-margin-desktop relative z-10">
-        <Reveal>
-          <div className="text-center mb-10 md:mb-12">
-            <h2 className="font-headline-md text-2xl md:text-4xl font-bold text-white mb-3">
-              Common Questions
+    <section
+      id="faq"
+      aria-labelledby="faq-heading"
+      className="border-t border-white/10 bg-[#0C0C0C] py-20 md:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="mx-auto max-w-3xl">
+          <Reveal>
+            <h2
+              id="faq-heading"
+              className="font-heading text-center text-2xl font-bold leading-tight text-white sm:text-3xl md:text-[34px]"
+            >
+              Clear answers before we start.
             </h2>
-            <div className="h-0.5 w-16 bg-primary/40 mx-auto rounded-full mb-3" />
-            <p className="text-on-surface-variant text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-              Direct, factual answers about our engineering capabilities, tools, and collaboration model.
-            </p>
-          </div>
-        </Reveal>
+          </Reveal>
 
-        <div className="flex flex-col gap-3">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={faq.question}
-                className={`rounded-xl border transition-colors duration-200 overflow-hidden ${
-                  isOpen
-                    ? "border-primary/40 bg-white/[0.03]"
-                    : "border-white/10 bg-white/[0.015] hover:border-white/20 hover:bg-white/[0.025]"
-                }`}
-              >
-                <button
-                  type="button"
-                  className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer focus:outline-none"
-                  onClick={() => toggle(idx)}
-                  aria-expanded={isOpen}
-                >
-                  <span className="font-semibold text-sm md:text-base text-white leading-snug">
-                    {faq.question}
-                  </span>
-                  <span
-                    className={`material-symbols-outlined text-xl flex-shrink-0 transition-transform duration-200 ${
-                      isOpen ? "text-primary rotate-180" : "text-on-surface-variant"
+          <Reveal delayMs={80}>
+            <dl className="mt-10 divide-y divide-white/12 border-y border-white/12">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openIndex === idx;
+              const panelId = `faq-panel-${idx}`;
+
+              return (
+                <div key={item.question} className="py-5">
+                  <dt>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenIndex(isOpen ? null : idx)}
+                      className="flex w-full cursor-pointer items-center justify-between gap-6 rounded text-left text-base font-medium text-white transition-colors hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DAFF01]"
+                    >
+                      <span>{item.question}</span>
+                      <span
+                        aria-hidden="true"
+                        className="relative flex h-5 w-5 shrink-0 items-center justify-center text-[#C4C4C4]"
+                      >
+                        <span className="h-[1.5px] w-3 bg-current" />
+                        <span
+                          className={`absolute h-3 w-[1.5px] bg-current transition-transform duration-200 ease-[var(--ease-out)] ${
+                            isOpen ? "scale-y-0" : "scale-y-100"
+                          }`}
+                        />
+                      </span>
+                    </button>
+                  </dt>
+
+                  {/* Keep all answers rendered in SSR HTML DOM at all times; toggle visually via CSS Grid rows */}
+                  <dd
+                    id={panelId}
+                    className={`grid transition-[grid-template-rows,opacity] duration-250 ease-[var(--ease-out)] ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
                     }`}
-                    aria-hidden="true"
                   >
-                    expand_more
-                  </span>
-                </button>
-
-                {/* Instant text display when open, no sluggish delayed text fade-in */}
-                <div
-                  className={`grid transition-[grid-template-rows] duration-200 ease-out ${
-                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-sm text-on-surface-variant leading-relaxed border-t border-white/5 pt-3.5">
-                      {faq.answer}
-                    </p>
-                  </div>
+                    <div className="overflow-hidden">
+                      <p className="pt-3 pr-8 text-sm leading-[1.65] text-[#C4C4C4]">
+                        {item.answer}
+                      </p>
+                    </div>
+                  </dd>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </dl>
+        </Reveal>
         </div>
       </div>
     </section>

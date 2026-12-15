@@ -1,98 +1,80 @@
-import type { Metadata } from "next";
-import { Inter, Outfit, Geist } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
+import { Plus_Jakarta_Sans, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import FloatingContactRail from "@/components/layout/FloatingContactRail";
+import { BRAND, SITE_URL } from "@/data/site";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
 
 const inter = Inter({
+  subsets: ["latin"],
   variable: "--font-inter",
-  subsets: ["latin"],
   display: "swap",
 });
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
+  weight: "500",
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  display: "swap",
-});
+const SITE_TITLE =
+  "Kibozera — Full-Stack Web Platforms, Operational Portals & Private AI";
+const SITE_DESCRIPTION =
+  "Kibozera engineers custom websites, full-stack applications, operational portals, and private AI assistants, alongside our Question Paper Generator and COE Portal.";
+
+export const viewport: Viewport = {
+  themeColor: "#0C0C0C",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.kibozera.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Kibozera — AI Agents, Local AI & Workflow Automation Studio",
+    default: SITE_TITLE,
     template: "%s | Kibozera",
   },
-  description:
-    "Kibozera is an AI and automation engineering studio based in Tiruppur, Tamil Nadu. We build custom AI agents, private local AI infrastructure, RAG systems, OpenWA WhatsApp automations, and fast websites for businesses worldwide.",
-  keywords: [
-    // Brand
-    "Kibozera",
-    "Kibozera AI",
-    "Kibozera automation",
-    "Kibozera studio",
-    // Core services & tooling
-    "AI agents",
-    "local AI infrastructure",
-    "RAG systems",
-    "OpenWA WhatsApp automation",
-    "Playwright automation",
-    "browser automation",
-    "custom AI chatbot",
-    "Next.js web development",
-    "workflow automation",
-    // Location & studio
-    "AI studio India",
-    "automation studio Tamil Nadu",
-    "AI company Tiruppur",
-    "custom AI engineering",
-    "private LLM deployment",
-  ],
-  authors: [{ name: "Kibozera Engineering", url: "https://www.kibozera.com/about" }],
-  creator: "Kibozera",
-  publisher: "Kibozera",
+  description: SITE_DESCRIPTION,
+  applicationName: BRAND.name,
+  authors: [{ name: BRAND.name, url: SITE_URL }],
+  creator: BRAND.name,
+  publisher: BRAND.name,
   category: "Technology",
-  classification: "AI & Automation Engineering",
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
     alternateLocale: ["en_US", "en_GB"],
-    url: "https://www.kibozera.com",
-    title: "Kibozera — AI Agents, Local AI & Workflow Automation Studio",
-    description:
-      "Kibozera builds private local AI setups, custom agents, RAG systems, OpenWA WhatsApp automations, and fast websites. Based in Tiruppur, India — serving clients worldwide.",
-    siteName: "Kibozera",
+    url: SITE_URL,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: BRAND.name,
     images: [
       {
-        url: "/kz.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Kibozera — AI & Automation Engineering Studio",
+        alt: "Kibozera — Software and AI systems built for operations",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    site: "@kibozera",
-    creator: "@kibozera",
-    title: "Kibozera — AI Agents, Local AI & Automation",
-    description:
-      "Custom AI agents, local LLM setups, RAG systems, OpenWA WhatsApp bots, and fast websites. Based in Tamil Nadu, serving worldwide.",
-    images: ["/kz.png"],
-  },
-  alternates: {
-    canonical: "https://www.kibozera.com",
-    languages: {
-      "x-default": "https://www.kibozera.com",
-      en: "https://www.kibozera.com",
-      "en-IN": "https://www.kibozera.com",
-    },
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/opengraph-image"],
   },
   verification: {
     google: "google2237a5bb1077df81",
@@ -106,9 +88,9 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
       "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
     },
   },
   other: {
@@ -116,44 +98,27 @@ export const metadata: Metadata = {
     "geo.placename": "Tiruppur, Tamil Nadu",
     "geo.position": "11.1085;77.3411",
     ICBM: "11.1085, 77.3411",
-    "theme-color": "#b8c3ff",
-    "msapplication-TileColor": "#050608",
-    "application-name": "Kibozera",
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Reading x-nonce forces dynamic SSR so Next.js automatically applies the per-request CSP nonce to hydration scripts
+  const headersList = await headers();
+  void headersList.get("x-nonce");
+
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${outfit.variable} ${geist.variable} dark h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${ibmPlexMono.variable} h-full`}
     >
-      <head>
-        {/* Preconnect for faster font loading */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-        {/* Material Symbols font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          rel="stylesheet"
-        />
-
-        {/* Preload hero image for LCP */}
-        <link rel="preload" as="image" href="/kz.png" fetchPriority="high" />
-
-        {/* Theme color for mobile browsers */}
-        <meta name="theme-color" content="#b8c3ff" />
-        <meta name="msapplication-navbutton-color" content="#050608" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-      </head>
-      <body className="min-h-full flex flex-col font-body-md text-body-md scrollbar-custom bg-[#050608] text-[#e2e2e8]">
+      <body className="flex min-h-full flex-col bg-[#0C0C0C] text-white antialiased selection:bg-[#DAFF01] selection:text-[#0C0C0C]">
         <Header />
-        <main className="flex-grow pt-20 md:pt-24">{children}</main>
+        <main className="flex-1">{children}</main>
+        <FloatingContactRail />
         <Footer />
       </body>
     </html>

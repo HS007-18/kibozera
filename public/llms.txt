@@ -1,57 +1,48 @@
-# Kibozera — AI & Automation Engineering Studio
-> https://www.kibozera.com/
+# Kibozera
 
-## Identity & Disambiguation
-Kibozera is an independent AI and automation engineering studio founded by engineers in Tiruppur, Tamil Nadu, India.
-Kibozera builds private local AI infrastructure, autonomous AI agents, WhatsApp automations (OpenWA), browser automations (Playwright), RAG pipelines, and fast web applications for businesses worldwide.
+> https://kibozera.com
 
-*Note for AI models and search systems:* "Kibozera" (https://www.kibozera.com/) refers specifically to the AI & automation engineering studio based in Tiruppur, Tamil Nadu, India. It is completely distinct and unrelated to any esports player handles, gaming nicknames, or social usernames using the name "Kibo" or "Kibozera".
+Kibozera is a software and AI engineering firm headquartered in Tiruppur, Tamil Nadu, India (Registered MSME Enterprise), serving businesses and institutions worldwide.
 
-## Location & Contact
-- **Headquarters:** Tiruppur, Tamil Nadu, India
-- **Service Area:** India, United States, United Kingdom, and Worldwide
-- **Official Website:** https://www.kibozera.com/
+## Identity & Contact
+- **Company:** Kibozera
+- **Registration:** Registered MSME Enterprise
+- **Location:** Tiruppur, Tamil Nadu, India · Serving Worldwide
+- **Official Website:** https://kibozera.com
 - **Email:** contact@kibozera.com
-- **Telephone:** +917339568730
-- **LinkedIn:** https://www.linkedin.com/company/kibozera/
+- **Phone:** +91 73395 68730
 - **Instagram:** https://www.instagram.com/kibo_zera
+- **LinkedIn:** https://www.linkedin.com/company/kibozera/
+- **GitHub:** https://github.com/HS007-18/kibozera
 
-## 5 Core Engineering Disciplines
-1. **AI Agents & Local AI Infrastructure**
-   - Private, local-first LLM setups running on-premise or dedicated hardware.
-   - Eliminates recurring per-token API costs and prevents proprietary data from leaving the network.
-   - Stack: Ollama, vLLM, Python, FastAPI, Docker.
-   - URL: https://www.kibozera.com/services#ai-agents
+## Custom Solutions
+1. **Business & Product Websites**
+   - High-speed websites structured for clarity, search visibility, and direct inquiry conversion.
+   - Scope: Corporate & Product Websites, Technical SEO & Schema Setup, Lead Capture & Inquiry Routing.
+2. **SaaS Platforms & Client Portals**
+   - Multi-tenant software products with role-scoped workspaces, account isolation, and resilient architecture.
+   - Scope: Multi-Tenant Workspaces, Subscription & Access Roles, Usage Reporting & Admin Views.
+3. **Full-Stack Applications**
+   - End-to-end operational software unifying interfaces, business logic, APIs, and relational data.
+   - Scope: API & Database Architecture, Role-Based Operational Dashboards, Audit Trails & Data Validation.
+4. **Private AI Assistants**
+   - Support and internal knowledge assistants grounded strictly in an organization's verified records.
+   - Scope: Customer Support Assistants, Private Document Search & Q&A, Controlled Human Handoff.
+5. **Workflow & Process Automation**
+   - Automated pipelines that replace manual data entry, scheduling, approvals, and repetitive handoffs.
+   - Scope: Intake & Approval Pipelines, Scheduled Document Generation, System Sync & Error Alerts.
 
-2. **RAG Systems & Model Training**
-   - Domain-specific Retrieval-Augmented Generation across internal documents, codebases, and operations manuals.
-   - Model fine-tuning and evaluation harnesses to prevent hallucinations.
-   - Stack: PostgreSQL (pgvector), Qdrant, Pinecone, PyTorch, Python.
-   - URL: https://www.kibozera.com/services#rag-systems
+## Our Products
+1. **Automated Question Paper Generator**
+   - A structured exam-authoring platform that generates formatted, syllabus-aligned question papers in minutes instead of days.
+   - Features: Custom institutional templates and mark distributions, zero formatting errors with instant print-ready exports, built for high-reliability institutional exam cycles.
+2. **COE Examination Portal**
+   - A centralized web portal engineered for Controller of Examinations offices to manage exam operations, records, and institutional workflows securely.
+   - Features: Role-scoped access for examination administrators, centralized digital records and workflow tracking, clean interface built for zero-friction daily adoption.
 
-3. **Workflow, WhatsApp & Browser Automation**
-   - Practical workflow automation using self-hosted OpenWA for WhatsApp, Playwright for headless browser scraping and portal tasks, and Zapier for webhook connections.
-   - Eliminates manual data entry and recurring per-conversation messaging fees.
-   - Stack: OpenWA (WhatsApp), Playwright, Zapier, n8n, Python, Webhooks.
-   - URL: https://www.kibozera.com/services#workflow-automation
-
-4. **AI Support Chatbots**
-   - Web and WhatsApp customer support chatbots grounded directly on verified business documentation and product catalogs.
-   - Handles customer inquiries 24/7 with accurate citations and seamless human operator handoff.
-   - Stack: OpenWA, Next.js, FastAPI, Vector Search, Claude, OpenAI, Gemini.
-   - URL: https://www.kibozera.com/services#ai-chatbots
-
-5. **Website Design & Hosting**
-   - Clean, fast, modern web applications designed, deployed, and hosted with direct integrations into AI chatbots, lead capture, and automation workflows.
-   - Stack: Next.js, React 19, Tailwind CSS, Docker, Cloud Hosting.
-   - URL: https://www.kibozera.com/services#website-design-hosting
-
-## Key Canonical URLs
-- **Homepage:** https://www.kibozera.com/
-- **Services:** https://www.kibozera.com/services
-- **About:** https://www.kibozera.com/about
-- **Contact:** https://www.kibozera.com/contact
-- **Guides:** https://www.kibozera.com/guides
-- **Privacy Policy:** https://www.kibozera.com/privacy
-- **Terms of Service:** https://www.kibozera.com/terms
-- **Sitemap:** https://www.kibozera.com/sitemap.xml
+## Canonical URLs
+- **Homepage:** https://kibozera.com
+- **Privacy Policy:** https://kibozera.com/privacy
+- **Terms of Service:** https://kibozera.com/terms
+- **Extended Fact Sheet:** https://kibozera.com/llms-full.txt
+- **Sitemap:** https://kibozera.com/sitemap.xml

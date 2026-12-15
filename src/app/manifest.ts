@@ -1,18 +1,18 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Kibozera — AI & Automation Engineering Studio",
+    name: "Kibozera — Software & AI Engineering",
     short_name: "Kibozera",
     description:
-      "Kibozera builds private local AI setups, custom agents, RAG systems, workflow automations, and fast websites for businesses worldwide.",
+      "Kibozera engineers custom websites, full-stack applications, operational portals, and private AI assistants, alongside our Question Paper Generator and COE Portal.",
     start_url: "/",
     display: "standalone",
-    background_color: "#050608",
-    theme_color: "#b8c3ff",
+    background_color: "#0C0C0C",
+    theme_color: "#DAFF01",
     orientation: "portrait-primary",
     scope: "/",
-    lang: "en-IN",
+    lang: "en",
     categories: ["business", "productivity", "technology"],
     icons: [
       {
@@ -25,7 +25,7 @@ export default function manifest(): MetadataRoute.Manifest {
         src: "/kz.png",
         sizes: "512x512",
         type: "image/png",
-        purpose: "maskable",
+        purpose: "any",
       },
     ],
   };

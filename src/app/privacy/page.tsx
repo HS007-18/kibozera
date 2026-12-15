@@ -1,92 +1,129 @@
 import type { Metadata } from "next";
-import { CONTACT_INFO } from "@/data/contact";
+import Link from "next/link";
+import { BRAND, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Kibozera — AI & Automation Studio",
+  title: "Privacy Policy",
   description:
-    "Privacy Policy for Kibozera. Learn how we handle client data, proprietary documents, and ensure confidentiality under strict NDAs for all AI and automation projects.",
+    "Privacy Policy for Kibozera. Learn how we protect inquiry submissions, client operational records, and proprietary documents under strict confidentiality.",
   alternates: {
-    canonical: "https://www.kibozera.com/privacy",
+    canonical: `${SITE_URL}/privacy`,
   },
 };
 
 export default function PrivacyPage() {
-  const jsonLd = {
+  const webPageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Privacy Policy | Kibozera",
-    url: "https://www.kibozera.com/privacy",
-    description: "Kibozera's Privacy Policy and client data protection commitments.",
-    isPartOf: { "@id": "https://www.kibozera.com/#website" },
+    url: `${SITE_URL}/privacy`,
+    description:
+      "Privacy Policy and client data protection standards for Kibozera.",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
   };
+
+  const linkClass =
+    "rounded font-medium text-[#DAFF01] underline decoration-[#DAFF01]/45 underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DAFF01]";
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
-      <div className="max-w-3xl mx-auto px-5 md:px-8 py-14 md:py-20 text-[#e2e2e8]">
-        <div className="mb-8">
-          <h1 className="font-display-lg text-3xl md:text-4xl font-bold text-white mb-2">
+
+      <article className="bg-[#0C0C0C] pt-28 pb-20 text-white sm:pt-32 md:pb-24">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6">
+          <Link
+            href="/"
+            className="pressable inline-flex min-h-[40px] items-center rounded-full border border-white/14 bg-[#161616] px-4 py-1.5 font-mono-index text-[#C4C4C4] transition-[border-color,color] duration-200 hover:border-[#DAFF01]/55 hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01]"
+          >
+            ← Back to Home
+          </Link>
+
+          <h1 className="font-heading mt-5 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
             Privacy Policy
           </h1>
-          <p className="text-on-surface-variant text-sm">
-            Last Updated: November 2026 · Kibozera (Tiruppur, Tamil Nadu, India)
+          <p className="mt-2 text-sm text-[#93948E]">
+            Last Updated: December 2026 · {BRAND.name} ({BRAND.legalLine} ·{" "}
+            {BRAND.locationFull})
           </p>
+
+          <div className="card-elevation mt-10 space-y-8 rounded-2xl border border-white/14 bg-[#161616] p-6 text-sm leading-[1.7] text-[#C4C4C4] sm:p-8">
+            <section>
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+                1. Commitment to Data Confidentiality
+              </h2>
+              <p className="mt-2">
+                {BRAND.name} (&quot;we&quot;, &quot;us&quot;, or
+                &quot;our&quot;) engineers full-stack web platforms, custom
+                operational portals, and private AI assistants. Because our
+                software interacts with internal institutional records,
+                documents, and customer inquiries, we treat data isolation and
+                confidentiality as core engineering requirements.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+                2. Client Data &amp; Non-Disclosure Agreements
+              </h2>
+              <p className="mt-2">
+                All proprietary documents, source code, workflow specifications,
+                and institutional records shared with {BRAND.name} are governed
+                by mutual confidentiality obligations. Client data is isolated
+                per deployment and is never used to train external public AI
+                models.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+                3. Private AI &amp; Institutional Deployments
+              </h2>
+              <p className="mt-2">
+                Our private AI assistants are grounded strictly on your
+                approved company documents, catalogs, and policies. Institutional
+                systems, including the Automated Question Paper Generator and
+                COE Examination Portal, are engineered with role-scoped access
+                boundaries so sensitive records remain under your administrative
+                control.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+                4. Information Collected Through This Website
+              </h2>
+              <p className="mt-2">
+                When you submit the project inquiry form on our website, we
+                collect your full name, work email address, selected project
+                type, and project summary. We use this information solely to
+                assess technical feasibility and respond to your inquiry. We do
+                not sell, rent, or distribute contact records to third parties.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+                5. Contact &amp; Data Requests
+              </h2>
+              <p className="mt-2">
+                For questions about our privacy practices or to request deletion
+                of an inquiry record, contact us at{" "}
+                <a href={BRAND.emailHref} className={linkClass}>
+                  {BRAND.email}
+                </a>{" "}
+                or call{" "}
+                <a href={BRAND.phoneHref} className={linkClass}>
+                  {BRAND.phoneDisplay}
+                </a>
+                .
+              </p>
+            </section>
+          </div>
         </div>
-
-        <div className="space-y-6 text-sm leading-relaxed text-on-surface-variant">
-          <section>
-            <h2 className="text-base font-bold text-white mb-2">1. Our Commitment to Data Privacy</h2>
-            <p>
-              Kibozera (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) is an AI and automation engineering studio based in Tiruppur, Tamil Nadu, India. Because we build systems that interact with internal databases, documents, and messaging channels, we treat data privacy and confidentiality as first-class engineering requirements.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-bold text-white mb-2">2. Client Data &amp; Non-Disclosure Agreements (NDAs)</h2>
-            <p>
-              All proprietary data, source code, workflow credentials, and operational documents provided to Kibozera are governed by mutual Non-Disclosure Agreements. We never use client proprietary data or business documents to train public or commercial third-party foundation models.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-bold text-white mb-2">3. Local-First &amp; On-Premise AI Deployment</h2>
-            <p>
-              For clients requiring complete data isolation, we design and deploy local-first AI architectures using self-hosted runtimes (e.g., Ollama, vLLM, private pgvector). Under this architecture, no text prompts, embeddings, or customer records leave your private infrastructure or Virtual Private Cloud (VPC).
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-bold text-white mb-2">4. Information We Collect on This Website</h2>
-            <p>
-              When you submit our contact form, we collect the details you provide: your name, business email address, company name, primary automation requirements, and project description. We use this information solely to evaluate your technical requirements and respond to your inquiry.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-bold text-white mb-2">5. Third-Party Services &amp; APIs</h2>
-            <p>
-              When developing cloud-connected automations (such as OpenWA WhatsApp bots, Playwright scripts, or Zapier webhooks), data processing occurs only through the infrastructure endpoints specified and approved by you. We do not sell, rent, or monetize your contact or project data to third-party advertisers.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-bold text-white mb-2">6. Contact &amp; Inquiries</h2>
-            <p>
-              For questions regarding our privacy practices, security protocols, or to request data deletion, contact us directly at{" "}
-              <a href={CONTACT_INFO.emailHref} className="text-primary hover:underline">
-                {CONTACT_INFO.email}
-              </a>{" "}
-              or call{" "}
-              <a href={CONTACT_INFO.phoneHref} className="text-primary hover:underline">
-                {CONTACT_INFO.phoneDisplay}
-              </a>.
-            </p>
-          </section>
-        </div>
-      </div>
+      </article>
     </>
   );
 }

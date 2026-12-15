@@ -1,13 +1,13 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/data/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        // General search & indexing bots: allow all public routes, disallow API
         userAgent: "*",
-        allow: ["/", "/about", "/services", "/contact", "/guides", "/privacy", "/terms"],
-        disallow: ["/api/"],
+        allow: "/",
+        disallow: "/api/",
       },
       {
         userAgent: "Googlebot",
@@ -20,25 +20,47 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/api/",
       },
       {
-        // OpenAI Search & Answer Engine
         userAgent: "OAI-SearchBot",
         allow: "/",
         disallow: "/api/",
       },
       {
-        // Perplexity AI search crawler
+        userAgent: "ChatGPT-User",
+        allow: "/",
+        disallow: "/api/",
+      },
+      {
         userAgent: "PerplexityBot",
         allow: "/",
         disallow: "/api/",
       },
       {
-        // Anthropic Claude search bot
+        userAgent: "Perplexity-User",
+        allow: "/",
+        disallow: "/api/",
+      },
+      {
+        userAgent: "Claude-SearchBot",
+        allow: "/",
+        disallow: "/api/",
+      },
+      {
         userAgent: "ClaudeBot",
         allow: "/",
         disallow: "/api/",
       },
+      {
+        userAgent: "GPTBot",
+        allow: "/",
+        disallow: "/api/",
+      },
+      {
+        userAgent: "Google-Extended",
+        allow: "/",
+        disallow: "/api/",
+      },
     ],
-    sitemap: "https://www.kibozera.com/sitemap.xml",
-    host: "https://www.kibozera.com",
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }
