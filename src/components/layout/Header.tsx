@@ -186,7 +186,7 @@ export default function Header() {
               : "pointer-events-none h-0 -translate-y-2 scale-95 overflow-hidden opacity-0"
           }`}
         >
-          <div className="flex flex-col gap-1 rounded-2xl border border-white/14 bg-[#0B101C]/92 p-3 shadow-2xl backdrop-blur-2xl">
+          <div className="flex flex-col gap-1 rounded-2xl border border-white/14 bg-[#0B101C]/98 p-3 shadow-2xl backdrop-blur-2xl">
             {NAV_LINKS.map((link) => {
               const active = activeHref === link.href;
               return (
