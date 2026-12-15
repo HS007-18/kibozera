@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { CONTACT_INFO } from "@/data/contact";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -48,8 +49,13 @@ export default function Footer() {
     },
     {
       label: "Email Kibozera",
-      href: "mailto:kibozera.services@gmail.com",
+      href: CONTACT_INFO.emailHref,
       icon: <span className="material-symbols-outlined text-base" aria-hidden="true">mail</span>,
+    },
+    {
+      label: "Call Kibozera",
+      href: CONTACT_INFO.phoneHref,
+      icon: <span className="material-symbols-outlined text-base" aria-hidden="true">call</span>,
     },
   ];
 
@@ -79,8 +85,14 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <span className="material-symbols-outlined text-sm text-primary">mail</span>
-                <a href="mailto:kibozera.services@gmail.com" className="text-white hover:text-primary transition-colors underline-offset-2 hover:underline">
-                  kibozera.services@gmail.com
+                <a href={CONTACT_INFO.emailHref} className="text-white hover:text-primary transition-colors underline-offset-2 hover:underline">
+                  {CONTACT_INFO.email}
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-sm text-primary">call</span>
+                <a href={CONTACT_INFO.phoneHref} className="text-white hover:text-primary transition-colors underline-offset-2 hover:underline">
+                  {CONTACT_INFO.phoneDisplay}
                 </a>
               </div>
             </div>

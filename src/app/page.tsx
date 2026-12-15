@@ -5,6 +5,7 @@ import PracticalBuilds from "@/components/sections/PracticalBuilds";
 import FAQ from "@/components/sections/FAQ";
 import { faqs } from "@/data/faqs";
 import CTA from "@/components/sections/CTA";
+import { CONTACT_INFO } from "@/data/contact";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -92,8 +93,8 @@ export default function Home() {
         latitude: "11.1085",
         longitude: "77.3411",
       },
-      email: "kibozera.services@gmail.com",
-      telephone: "+919361724730",
+      email: CONTACT_INFO.email,
+      telephone: CONTACT_INFO.telephone,
       areaServed: [
         { "@type": "Country", name: "India" },
         { "@type": "Country", name: "United States" },
@@ -124,8 +125,8 @@ export default function Home() {
       ],
       contactPoint: {
         "@type": "ContactPoint",
-        email: "kibozera.services@gmail.com",
-        telephone: "+919361724730",
+        email: CONTACT_INFO.email,
+        telephone: CONTACT_INFO.telephone,
         contactType: "customer service",
         availableLanguage: ["English", "Tamil"],
         areaServed: "Worldwide",
@@ -142,8 +143,8 @@ export default function Home() {
       description:
         "Kibozera is an AI and automation engineering studio based in Tiruppur, Tamil Nadu. We build AI agents, local AI infrastructure, RAG systems, and custom automation for businesses in India and globally.",
       url: "https://www.kibozera.com",
-      telephone: "+919361724730",
-      email: "kibozera.services@gmail.com",
+      telephone: CONTACT_INFO.telephone,
+      email: CONTACT_INFO.email,
       image: "https://www.kibozera.com/kz.png",
       logo: "https://www.kibozera.com/kz.png",
       priceRange: "$$",

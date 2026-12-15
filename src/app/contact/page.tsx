@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/sections/ContactForm";
+import { CONTACT_INFO } from "@/data/contact";
 
 export const metadata: Metadata = {
   title: "Start a Project | Contact Kibozera",
@@ -71,8 +72,8 @@ export default function ContactPage() {
       mainEntity: {
         "@type": "Organization",
         name: "Kibozera",
-        telephone: "+919361724730",
-        email: "kibozera.services@gmail.com",
+        telephone: CONTACT_INFO.telephone,
+        email: CONTACT_INFO.email,
         address: {
           "@type": "PostalAddress",
           streetAddress: "KIT Campus",
@@ -115,10 +116,25 @@ export default function ContactPage() {
                   <div>
                     <p className="text-xs font-bold text-white uppercase tracking-wider mb-0.5">Direct Email</p>
                     <a
-                      href="mailto:kibozera.services@gmail.com"
+                      href={CONTACT_INFO.emailHref}
                       className="text-sm text-primary hover:underline font-mono"
                     >
-                      kibozera.services@gmail.com
+                      {CONTACT_INFO.email}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 pt-3 border-t border-white/8">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center flex-shrink-0 text-primary">
+                    <span className="material-symbols-outlined text-xl">call</span>
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-white uppercase tracking-wider mb-0.5">Direct Phone</p>
+                    <a
+                      href={CONTACT_INFO.phoneHref}
+                      className="text-sm text-primary hover:underline font-mono"
+                    >
+                      {CONTACT_INFO.phoneDisplay}
                     </a>
                   </div>
                 </div>

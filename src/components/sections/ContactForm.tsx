@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CONTACT_INFO } from "@/data/contact";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -49,10 +50,11 @@ export default function ContactForm() {
       } else {
         throw new Error(data.error || "Failed to submit form.");
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "";
       setStatus({
         type: "error",
-        message: error.message || "An unexpected error occurred. Please reach out to kibozera.services@gmail.com directly.",
+        message: errorMessage || `An unexpected error occurred. Please reach out to ${CONTACT_INFO.email} directly.`,
       });
     }
   };

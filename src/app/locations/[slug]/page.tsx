@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { locations } from "@/data/locations";
+import { CONTACT_INFO } from "@/data/contact";
 import GlowEffect from "@/components/ui/GlowEffect";
 import Reveal from "@/components/ui/Reveal";
 
@@ -62,7 +63,8 @@ export default async function LocationPage({ params }: PageProps) {
       "name": `Kibozera — AI & Automation Services in ${loc.h1.split("in")[1]?.trim() || "India"}`,
       "description": loc.description,
       "url": `https://www.kibozera.com/locations/${loc.slug}`,
-      "telephone": "+91-9943920677",
+      "telephone": CONTACT_INFO.telephone,
+      "email": CONTACT_INFO.email,
       "address": {
         "@type": "PostalAddress",
         "streetAddress": loc.address.split(",")[0] || "",

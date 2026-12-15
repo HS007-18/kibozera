@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CONTACT_INFO } from "@/data/contact";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Kibozera — AI & Automation Studio",
@@ -75,8 +76,12 @@ export default function PrivacyPage() {
             <h2 className="text-base font-bold text-white mb-2">6. Contact &amp; Inquiries</h2>
             <p>
               For questions regarding our privacy practices, security protocols, or to request data deletion, contact us directly at{" "}
-              <a href="mailto:kibozera.services@gmail.com" className="text-primary hover:underline">
-                kibozera.services@gmail.com
+              <a href={CONTACT_INFO.emailHref} className="text-primary hover:underline">
+                {CONTACT_INFO.email}
+              </a>{" "}
+              or call{" "}
+              <a href={CONTACT_INFO.phoneHref} className="text-primary hover:underline">
+                {CONTACT_INFO.phoneDisplay}
               </a>.
             </p>
           </section>

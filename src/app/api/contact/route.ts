@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { CONTACT_INFO } from "@/data/contact";
 
 export async function POST(request: Request) {
   try {
@@ -13,7 +14,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const emailTo = "kibozera.services@gmail.com";
+    const emailTo = process.env.CONTACT_TO || CONTACT_INFO.email;
 
     // Check if SMTP environment variables are set
     const smtpUser = process.env.EMAIL_USER;
@@ -97,7 +98,7 @@ ${message}
     }
 
     return NextResponse.json({ success: true, message: "Inquiry processed successfully." });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[Kibozera API Error] Failed to process contact request:", error);
     return NextResponse.json(
       { error: "Internal server error. Failed to process your request." },

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "../ui/Reveal";
+import { CONTACT_INFO } from "@/data/contact";
 
 export default function CTA() {
   return (
@@ -26,11 +27,11 @@ export default function CTA() {
               </button>
             </Link>
             <a
-              href="mailto:kibozera.services@gmail.com"
+              href={CONTACT_INFO.emailHref}
               className="btn-secondary text-base px-8 py-3.5"
             >
               <span className="material-symbols-outlined text-base">mail</span>
-              <span>kibozera.services@gmail.com</span>
+              <span>{CONTACT_INFO.email}</span>
             </a>
           </div>
         </Reveal>
@@ -70,13 +71,29 @@ export default function CTA() {
 
               {/* Email */}
               <a
-                href="mailto:kibozera.services@gmail.com"
+                href={CONTACT_INFO.emailHref}
                 className="w-10 h-10 rounded-xl border border-white/10 bg-white/[0.02] flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-all duration-200"
                 aria-label="Email Kibozera directly"
               >
                 <span className="material-symbols-outlined text-base">mail</span>
               </a>
+
+              {/* Phone */}
+              <a
+                href={CONTACT_INFO.phoneHref}
+                className="w-10 h-10 rounded-xl border border-white/10 bg-white/[0.02] flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-all duration-200"
+                aria-label="Call Kibozera directly"
+              >
+                <span className="material-symbols-outlined text-base">call</span>
+              </a>
             </div>
+            <a
+              href={CONTACT_INFO.phoneHref}
+              className="inline-flex items-center gap-1.5 text-sm font-mono text-on-surface-variant hover:text-primary transition-colors mt-1"
+            >
+              <span className="material-symbols-outlined text-base text-primary">call</span>
+              <span>{CONTACT_INFO.phoneDisplay}</span>
+            </a>
           </div>
         </Reveal>
       </div>

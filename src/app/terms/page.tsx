@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CONTACT_INFO } from "@/data/contact";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Kibozera — AI & Automation Studio",
@@ -75,8 +76,12 @@ export default function TermsPage() {
             <h2 className="text-base font-bold text-white mb-2">6. Inquiries</h2>
             <p>
               For legal questions or custom agreement inquiries, please email{" "}
-              <a href="mailto:kibozera.services@gmail.com" className="text-primary hover:underline">
-                kibozera.services@gmail.com
+              <a href={CONTACT_INFO.emailHref} className="text-primary hover:underline">
+                {CONTACT_INFO.email}
+              </a>{" "}
+              or call{" "}
+              <a href={CONTACT_INFO.phoneHref} className="text-primary hover:underline">
+                {CONTACT_INFO.phoneDisplay}
               </a>.
             </p>
           </section>
