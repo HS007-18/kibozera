@@ -3,141 +3,220 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+
+const NAV_LINKS = [
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/services" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
+] as const;
+
+function isLinkActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [indicator, setIndicator] = useState<{
+    left: number;
+    width: number;
+    visible: boolean;
+  }>({ left: 0, width: 0, visible: false });
 
-  const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "Services", href: "/services" },
-    { name: "About", href: "/about" },
-    { name: "Contact", href: "/contact" },
-  ];
+  const navTrackRef = useRef<HTMLDivElement>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
-  const handleNavClick = () => {
-    setMenuOpen(false);
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
+  const activeHref =
+    NAV_LINKS.find((link) => isLinkActive(pathname, link.href))?.href ?? null;
+
+  useLayoutEffect(() => {
+    const updateIndicator = () => {
+      if (!activeHref) {
+        setIndicator((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+        return;
+      }
+      const el = linkRefs.current[activeHref];
+      const track = navTrackRef.current;
+      if (!el || !track) return;
+
+      setIndicator({
+        left: el.offsetLeft,
+        width: el.offsetWidth,
+        visible: true,
+      });
+    };
+
+    updateIndicator();
+
+    const track = navTrackRef.current;
+    if (!track || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(updateIndicator);
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [activeHref]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   return (
-    <nav
-      className="fixed w-full top-0 z-50 bg-[#111317]/90 backdrop-blur-md border-b border-white/10"
-      aria-label="Kibozera main navigation"
-    >
-      <div className="flex justify-between items-center max-w-container-max mx-auto px-5 md:px-margin-desktop h-16 md:h-18">
-        {/* Logo — preserves existing asset and link */}
-        <div className="flex items-center gap-4">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 sm:pt-3.5">
+      <div className="mx-auto max-w-6xl">
+        <nav
+          aria-label="Kibozera main navigation"
+          className="relative flex h-14 items-center justify-between rounded-full border border-white/14 bg-[#0B101C]/65 pl-3 pr-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_18px_40px_-18px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:h-16 sm:pl-4 sm:pr-2.5"
+        >
+          {/* Specular top glass highlight */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(184,195,255,0.45),transparent)]"
+          />
+
+          {/* Brand Logo */}
           <Link
             href="/"
-            className="flex items-center gap-3 group"
-            onClick={handleNavClick}
+            onClick={() => setMenuOpen(false)}
             aria-label="Kibozera Home"
+            className="pressable group flex min-h-[44px] items-center gap-2.5 rounded-full py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <Image
-              src="/kz.png"
-              alt="Kibozera Logo"
-              width={34}
-              height={34}
-              className="h-8 w-8 object-contain rounded-md border border-white/10 group-hover:border-primary/50 transition-colors"
-              priority
-            />
-            <span className="text-lg md:text-xl font-bold font-headline-md text-primary tracking-wide group-hover:text-white transition-colors">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/95 p-0.5 shadow-sm transition-transform duration-200 ease-[var(--ease-out)] group-hover:scale-[1.04]">
+              <Image
+                src="/kz.png"
+                alt="Kibozera Logo"
+                width={32}
+                height={32}
+                className="h-full w-full object-contain"
+                priority
+              />
+            </span>
+            <span className="font-headline-md text-base font-bold tracking-wide text-white transition-colors duration-200 group-hover:text-primary sm:text-lg">
               Kibozera
             </span>
           </Link>
-        </div>
 
-        {/* Desktop nav links */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={handleNavClick}
-                className={`text-sm font-medium transition-colors py-1 ${
-                  isActive
-                    ? "text-primary font-bold border-b-2 border-primary"
-                    : "text-on-surface-variant hover:text-white"
-                }`}
-                aria-current={isActive ? "page" : undefined}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
-        </div>
-
-        {/* Right side: CTA + hamburger */}
-        <div className="flex items-center gap-3">
-          <Link href="/contact" className="hidden sm:inline-flex" onClick={handleNavClick}>
-            <button className="btn-primary text-xs md:text-sm px-4 py-2">
-              Start a Project
-            </button>
-          </Link>
-
-          {/* Hamburger button — mobile only */}
-          <button
-            type="button"
-            className="md:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5 rounded-lg border border-white/10 bg-white/5 transition-colors hover:bg-white/10 cursor-pointer"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
+          {/* Desktop Frosted Pill Nav with Sliding Active Indicator */}
+          <div
+            ref={navTrackRef}
+            className="relative hidden items-center rounded-full border border-white/10 bg-white/[0.03] p-1 md:flex"
           >
             <span
-              className={`block w-5 h-0.5 bg-white transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-2" : ""}`}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-1 left-0 rounded-full border border-primary/30 bg-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-[transform,width,opacity] duration-250 ease-[var(--ease-in-out)]"
+              style={{
+                width: `${indicator.width}px`,
+                transform: `translate3d(${indicator.left}px, 0, 0)`,
+                opacity: indicator.visible ? 1 : 0,
+              }}
             />
-            <span
-              className={`block w-5 h-0.5 bg-white transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`}
-            />
-            <span
-              className={`block w-5 h-0.5 bg-white transition-all duration-300 ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`}
-            />
-          </button>
-        </div>
-      </div>
 
-      {/* Mobile menu drawer */}
-      <div
-        id="mobile-menu"
-        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-          menuOpen ? "max-h-[350px] opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="bg-[#111317]/98 backdrop-blur-xl border-t border-white/10 px-5 py-4 flex flex-col gap-1">
-          {navLinks.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={handleNavClick}
-                aria-current={isActive ? "page" : undefined}
-                className={`py-2.5 px-3 rounded-lg text-sm font-medium transition-colors ${
-                  isActive
-                    ? "text-primary bg-primary/10 font-bold"
-                    : "text-on-surface-variant hover:text-white hover:bg-white/5"
+            {NAV_LINKS.map((link) => {
+              const active = activeHref === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  ref={(el) => {
+                    linkRefs.current[link.href] = el;
+                  }}
+                  aria-current={active ? "page" : undefined}
+                  className={`pressable relative z-10 rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    active
+                      ? "text-white"
+                      : "text-on-surface-variant hover:text-white"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Right CTA + Mobile Toggle */}
+          <div className="flex items-center gap-1.5">
+            <Link
+              href="/contact"
+              onClick={() => setMenuOpen(false)}
+              className="pressable hidden min-h-[40px] items-center gap-1.5 rounded-full border border-white/18 bg-primary-container px-4 text-xs font-semibold text-white shadow-[0_6px_20px_-4px_rgba(45,91,255,0.55),inset_0_1px_0_rgba(255,255,255,0.22)] hover:bg-[#3b68ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex md:px-5 md:text-sm"
+            >
+              <span>Start a Project</span>
+            </Link>
+
+            <button
+              ref={toggleRef}
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className="pressable flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] hover:bg-white/[0.1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden"
+            >
+              <span
+                className={`block h-0.5 w-4.5 rounded-full bg-white transition-transform duration-200 ease-[var(--ease-out)] ${
+                  menuOpen ? "translate-y-[4px] rotate-45" : ""
                 }`}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
-          <div className="mt-2 pt-3 border-t border-white/10">
-            <Link href="/contact" onClick={handleNavClick}>
-              <button className="btn-primary w-full py-2.5 text-sm">
-                Start a Project
-              </button>
+              />
+              <span
+                className={`block h-0.5 w-4.5 rounded-full bg-white transition-transform duration-200 ease-[var(--ease-out)] ${
+                  menuOpen ? "-translate-y-[4px] -rotate-45" : ""
+                }`}
+              />
+            </button>
+          </div>
+        </nav>
+
+        {/* Mobile Glass Drawer */}
+        <div
+          id="mobile-menu"
+          aria-hidden={!menuOpen}
+          className={`origin-top transition-[transform,opacity] duration-200 ease-[var(--ease-drawer)] md:hidden ${
+            menuOpen
+              ? "mt-2 translate-y-0 scale-100 opacity-100"
+              : "pointer-events-none h-0 -translate-y-2 scale-95 overflow-hidden opacity-0"
+          }`}
+        >
+          <div className="flex flex-col gap-1 rounded-2xl border border-white/14 bg-[#0B101C]/92 p-3 shadow-2xl backdrop-blur-2xl">
+            {NAV_LINKS.map((link) => {
+              const active = activeHref === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  tabIndex={menuOpen ? 0 : -1}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`pressable flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium transition-colors duration-150 ${
+                    active
+                      ? "border border-primary/25 bg-primary/15 text-white"
+                      : "text-on-surface-variant hover:bg-white/[0.06] hover:text-white"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
+            <Link
+              href="/contact"
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={() => setMenuOpen(false)}
+              className="pressable mt-1.5 flex min-h-[44px] items-center justify-center rounded-xl bg-primary-container px-4 text-sm font-semibold text-white shadow-[0_6px_20px_-4px_rgba(45,91,255,0.5)] hover:bg-[#3b68ff]"
+            >
+              Start a Project
             </Link>
           </div>
         </div>
       </div>
-    </nav>
+    </header>
   );
 }

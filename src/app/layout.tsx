@@ -153,7 +153,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-body-md text-body-md scrollbar-custom bg-[#050608] text-[#e2e2e8]">
         <Header />
-        <main className="flex-grow pt-16 md:pt-18">{children}</main>
+        <main className="flex-grow pt-20 md:pt-24">{children}</main>
         <Footer />
       </body>
     </html>
