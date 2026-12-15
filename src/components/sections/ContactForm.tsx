@@ -274,7 +274,7 @@ export default function ContactForm({
                 autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="Arun Kumar"
+                placeholder="xx"
                 className="w-full rounded-xl border border-white/14 bg-[#0C0C0C] px-3.5 py-2.5 text-sm text-white placeholder-[#757671] transition-colors focus:border-[#DAFF01] focus:outline-none"
               />
             </div>
@@ -295,7 +295,7 @@ export default function ContactForm({
                 autoComplete="email"
                 value={workEmail}
                 onChange={(e) => setWorkEmail(e.target.value)}
-                placeholder="arun@organization.com"
+                placeholder="xx@organization.com"
                 className="w-full rounded-xl border border-white/14 bg-[#0C0C0C] px-3.5 py-2.5 text-sm text-white placeholder-[#757671] transition-colors focus:border-[#DAFF01] focus:outline-none"
               />
             </div>
