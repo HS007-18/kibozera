@@ -5,6 +5,7 @@ import Services from "@/components/sections/Services";
 import Products from "@/components/sections/Products";
 import Process from "@/components/sections/Process";
 import FAQ from "@/components/sections/FAQ";
+import Internship from "@/components/sections/Internship";
 import ContactSection from "@/components/sections/ContactSection";
 import {
   BRAND,
@@ -156,6 +157,7 @@ export default async function HomePage({
       <Products />
       <Process />
       <FAQ />
+      <Internship />
       <ContactSection nonce={nonce} initialProjectType={initialProjectType} />
     </>
   );

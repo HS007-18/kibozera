@@ -209,6 +209,44 @@ h4,
   pointer-events: none;
 }
 
+/* Vertical infinite scroll marquee for internship domains */
+@keyframes internshipVerticalScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.internship-marquee-track {
+  animation: internshipVerticalScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.internship-marquee-viewport:hover .internship-marquee-track,
+.internship-marquee-viewport:focus-within .internship-marquee-track,
+.internship-marquee-viewport[data-paused="true"] .internship-marquee-track {
+  animation-play-state: paused;
+}
+
+.internship-marquee-mask {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
 /* =====================================================================
    BORDERLESS HERO PRODUCT FILM STAGE & SCENES
    ===================================================================== */
@@ -1119,6 +1157,24 @@ h4,
   .group:hover .product-frame-zoom,
   .pressable:active {
     transform: none;
+  }
+
+  .internship-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .internship-marquee-viewport {
+    overflow-y: auto !important;
+  }
+
+  .internship-marquee-duplicate {
+    display: none !important;
+  }
+
+  .internship-marquee-mask {
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
   }
 
   *,
