@@ -117,7 +117,6 @@ export default function Services() {
   const lastScrollBandRef = useRef<number>(0);
 
   const count = CUSTOM_SOLUTIONS.length;
-  const active = CUSTOM_SOLUTIONS[activeIndex];
   const stepDeg = 360 / count;
 
   const selectSolution = useCallback(
@@ -369,81 +368,90 @@ export default function Services() {
               </div>
             </div>
 
-            {/* Right Column: Clean Editorial Reading Pane (zero top utility bar clutter) */}
+            {/* Right Column: Clean Editorial Reading Pane (all 5 panels kept in SSR DOM for crawlers) */}
             <div className="lg:col-span-7">
-              <article
-                id={`solution-panel-${active.id}`}
-                role="tabpanel"
-                aria-labelledby={`solution-tab-${active.id}`}
-                className="card-elevation flex min-h-[430px] flex-col justify-between rounded-2xl border border-white/14 bg-[#161616] p-6 sm:min-h-[416px] sm:p-8"
-              >
-                <div key={active.id}>
-                  <h3 className="font-heading text-xl font-bold leading-snug text-white sm:text-2xl">
-                    {active.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm font-medium leading-[1.6] text-white/95 sm:text-base">
-                    {active.summary}
-                  </p>
-
-                  <p className="mt-3.5 max-w-[60ch] text-sm leading-[1.7] text-[#C4C4C4]">
-                    {active.description}
-                  </p>
-
-                  <ul className="mt-6 grid grid-cols-1 gap-2.5 border-t border-white/10 pt-5 text-xs font-medium text-[#C4C4C4] sm:grid-cols-3">
-                    {active.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#DAFF01]"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Footer Actions */}
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-                  <div className="flex items-center gap-1.5" aria-hidden="true">
-                    {CUSTOM_SOLUTIONS.map((sol, idx) => (
-                      <span
-                        key={sol.id}
-                        className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
-                          idx === activeIndex
-                            ? "w-5 bg-[#DAFF01]"
-                            : "w-1.5 bg-white/20"
-                        }`}
-                      />
-                    ))}
-                  </div>
-
-                  <a
-                    href="#contact"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      selectProjectAndScroll(active.projectType);
-                    }}
-                    className="group inline-flex items-center gap-1.5 rounded text-xs font-semibold text-white transition-colors hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01]"
+              {CUSTOM_SOLUTIONS.map((solution, idx) => {
+                const isSelected = idx === activeIndex;
+                return (
+                  <article
+                    key={solution.id}
+                    id={`solution-panel-${solution.id}`}
+                    role="tabpanel"
+                    aria-labelledby={`solution-tab-${solution.id}`}
+                    hidden={!isSelected}
+                    className={`card-elevation ${
+                      isSelected ? "flex" : "hidden"
+                    } min-h-[430px] flex-col justify-between rounded-2xl border border-white/14 bg-[#161616] p-6 sm:min-h-[416px] sm:p-8`}
                   >
-                    <span>Start a project</span>
-                    <svg
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      aria-hidden="true"
-                      className="h-3.5 w-3.5 transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-x-1"
-                    >
-                      <path
-                        d="M3.5 8h9M8.5 4l4 4-4 4"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </a>
-                </div>
-              </article>
+                    <div>
+                      <h3 className="font-heading text-xl font-bold leading-snug text-white sm:text-2xl">
+                        {solution.title}
+                      </h3>
+
+                      <p className="mt-3 text-sm font-medium leading-[1.6] text-white/95 sm:text-base">
+                        {solution.summary}
+                      </p>
+
+                      <p className="mt-3.5 max-w-[60ch] text-sm leading-[1.7] text-[#C4C4C4]">
+                        {solution.description}
+                      </p>
+
+                      <ul className="mt-6 grid grid-cols-1 gap-2.5 border-t border-white/10 pt-5 text-xs font-medium text-[#C4C4C4] sm:grid-cols-3">
+                        {solution.deliverables.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <span
+                              aria-hidden="true"
+                              className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#DAFF01]"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Footer Actions */}
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                      <div className="flex items-center gap-1.5" aria-hidden="true">
+                        {CUSTOM_SOLUTIONS.map((sol, dotIdx) => (
+                          <span
+                            key={sol.id}
+                            className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
+                              dotIdx === activeIndex
+                                ? "w-5 bg-[#DAFF01]"
+                                : "w-1.5 bg-white/20"
+                            }`}
+                          />
+                        ))}
+                      </div>
+
+                      <a
+                        href="#contact"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          selectProjectAndScroll(solution.projectType);
+                        }}
+                        className="group inline-flex items-center gap-1.5 rounded text-xs font-semibold text-white transition-colors hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01]"
+                      >
+                        <span>Start a project</span>
+                        <svg
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5 transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-x-1"
+                        >
+                          <path
+                            d="M3.5 8h9M8.5 4l4 4-4 4"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </div>

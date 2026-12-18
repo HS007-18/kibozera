@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/data/site";
 
-const LAST_UPDATED = "2026-12-15";
+const LAST_UPDATED = "2026-12-18";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -26,7 +26,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${SITE_URL}/llms.txt`,
       lastModified: LAST_UPDATED,
-      changeFrequency: "monthly",
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    {
+      url: `${SITE_URL}/llms-full.txt`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly",
       priority: 0.6,
     },
   ];

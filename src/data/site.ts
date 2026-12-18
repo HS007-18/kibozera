@@ -2,7 +2,16 @@ export const SITE_URL = "https://kibozera.com" as const;
 
 export const BRAND = {
   name: "Kibozera",
+  alternateNames: [
+    "Kibozera AI",
+    "Kibozera AI & Automations",
+    "Kibozera Software & AI",
+  ],
   legalLine: "Registered MSME Enterprise",
+  addressLocality: "Nachipalayam, Tiruppur",
+  addressRegion: "Tamil Nadu",
+  postalCode: "641606",
+  addressCountry: "IN",
   locationFull: "Tiruppur, Tamil Nadu, India · Serving Worldwide",
   locationShort: "Tiruppur, India · Serving Worldwide",
   email: "contact@kibozera.com",
@@ -20,6 +29,51 @@ export const BRAND = {
     "https://github.com/HS007-18/kibozera",
   ],
 } as const;
+
+export const SEO_KEYWORDS: readonly string[] = [
+  "Kibozera",
+  "Kibozera AI",
+  "Kibozera AI & Automations",
+  "software company",
+  "AI company",
+  "AI and automations",
+  "AI automation company",
+  "custom software development",
+  "full-stack web development",
+  "web design and development",
+  "UI/UX product design",
+  "SaaS platform engineering",
+  "private AI assistants",
+  "generative AI application development",
+  "workflow and process automation",
+  "business process automation",
+  "backend and API engineering",
+  "Automated Question Paper Generator",
+  "COE Examination Portal",
+  "software company in Tiruppur",
+  "AI company in Tiruppur",
+  "AI automation company Tamil Nadu",
+  "software company India",
+  "Nachipalayam Tiruppur 641606",
+  "free remote software AI internship",
+] as const;
+
+export const KNOWS_ABOUT: readonly string[] = [
+  "Software Engineering",
+  "Full-Stack Web Development",
+  "Website Design & Web Engineering",
+  "UI/UX & Product Design",
+  "Artificial Intelligence",
+  "Machine Learning Engineering",
+  "Generative AI & LLM Applications",
+  "Private AI Assistants & Retrieval Systems",
+  "Business Process Automation & Systems Integration",
+  "Workflow Automation",
+  "SaaS Platforms & Client Portals",
+  "Backend & API Engineering",
+  "Controller of Examinations (COE) Portals",
+  "Automated Question Paper Generation",
+] as const;
 
 export const PROJECT_TYPES = [
   "Website or Full-Stack App",
@@ -234,6 +288,12 @@ export const FAQ_ITEMS: readonly FAQItem[] = [
 
 export const INTERNSHIP_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSfHGoBvyrsQJIzBGCMKszK4nDuReROyfkMjgnXGPpNg2fX5cg/viewform?usp=send_form" as const;
+
+export const INTERNSHIP_DEADLINE = {
+  label: "Register Before",
+  value: "22 Dec 2026",
+  shortDate: "22/12/26",
+} as const;
 
 export interface InternshipHighlight {
   label: string;

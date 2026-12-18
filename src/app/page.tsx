@@ -10,7 +10,11 @@ import ContactSection from "@/components/sections/ContactSection";
 import {
   BRAND,
   FAQ_ITEMS,
+  INTERNSHIP_DOMAINS,
+  INTERNSHIP_FORM_URL,
+  KNOWS_ABOUT,
   PROJECT_TYPES,
+  SEO_KEYWORDS,
   SERVICE_PRACTICES,
   SHIPPED_PRODUCTS,
   SITE_URL,
@@ -18,14 +22,18 @@ import {
 } from "@/data/site";
 
 export const metadata: Metadata = {
-  title:
-    "Kibozera — Full-Stack Web Platforms, Operational Portals & Private AI",
+  title: "Kibozera — Software, Web Design, AI & Automations Company",
   description:
-    "Kibozera engineers custom websites, full-stack applications, operational portals, and private AI assistants, alongside our Question Paper Generator and COE Portal.",
+    "Kibozera is a software, UI/UX web design, and AI & automations company in Tiruppur, India building full-stack platforms, operational portals, and private AI worldwide.",
+  keywords: [...SEO_KEYWORDS],
   alternates: {
     canonical: SITE_URL,
   },
 };
+
+function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
 
 export default async function HomePage({
   searchParams,
@@ -41,115 +49,169 @@ export default async function HomePage({
       ? (requestedProject as ProjectType)
       : PROJECT_TYPES[0];
 
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${SITE_URL}/#organization`,
-    name: BRAND.name,
-    url: SITE_URL,
-    logo: BRAND.logoUrl,
-    email: BRAND.email,
-    telephone: BRAND.phoneSchema,
-    description:
-      "Kibozera is a software and AI engineering firm based in Tiruppur, Tamil Nadu, India, building full-stack web platforms, institutional portals, and private AI assistants worldwide.",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Tiruppur",
-      addressRegion: "Tamil Nadu",
-      addressCountry: "IN",
-    },
-    areaServed: "Worldwide",
-    sameAs: BRAND.sameAs,
-  };
+  const organizationId = `${SITE_URL}/#organization`;
+  const websiteId = `${SITE_URL}/#website`;
+  const webpageId = `${SITE_URL}/#webpage`;
 
-  const websiteSchema = {
+  const structuredDataGraph = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": `${SITE_URL}/#website`,
-    name: BRAND.name,
-    url: SITE_URL,
-    publisher: {
-      "@id": `${SITE_URL}/#organization`,
-    },
-  };
-
-  const servicesSchema = SERVICE_PRACTICES.map((service) => ({
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.title,
-    description: service.description,
-    serviceType: service.title,
-    areaServed: "Worldwide",
-    provider: {
-      "@id": `${SITE_URL}/#organization`,
-      "@type": "Organization",
-      name: BRAND.name,
-      url: SITE_URL,
-    },
-  }));
-
-  const qgenProductSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: SHIPPED_PRODUCTS[0].name,
-    description: SHIPPED_PRODUCTS[0].description,
-    applicationCategory: "EducationalApplication",
-    operatingSystem: "Web",
-    creator: {
-      "@id": `${SITE_URL}/#organization`,
-    },
-  };
-
-  const coeProductSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: SHIPPED_PRODUCTS[1].name,
-    description: SHIPPED_PRODUCTS[1].description,
-    applicationCategory: "EducationalApplication",
-    operatingSystem: "Web",
-    creator: {
-      "@id": `${SITE_URL}/#organization`,
-    },
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ_ITEMS.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
+    "@graph": [
+      {
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": organizationId,
+        name: BRAND.name,
+        legalName: BRAND.name,
+        alternateName: [...BRAND.alternateNames],
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: BRAND.logoUrl,
+          width: 512,
+          height: 512,
+        },
+        image: `${SITE_URL}/opengraph-image`,
+        email: BRAND.email,
+        telephone: BRAND.phoneSchema,
+        slogan: "We listen... before we build...",
+        description:
+          "Kibozera is a software engineering, UI/UX web design, and AI & automations company based in Nachipalayam, Tiruppur, Tamil Nadu, India, delivering full-stack platforms, institutional portals, workflow automation, and private AI assistants worldwide.",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: BRAND.addressLocality,
+          addressRegion: BRAND.addressRegion,
+          postalCode: BRAND.postalCode,
+          addressCountry: BRAND.addressCountry,
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 11.1085,
+          longitude: 77.3411,
+        },
+        areaServed: [
+          { "@type": "Country", name: "India" },
+          { "@type": "Country", name: "United States" },
+          { "@type": "Country", name: "United Kingdom" },
+          { "@type": "Country", name: "United Arab Emirates" },
+          { "@type": "AdministrativeArea", name: "Worldwide" },
+        ],
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: BRAND.email,
+          telephone: BRAND.phoneSchema,
+          availableLanguage: ["English", "Tamil"],
+          areaServed: "Worldwide",
+        },
+        knowsAbout: [...KNOWS_ABOUT],
+        serviceType: [
+          ...SERVICE_PRACTICES.map((service) => service.title),
+          "UI/UX & Product Design",
+          "Backend & API Engineering",
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Kibozera Software, Web Design & AI Automation Services",
+          itemListElement: SERVICE_PRACTICES.map((service) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: service.title,
+              description: service.description,
+              serviceType: service.title,
+              areaServed: "Worldwide",
+              provider: { "@id": organizationId },
+            },
+          })),
+        },
+        sameAs: [...BRAND.sameAs],
       },
-    })),
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        name: BRAND.name,
+        alternateName: [...BRAND.alternateNames],
+        url: SITE_URL,
+        inLanguage: "en",
+        publisher: { "@id": organizationId },
+      },
+      {
+        "@type": "WebPage",
+        "@id": webpageId,
+        url: SITE_URL,
+        name: "Kibozera — Software, Web Design, AI & Automations Company",
+        description:
+          "Kibozera engineers custom websites, UI/UX product design, full-stack applications, operational portals, workflow automations, and private AI assistants, alongside our Question Paper Generator, COE Portal, and Free 1-Month Remote Internship.",
+        inLanguage: "en",
+        isPartOf: { "@id": websiteId },
+        about: { "@id": organizationId },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/opengraph-image`,
+        },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${SITE_URL}/#question-paper-generator`,
+        name: SHIPPED_PRODUCTS[0].name,
+        description: SHIPPED_PRODUCTS[0].description,
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Web",
+        creator: { "@id": organizationId },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${SITE_URL}/#coe-examination-portal`,
+        name: SHIPPED_PRODUCTS[1].name,
+        description: SHIPPED_PRODUCTS[1].description,
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Web",
+        creator: { "@id": organizationId },
+      },
+      {
+        "@type": "EducationalOccupationalProgram",
+        "@id": `${SITE_URL}/#internship-program`,
+        name: "Kibozera AI & Automations — Free 1-Month Remote Internship",
+        description:
+          "Free 1-month remote internship (23 December 2026 – 23 January 2027; registration deadline 22 December 2026) with guided mentoring, weekly progress reviews, real-world projects, and an official completion certificate.",
+        url: `${SITE_URL}/#internship`,
+        provider: { "@id": organizationId },
+        programType: "Internship",
+        educationalProgramMode: "online",
+        timeToComplete: "P1M",
+        startDate: "2026-12-23",
+        endDate: "2027-01-23",
+        applicationDeadline: "2026-12-22",
+        occupationalCategory: INTERNSHIP_DOMAINS.map((domain) => domain.title),
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          url: INTERNSHIP_FORM_URL,
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faqpage`,
+        mainEntity: FAQ_ITEMS.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      },
+    ],
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(qgenProductSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(coeProductSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(structuredDataGraph),
+        }}
       />
 
       <Hero />

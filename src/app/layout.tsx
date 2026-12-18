@@ -5,7 +5,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingContactRail from "@/components/layout/FloatingContactRail";
-import { BRAND, SITE_URL } from "@/data/site";
+import { BRAND, SEO_KEYWORDS, SITE_URL } from "@/data/site";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -27,9 +27,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 const SITE_TITLE =
-  "Kibozera — Full-Stack Web Platforms, Operational Portals & Private AI";
+  "Kibozera — Software, Web Design, AI & Automations Company";
 const SITE_DESCRIPTION =
-  "Kibozera engineers custom websites, full-stack applications, operational portals, and private AI assistants, alongside our Question Paper Generator and COE Portal.";
+  "Kibozera is a software, UI/UX web design, and AI & automations company in Tiruppur, India building full-stack platforms, operational portals, and private AI worldwide.";
 
 export const viewport: Viewport = {
   themeColor: "#0C0C0C",
@@ -44,13 +44,20 @@ export const metadata: Metadata = {
     template: "%s | Kibozera",
   },
   description: SITE_DESCRIPTION,
+  keywords: [...SEO_KEYWORDS],
   applicationName: BRAND.name,
   authors: [{ name: BRAND.name, url: SITE_URL }],
   creator: BRAND.name,
   publisher: BRAND.name,
   category: "Technology",
+  classification: "Software Development, Web Design & AI Automation",
   alternates: {
     canonical: SITE_URL,
+    languages: {
+      "x-default": SITE_URL,
+      en: SITE_URL,
+      "en-IN": SITE_URL,
+    },
   },
   openGraph: {
     type: "website",
@@ -65,7 +72,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Kibozera — Software and AI systems built for operations",
+        alt: "Kibozera — Software, Web Design, AI & Automations Company",
         type: "image/png",
       },
     ],
@@ -95,7 +102,7 @@ export const metadata: Metadata = {
   },
   other: {
     "geo.region": "IN-TN",
-    "geo.placename": "Tiruppur, Tamil Nadu",
+    "geo.placename": "Nachipalayam, Tiruppur, Tamil Nadu",
     "geo.position": "11.1085;77.3411",
     ICBM: "11.1085, 77.3411",
   },

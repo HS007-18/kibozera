@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Kibozera — Software & AI Engineering",
+    name: "Kibozera — Software, Web Design & AI Automation",
     short_name: "Kibozera",
     description:
-      "Kibozera engineers custom websites, full-stack applications, operational portals, and private AI assistants, alongside our Question Paper Generator and COE Portal.",
+      "Kibozera is a software, UI/UX web design, and AI & automations company building full-stack platforms, operational portals, and private AI assistants.",
     start_url: "/",
     display: "standalone",
     background_color: "#0C0C0C",

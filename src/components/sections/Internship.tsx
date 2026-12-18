@@ -1,4 +1,4 @@
-import { INTERNSHIP_HIGHLIGHTS } from "@/data/site";
+import { INTERNSHIP_DEADLINE, INTERNSHIP_HIGHLIGHTS } from "@/data/site";
 import InternshipMarquee from "@/components/sections/InternshipMarquee";
 import Reveal from "@/components/ui/Reveal";
 
@@ -84,7 +84,36 @@ export default function Internship() {
               ))}
             </div>
 
-            <p className="mt-6 text-xs font-medium text-[#93948E]">
+            <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-[#DAFF01]/35 bg-[#141414] px-4 py-3">
+              <div className="flex items-center gap-2.5">
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 text-[#DAFF01]"
+                >
+                  <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.5" />
+                  <path
+                    d="M10 6.25V10l2.5 1.75"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span className="font-mono-index text-[#C4C4C4]">
+                  {INTERNSHIP_DEADLINE.label}
+                </span>
+              </div>
+              <span className="font-heading text-sm font-bold text-[#DAFF01]">
+                {INTERNSHIP_DEADLINE.value}{" "}
+                <span className="text-xs font-medium text-[#C4C4C4]">
+                  ({INTERNSHIP_DEADLINE.shortDate})
+                </span>
+              </span>
+            </div>
+
+            <p className="mt-5 text-xs font-medium text-[#93948E]">
               Learn. Build. Grow with Kibozera.
             </p>
           </Reveal>
