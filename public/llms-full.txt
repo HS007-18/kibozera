@@ -87,25 +87,8 @@ A: Yes. Both the Automated Question Paper Generator and the COE Examination Port
 ### Q: How do I start a project with Kibozera?
 A: Submit a brief summary using the project form below or email contact@kibozera.com. We review every inquiry personally, assess technical feasibility, and respond within one business day with a proposed scope or a scheduled discovery call for qualified projects.
 
-## Kibozera AI & Automations — Free 1-Month Remote Internship
-- **Program Dates:** 23 December 2026 – 23 January 2027 (1 Month)
-- **Registration Deadline:** 22 December 2026 (22/12/26)
-- **Mode:** 100% Remote
-- **Fee:** Free (No registration or program fee)
-- **Structure:** Guided mentoring by the Kibozera team, weekly progress reviews, real-world project execution, and an Official Internship Completion Certificate upon completion.
-- **Tracks:**
-  1. Full-Stack Software Development
-  2. Frontend Development & Web Engineering
-  3. UI/UX & Product Design
-  4. AI & Machine Learning Engineering
-  5. Generative AI & LLM Application Development
-  6. Business Process Automation & Systems Integration
-  7. Backend & API Engineering
-- **Application Form:** https://docs.google.com/forms/d/e/1FAIpQLSfHGoBvyrsQJIzBGCMKszK4nDuReROyfkMjgnXGPpNg2fX5cg/viewform?usp=send_form
-
 ## Canonical Pages
 - Homepage: https://kibozera.com
-- Internship Section: https://kibozera.com/#internship
 - Privacy Policy: https://kibozera.com/privacy
 - Terms of Service: https://kibozera.com/terms
 - Summary Briefing: https://kibozera.com/llms.txt

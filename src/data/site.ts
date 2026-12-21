@@ -55,7 +55,6 @@ export const SEO_KEYWORDS: readonly string[] = [
   "AI automation company Tamil Nadu",
   "software company India",
   "Nachipalayam Tiruppur 641606",
-  "free remote software AI internship",
 ] as const;
 
 export const KNOWS_ABOUT: readonly string[] = [
@@ -283,103 +282,5 @@ export const FAQ_ITEMS: readonly FAQItem[] = [
     question: "How do I start a project with Kibozera?",
     answer:
       "Submit a brief summary using the project form below or email contact@kibozera.com. We review every inquiry personally, assess technical feasibility, and respond within one business day with a proposed scope or a scheduled discovery call for qualified projects.",
-  },
-] as const;
-
-export const INTERNSHIP_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSfHGoBvyrsQJIzBGCMKszK4nDuReROyfkMjgnXGPpNg2fX5cg/viewform?usp=send_form" as const;
-
-export const INTERNSHIP_DEADLINE = {
-  label: "Register Before",
-  value: "22 Dec 2026",
-  shortDate: "22/12/26",
-} as const;
-
-export interface InternshipHighlight {
-  label: string;
-  value: string;
-  detail: string;
-}
-
-export const INTERNSHIP_HIGHLIGHTS: readonly InternshipHighlight[] = [
-  {
-    label: "Duration",
-    value: "23 Dec 2026 – 23 Jan 2027",
-    detail: "1 Month Program",
-  },
-  {
-    label: "Mode",
-    value: "100% Remote",
-    detail: "Real-World Projects",
-  },
-  {
-    label: "Fee",
-    value: "Free",
-    detail: "No registration or program fee",
-  },
-  {
-    label: "Mentorship",
-    value: "Guided + Weekly Reviews",
-    detail: "Completion Certificate",
-  },
-] as const;
-
-export type InternshipDomainVisualId =
-  | "full-stack"
-  | "frontend"
-  | "ui-ux"
-  | "ai-ml"
-  | "genai-llm"
-  | "automation"
-  | "backend";
-
-export interface InternshipDomain {
-  id: InternshipDomainVisualId;
-  title: string;
-  summary: string;
-}
-
-export const INTERNSHIP_DOMAINS: readonly InternshipDomain[] = [
-  {
-    id: "full-stack",
-    title: "Full-Stack Software Development",
-    summary:
-      "Build end-to-end web apps across UI, APIs, and databases in mentored sprints.",
-  },
-  {
-    id: "frontend",
-    title: "Frontend Development & Web Engineering",
-    summary:
-      "Craft fast, responsive interfaces with modern web frameworks and clean UI systems.",
-  },
-  {
-    id: "ui-ux",
-    title: "UI/UX & Product Design",
-    summary:
-      "Design clear user flows, wireframes, and cohesive visual systems for live products.",
-  },
-  {
-    id: "ai-ml",
-    title: "AI & Machine Learning Engineering",
-    summary:
-      "Train, evaluate, and integrate practical ML models into real-world data pipelines.",
-  },
-  {
-    id: "genai-llm",
-    title: "Generative AI & LLM Application Development",
-    summary:
-      "Build LLM assistants, prompt workflows, and retrieval pipelines on real project data.",
-  },
-  {
-    id: "automation",
-    title: "Business Process Automation & Systems Integration",
-    summary:
-      "Automate workflows by linking forms, APIs, and tools into reliable pipelines.",
-  },
-  {
-    id: "backend",
-    title: "Backend & API Engineering",
-    summary:
-      "Architect secure server APIs, auth flows, and scalable database schemas for apps.",
   },
 ] as const;

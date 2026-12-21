@@ -5,13 +5,10 @@ import Services from "@/components/sections/Services";
 import Products from "@/components/sections/Products";
 import Process from "@/components/sections/Process";
 import FAQ from "@/components/sections/FAQ";
-import Internship from "@/components/sections/Internship";
 import ContactSection from "@/components/sections/ContactSection";
 import {
   BRAND,
   FAQ_ITEMS,
-  INTERNSHIP_DOMAINS,
-  INTERNSHIP_FORM_URL,
   KNOWS_ABOUT,
   PROJECT_TYPES,
   SEO_KEYWORDS,
@@ -140,7 +137,7 @@ export default async function HomePage({
         url: SITE_URL,
         name: "Kibozera — Software, Web Design, AI & Automations Company",
         description:
-          "Kibozera engineers custom websites, UI/UX product design, full-stack applications, operational portals, workflow automations, and private AI assistants, alongside our Question Paper Generator, COE Portal, and Free 1-Month Remote Internship.",
+          "Kibozera engineers custom websites, UI/UX product design, full-stack applications, operational portals, workflow automations, and private AI assistants, alongside our Question Paper Generator and COE Portal.",
         inLanguage: "en",
         isPartOf: { "@id": websiteId },
         about: { "@id": organizationId },
@@ -166,29 +163,6 @@ export default async function HomePage({
         applicationCategory: "EducationalApplication",
         operatingSystem: "Web",
         creator: { "@id": organizationId },
-      },
-      {
-        "@type": "EducationalOccupationalProgram",
-        "@id": `${SITE_URL}/#internship-program`,
-        name: "Kibozera AI & Automations — Free 1-Month Remote Internship",
-        description:
-          "Free 1-month remote internship (23 December 2026 – 23 January 2027; registration deadline 22 December 2026) with guided mentoring, weekly progress reviews, real-world projects, and an official completion certificate.",
-        url: `${SITE_URL}/#internship`,
-        provider: { "@id": organizationId },
-        programType: "Internship",
-        educationalProgramMode: "online",
-        timeToComplete: "P1M",
-        startDate: "2026-12-23",
-        endDate: "2027-01-23",
-        applicationDeadline: "2026-12-22",
-        occupationalCategory: INTERNSHIP_DOMAINS.map((domain) => domain.title),
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "INR",
-          availability: "https://schema.org/InStock",
-          url: INTERNSHIP_FORM_URL,
-        },
       },
       {
         "@type": "FAQPage",
@@ -219,7 +193,6 @@ export default async function HomePage({
       <Products />
       <Process />
       <FAQ />
-      <Internship />
       <ContactSection nonce={nonce} initialProjectType={initialProjectType} />
     </>
   );
