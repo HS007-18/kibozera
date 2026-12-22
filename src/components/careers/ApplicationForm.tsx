@@ -569,7 +569,7 @@ export default function ApplicationForm({
                     autoComplete="tel-national"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="9876543210"
+                    placeholder="Enter your contact number"
                     className={inputClass}
                   />
                 </div>
