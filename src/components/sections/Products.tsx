@@ -10,17 +10,17 @@ export default function Products() {
     <section
       id="products"
       aria-labelledby="products-heading"
-      className="border-t border-white/10 bg-[#0C0C0C] py-20 md:py-28"
+      className="border-t border-[var(--border-divider)] bg-[var(--surface-canvas)] py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <Reveal>
           <h2
             id="products-heading"
-            className="font-heading max-w-2xl text-2xl font-bold leading-tight text-white sm:text-3xl md:text-[34px]"
+            className="font-heading max-w-2xl text-2xl font-bold leading-tight text-[var(--text-primary)] sm:text-3xl md:text-[34px]"
           >
             Our Products.
           </h2>
-          <p className="mt-3 max-w-2xl text-base leading-[1.6] text-[#C4C4C4]">
+          <p className="mt-3 max-w-2xl text-base leading-[1.6] text-[var(--text-secondary)]">
             Beyond custom client builds, we offer dedicated software platforms
             engineered for real academic, healthcare, and enterprise operations.
           </p>
@@ -58,16 +58,16 @@ export default function Products() {
                         : "w-full min-w-0 lg:order-1"
                     }
                   >
-                    <h3 className="font-heading text-2xl font-bold leading-snug text-white sm:text-[28px]">
+                    <h3 className="font-heading text-2xl font-bold leading-snug text-[var(--text-primary)] sm:text-[28px]">
                       {product.name}
                     </h3>
 
-                    <p className="mt-4 text-base leading-[1.6] text-[#C4C4C4]">
+                    <p className="mt-4 text-base leading-[1.6] text-[var(--text-secondary)]">
                       {product.descriptionHighlight &&
                       product.description.includes(product.descriptionHighlight) ? (
                         <>
                           {product.description.split(product.descriptionHighlight)[0]}
-                          <span className="font-semibold text-[#DAFF01]">
+                          <span className="marker-highlight">
                             {product.descriptionHighlight}
                           </span>
                           {product.description.split(product.descriptionHighlight)[1]}
@@ -77,12 +77,12 @@ export default function Products() {
                       )}
                     </p>
 
-                    <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-sm text-[#C4C4C4]">
+                    <ul className="mt-6 space-y-2.5 border-t border-[var(--border-divider)] pt-5 text-sm text-[var(--text-secondary)]">
                       {product.highlights.map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
                           <span
                             aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#DAFF01]"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--accent-ink)]"
                           />
                           <span>{item}</span>
                         </li>
@@ -96,7 +96,7 @@ export default function Products() {
                           e.preventDefault();
                           selectProjectAndScroll(product.demoProjectType);
                         }}
-                        className="pressable group inline-flex items-center gap-2 rounded-full border border-[#DAFF01]/45 bg-[#DAFF01] px-5 py-2.5 text-sm font-semibold text-[#0C0C0C] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] hover:bg-[#E5FF47] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                        className="pressable group inline-flex items-center gap-2 rounded-full border border-[var(--accent-fill-border)] bg-[var(--accent-fill)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-on-fill)] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] hover:bg-[var(--accent-fill-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text-primary)]"
                       >
                         <span>Get More Details</span>
                         <svg

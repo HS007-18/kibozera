@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BRAND, CUSTOM_SOLUTIONS } from "@/data/site";
 import { selectProjectAndScroll } from "@/lib/projectSelect";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 const DIAL_CENTER = 200;
 const DIAL_OUTER_R = 186;
@@ -65,7 +66,7 @@ const ACTIVE_WEDGE_PATH = buildWedgePath(DIAL_INNER_R, DIAL_OUTER_R, -126, -54);
 const ACTIVE_RIM_PATH = buildOuterArcPath(DIAL_OUTER_R - 2, -125.5, -54.5);
 
 function SolutionIcon({ id, active }: { id: string; active: boolean }) {
-  const strokeClass = active ? "text-[#DAFF01]" : "text-white/90";
+  const strokeClass = active ? "text-[var(--accent-ink)]" : "text-[var(--text-primary)]/85";
 
   switch (id) {
     case "websites":
@@ -108,6 +109,8 @@ function SolutionIcon({ id, active }: { id: string; active: boolean }) {
 }
 
 export default function Services() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const [activeIndex, setActiveIndex] = useState(0);
   const [rotationDeg, setRotationDeg] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -229,13 +232,13 @@ export default function Services() {
       ref={sectionRef}
       id="services"
       aria-labelledby="services-heading"
-      className="border-t border-white/10 bg-[#121212] py-20 lg:min-h-[210vh] lg:py-0"
+      className="border-t border-[var(--border-divider)] bg-[var(--surface-band)] py-20 lg:min-h-[210vh] lg:py-0"
     >
       <div className="lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-16 lg:pb-14">
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
           <h2
             id="services-heading"
-            className="font-heading max-w-xl text-2xl font-bold leading-tight text-white sm:text-3xl md:text-[34px]"
+            className="font-heading max-w-xl text-2xl font-bold leading-tight text-[var(--text-primary)] sm:text-3xl md:text-[34px]"
           >
             Custom Solutions.
           </h2>
@@ -251,19 +254,23 @@ export default function Services() {
                   viewBox="0 0 400 400"
                   fill="none"
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_24px_48px_rgba(0,0,0,0.85)]"
+                  className={`pointer-events-none absolute inset-0 h-full w-full ${
+                    isLight
+                      ? "drop-shadow-[0_20px_38px_rgba(17,18,15,0.12)]"
+                      : "drop-shadow-[0_24px_48px_rgba(0,0,0,0.85)]"
+                  }`}
                 >
-                  {/* Solid black outer donut ring base */}
+                  {/* Solid outer donut ring base */}
                   <circle
                     cx={DIAL_CENTER}
                     cy={DIAL_CENTER}
                     r={DIAL_OUTER_R}
-                    fill="#060606"
-                    stroke="rgba(255,255,255,0.10)"
+                    fill={isLight ? "#E2E3DA" : "#060606"}
+                    stroke={isLight ? "rgba(17,18,15,0.10)" : "rgba(255,255,255,0.10)"}
                     strokeWidth="1"
                   />
 
-                  {/* Smoothly rotating active wedge slice & chartreuse outer rim */}
+                  {/* Smoothly rotating active wedge slice & accent outer rim */}
                   <g
                     style={{
                       transform: `rotate(${rotationDeg}deg)`,
@@ -273,10 +280,10 @@ export default function Services() {
                         : "transform 460ms var(--ease-in-out)",
                     }}
                   >
-                    <path d={ACTIVE_WEDGE_PATH} fill="#1E1E1E" />
+                    <path d={ACTIVE_WEDGE_PATH} fill={isLight ? "#FFFFFF" : "#1E1E1E"} />
                     <path
                       d={ACTIVE_RIM_PATH}
-                      stroke="#DAFF01"
+                      stroke={isLight ? "#435700" : "#DAFF01"}
                       strokeWidth="4"
                       strokeLinecap="butt"
                     />
@@ -290,7 +297,7 @@ export default function Services() {
                       y1={div.y1}
                       x2={div.x2}
                       y2={div.y2}
-                      stroke="rgba(255,255,255,0.06)"
+                      stroke={isLight ? "rgba(17,18,15,0.08)" : "rgba(255,255,255,0.06)"}
                       strokeWidth="1"
                     />
                   ))}
@@ -300,14 +307,20 @@ export default function Services() {
                     cx={DIAL_CENTER}
                     cy={DIAL_CENTER}
                     r={DIAL_INNER_R}
-                    fill="#121212"
-                    stroke="rgba(255,255,255,0.16)"
+                    fill={isLight ? "#ECECE5" : "#121212"}
+                    stroke={isLight ? "rgba(17,18,15,0.14)" : "rgba(255,255,255,0.16)"}
                     strokeWidth="1"
                   />
                 </svg>
 
                 {/* Center Cutout: Preserved Kibozera Logo */}
-                <div className="pointer-events-none absolute top-1/2 left-1/2 flex h-[23%] w-[23%] -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full border border-white/25 bg-[#F4F5F8] shadow-[0_10px_28px_rgba(0,0,0,0.85)]">
+                <div
+                  className={`pointer-events-none absolute top-1/2 left-1/2 flex h-[23%] w-[23%] -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full border bg-[#F4F5F8] ${
+                    isLight
+                      ? "border-[#11120F]/14 shadow-[0_10px_24px_rgba(17,18,15,0.15)]"
+                      : "border-white/25 shadow-[0_10px_28px_rgba(0,0,0,0.85)]"
+                  }`}
+                >
                   <Image
                     src={BRAND.logoPath}
                     alt="Kibozera Logo"
@@ -349,14 +362,14 @@ export default function Services() {
                           left: `${leftPct}%`,
                           top: `${topPct}%`,
                         }}
-                        className="group absolute z-10 flex h-[60px] w-[76px] -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] sm:h-[68px] sm:w-[88px]"
+                        className="group absolute z-10 flex h-[60px] w-[76px] -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)] sm:h-[68px] sm:w-[88px]"
                       >
                         <SolutionIcon id={solution.id} active={isSelected} />
                         <span
                           className={`text-[10px] leading-none tracking-tight transition-colors duration-200 sm:text-[11px] ${
                             isSelected
-                              ? "font-semibold text-white"
-                              : "font-medium text-[#C4C4C4] group-hover:text-white"
+                              ? "font-semibold text-[var(--text-primary)]"
+                              : "font-medium text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]"
                           }`}
                         >
                           {solution.wheelLabel}
@@ -381,27 +394,27 @@ export default function Services() {
                     hidden={!isSelected}
                     className={`card-elevation ${
                       isSelected ? "flex" : "hidden"
-                    } min-h-[430px] flex-col justify-between rounded-2xl border border-white/14 bg-[#161616] p-6 sm:min-h-[416px] sm:p-8`}
+                    } min-h-[430px] flex-col justify-between rounded-2xl border border-[var(--border-medium)] bg-[var(--surface-card)] p-6 sm:min-h-[416px] sm:p-8`}
                   >
                     <div>
-                      <h3 className="font-heading text-xl font-bold leading-snug text-white sm:text-2xl">
+                      <h3 className="font-heading text-xl font-bold leading-snug text-[var(--text-primary)] sm:text-2xl">
                         {solution.title}
                       </h3>
 
-                      <p className="mt-3 text-sm font-medium leading-[1.6] text-white/95 sm:text-base">
+                      <p className="mt-3 text-sm font-medium leading-[1.6] text-[var(--text-primary)]/95 sm:text-base">
                         {solution.summary}
                       </p>
 
-                      <p className="mt-3.5 max-w-[60ch] text-sm leading-[1.7] text-[#C4C4C4]">
+                      <p className="mt-3.5 max-w-[60ch] text-sm leading-[1.7] text-[var(--text-secondary)]">
                         {solution.description}
                       </p>
 
-                      <ul className="mt-6 grid grid-cols-1 gap-2.5 border-t border-white/10 pt-5 text-xs font-medium text-[#C4C4C4] sm:grid-cols-3">
+                      <ul className="mt-6 grid grid-cols-1 gap-2.5 border-t border-[var(--border-divider)] pt-5 text-xs font-medium text-[var(--text-secondary)] sm:grid-cols-3">
                         {solution.deliverables.map((item) => (
                           <li key={item} className="flex items-start gap-2">
                             <span
                               aria-hidden="true"
-                              className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#DAFF01]"
+                              className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[var(--accent-ink)]"
                             />
                             <span>{item}</span>
                           </li>
@@ -410,15 +423,15 @@ export default function Services() {
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-divider)] pt-5">
                       <div className="flex items-center gap-1.5" aria-hidden="true">
                         {CUSTOM_SOLUTIONS.map((sol, dotIdx) => (
                           <span
                             key={sol.id}
                             className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
                               dotIdx === activeIndex
-                                ? "w-5 bg-[#DAFF01]"
-                                : "w-1.5 bg-white/20"
+                                ? "w-5 bg-[var(--accent-ink)]"
+                                : "w-1.5 bg-[var(--dot-inactive)]"
                             }`}
                           />
                         ))}
@@ -430,7 +443,7 @@ export default function Services() {
                           e.preventDefault();
                           selectProjectAndScroll(solution.projectType);
                         }}
-                        className="group inline-flex items-center gap-1.5 rounded text-xs font-semibold text-white transition-colors hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01]"
+                        className="group inline-flex items-center gap-1.5 rounded text-xs font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)]"
                       >
                         <span>Start a project</span>
                         <svg

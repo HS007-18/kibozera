@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProductImage } from "@/data/site";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 interface ProductPreviewFrameProps {
   images: readonly [ProductImage, ProductImage, ProductImage, ProductImage];
@@ -12,11 +13,18 @@ interface ProductPreviewFrameProps {
   align?: "left" | "right";
 }
 
-const DECK_OFFSETS = [
+const DECK_OFFSETS_DARK = [
   { x: 0, y: 0, zPx: 0, rot: 0, scale: 1, z: 40, dim: 0, shadow: "0 24px 52px -16px rgba(0,0,0,0.8)" },
   { x: 4.5, y: -5.5, zPx: -18, rot: 2.4, scale: 0.96, z: 30, dim: 0.14, shadow: "0 18px 40px -16px rgba(0,0,0,0.68)" },
   { x: 9, y: -11, zPx: -36, rot: 4.8, scale: 0.92, z: 20, dim: 0.28, shadow: "0 14px 32px -16px rgba(0,0,0,0.58)" },
   { x: 13.5, y: -16.5, zPx: -54, rot: 7.2, scale: 0.88, z: 10, dim: 0.42, shadow: "0 10px 26px -16px rgba(0,0,0,0.48)" },
+] as const;
+
+const DECK_OFFSETS_LIGHT = [
+  { x: 0, y: 0, zPx: 0, rot: 0, scale: 1, z: 40, dim: 0, shadow: "0 22px 46px -18px rgba(17,18,15,0.22)" },
+  { x: 4.5, y: -5.5, zPx: -18, rot: 2.4, scale: 0.96, z: 30, dim: 0.06, shadow: "0 16px 34px -16px rgba(17,18,15,0.16)" },
+  { x: 9, y: -11, zPx: -36, rot: 4.8, scale: 0.92, z: 20, dim: 0.12, shadow: "0 12px 26px -16px rgba(17,18,15,0.12)" },
+  { x: 13.5, y: -16.5, zPx: -54, rot: 7.2, scale: 0.88, z: 10, dim: 0.18, shadow: "0 8px 20px -14px rgba(17,18,15,0.10)" },
 ] as const;
 
 const WHEEL_THRESHOLD = 42;
@@ -43,6 +51,9 @@ export default function ProductPreviewFrame({
   priorityFirst = false,
   align = "left",
 }: ProductPreviewFrameProps) {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
+  const offsets = isLight ? DECK_OFFSETS_LIGHT : DECK_OFFSETS_DARK;
   const [activeIndex, setActiveIndex] = useState(0);
   const [transitionCard, setTransitionCard] = useState<TransitionState | null>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -341,7 +352,7 @@ export default function ProductPreviewFrame({
         >
           {images.map((img, idx) => {
             const depth = (idx - activeIndex + count) % count;
-            const slot = DECK_OFFSETS[depth] ?? DECK_OFFSETS[3];
+            const slot = offsets[depth] ?? offsets[3];
             const isFront = depth === 0;
             const isPeelingOut =
               !reducedMotion &&
@@ -395,7 +406,9 @@ export default function ProductPreviewFrame({
                   transition: transitionValue,
                   transformOrigin: "center 82%",
                 }}
-                className="absolute inset-0 overflow-hidden rounded-xl border border-white/25 bg-white will-change-transform sm:rounded-2xl"
+                className={`absolute inset-0 overflow-hidden rounded-xl border bg-white will-change-transform sm:rounded-2xl ${
+                  isLight ? "border-[#11120F]/14" : "border-white/25"
+                }`}
               >
                 {isFront ? (
                   <button
@@ -406,7 +419,7 @@ export default function ProductPreviewFrame({
                     onPointerUp={handleFrontPointerEnd}
                     onPointerCancel={handleFrontPointerEnd}
                     aria-label={`Zoom ${img.label} screenshot for ${productName}`}
-                    className={`block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#DAFF01] ${
+                    className={`block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[var(--accent-ink)] ${
                       isDragging ? "cursor-grabbing" : "cursor-zoom-in"
                     }`}
                   >
@@ -426,7 +439,7 @@ export default function ProductPreviewFrame({
                     type="button"
                     onClick={() => stepTo(idx)}
                     aria-label={`Show screen ${idx + 1}: ${img.label}`}
-                    className="group/card relative block h-full w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#DAFF01]"
+                    className="group/card relative block h-full w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent-ink)]"
                   >
                     <Image
                       src={img.src}
@@ -441,7 +454,9 @@ export default function ProductPreviewFrame({
                     <span
                       aria-hidden="true"
                       style={{ opacity: dimOpacity }}
-                      className="pointer-events-none absolute inset-0 bg-[#0C0C0C] transition-opacity duration-200 group-hover/card:opacity-0"
+                      className={`pointer-events-none absolute inset-0 transition-opacity duration-200 group-hover/card:opacity-0 ${
+                        isLight ? "bg-[#11120F]" : "bg-[#0C0C0C]"
+                      }`}
                     />
                   </button>
                 )}
@@ -466,10 +481,10 @@ export default function ProductPreviewFrame({
               onClick={() => stepTo(idx)}
               aria-pressed={isActive}
               aria-label={`View screen ${idx + 1}: ${img.label}`}
-              className={`cursor-pointer rounded-full transition-[width,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] ${
+              className={`cursor-pointer rounded-full transition-[width,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)] ${
                 isActive
-                  ? "h-2 w-6 bg-[#DAFF01]"
-                  : "h-2 w-2 bg-white/25 hover:bg-white/55"
+                  ? "h-2 w-6 bg-[var(--accent-ink)]"
+                  : "h-2 w-2 bg-[var(--dot-inactive)] hover:bg-[var(--dot-inactive-hover)]"
               }`}
             />
           );
@@ -482,19 +497,19 @@ export default function ProductPreviewFrame({
           role="dialog"
           aria-modal="true"
           aria-label={`${productName} — ${activeImage.label}`}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0C0C0C]/92 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--surface-lightbox)] p-4 backdrop-blur-md sm:p-6"
           onClick={closeLightbox}
         >
           <div
-            className="relative flex w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/16 bg-[#141414] shadow-[0_32px_90px_-16px_rgba(0,0,0,0.95)]"
+            className="relative flex w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[var(--border-medium)] bg-[var(--surface-card)] shadow-[0_32px_90px_-16px_rgba(0,0,0,0.45)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-4 border-b border-white/12 bg-[#1A1A1A] px-4 py-3 sm:px-5">
+            <div className="flex items-center justify-between gap-4 border-b border-[var(--border-divider)] bg-[var(--surface-elevated)] px-4 py-3 sm:px-5">
               <div className="min-w-0">
-                <p className="font-mono-index !text-[10px] text-[#DAFF01]">
+                <p className="font-mono-index !text-[10px] text-[var(--accent-ink)]">
                   {productName} · 0{activeIndex + 1} / 0{count}
                 </p>
-                <p className="truncate text-sm font-semibold text-white">
+                <p className="truncate text-sm font-semibold text-[var(--text-primary)]">
                   {activeImage.label}
                 </p>
               </div>
@@ -503,7 +518,7 @@ export default function ProductPreviewFrame({
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Close enlarged screenshot"
-                className="pressable inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/14 bg-[#0C0C0C] text-white transition-colors hover:border-[#DAFF01] hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01]"
+                className="pressable inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-medium)] bg-[var(--surface-input)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ring)] hover:text-[var(--accent-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)]"
               >
                 <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-4 w-4">
                   <path
@@ -561,7 +576,7 @@ export default function ProductPreviewFrame({
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-2 border-t border-white/12 bg-[#141414] px-4 py-3">
+            <div className="flex flex-wrap items-center justify-center gap-2 border-t border-[var(--border-divider)] bg-[var(--surface-card)] px-4 py-3">
               {images.map((img, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -569,10 +584,10 @@ export default function ProductPreviewFrame({
                     key={img.src}
                     type="button"
                     onClick={() => stepTo(idx)}
-                    className={`pressable cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] ${
+                    className={`pressable cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)] ${
                       isActive
-                        ? "border-[#DAFF01] bg-[#DAFF01]/14 text-[#DAFF01]"
-                        : "border-white/14 bg-[#0C0C0C] text-[#C4C4C4] hover:border-white/35 hover:text-white"
+                        ? "border-[var(--accent-ring)] bg-[var(--accent-soft-strong)] text-[var(--accent-ink)]"
+                        : "border-[var(--border-medium)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     {idx + 1}. {img.label}

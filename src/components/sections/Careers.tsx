@@ -6,7 +6,7 @@ function ValueIcon({ id }: { id: CareerValue["id"] }) {
   switch (id) {
     case "growth":
       return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 text-[#DAFF01]">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 text-[var(--accent-ink)]">
           <path
             d="M4.5 16.5c1.5-4.5 5-8 10.5-10.5l4.5-.5-.5 4.5C16.5 15.5 13 19 8.5 20.5l-4-4Z"
             stroke="currentColor"
@@ -18,7 +18,7 @@ function ValueIcon({ id }: { id: CareerValue["id"] }) {
       );
     case "mentorship":
       return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 text-[#DAFF01]">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 text-[var(--accent-ink)]">
           <circle cx="9" cy="8.5" r="3" stroke="currentColor" strokeWidth="1.6" />
           <path
             d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"
@@ -37,7 +37,7 @@ function ValueIcon({ id }: { id: CareerValue["id"] }) {
       );
     case "portfolio":
       return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 text-[#DAFF01]">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 text-[var(--accent-ink)]">
           <path
             d="m12 3.75 8.25 4.25L12 12.25 3.75 8 12 3.75Z"
             stroke="currentColor"
@@ -62,7 +62,7 @@ function ValueIcon({ id }: { id: CareerValue["id"] }) {
       );
     case "ai":
       return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 text-[#DAFF01]">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5 text-[var(--accent-ink)]">
           <rect
             x="6.5"
             y="6.5"
@@ -97,18 +97,19 @@ export default function Careers() {
     <section
       id="careers"
       aria-labelledby="careers-heading"
-      className="relative overflow-hidden border-t border-white/10 bg-[#0A0B0A] py-28 md:py-36"
+      className="relative overflow-hidden border-t border-[var(--border-divider)] bg-[var(--surface-canvas)] py-28 md:py-36"
     >
       {/* Top specular border highlight */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(218,255,1,0.45),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--accent-ring),transparent)]"
       />
 
       {/* Multi-layered atmospheric gradient backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_55%_at_50%_0%,rgba(218,255,1,0.11),transparent_68%),radial-gradient(60%_50%_at_12%_78%,rgba(16,185,129,0.08),transparent_70%),radial-gradient(55%_45%_at_88%_72%,rgba(218,255,1,0.065),transparent_72%),linear-gradient(180deg,#0E100D_0%,#0B0C0B_52%,#111211_100%)]"
+        style={{ background: "var(--careers-bg)" }}
+        className="pointer-events-none absolute inset-0"
       />
 
       {/* Subtle architectural grid fade */}
@@ -121,12 +122,12 @@ export default function Careers() {
         <Reveal className="mx-auto max-w-4xl text-center">
           <h2
             id="careers-heading"
-            className="font-heading text-4xl font-bold leading-[1.2] !tracking-[0.025em] ![word-spacing:0.14em] text-white sm:text-5xl md:text-[56px]"
+            className="font-heading text-4xl font-bold leading-[1.2] !tracking-[0.025em] ![word-spacing:0.14em] text-[var(--text-primary)] sm:text-5xl md:text-[56px]"
           >
             <span className="block">Build Your Career</span>
             <span className="text-gradient mt-2 block">With Kibozera</span>
           </h2>
-          <p className="mx-auto mt-7 max-w-2xl text-base leading-[1.7] text-[#C4C4C4] sm:text-lg">
+          <p className="mx-auto mt-7 max-w-2xl text-base leading-[1.7] text-[var(--text-secondary)] sm:text-lg">
             Work directly on real software, design systems, automation
             pipelines, and AI applications alongside our engineering team.
           </p>
@@ -134,10 +135,16 @@ export default function Careers() {
           <div className="mx-auto mt-14 grid max-w-xl grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-4 sm:gap-4">
             {CAREER_VALUES.map((item) => (
               <div key={item.id} className="flex flex-col items-center gap-3">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/14 bg-[linear-gradient(145deg,rgba(255,255,255,0.07),rgba(20,20,20,0.92))] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_14px_30px_-14px_rgba(0,0,0,0.85)]">
+                <span
+                  style={{
+                    background: "var(--careers-tile-bg)",
+                    boxShadow: "var(--careers-tile-shadow)",
+                  }}
+                  className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border-medium)]"
+                >
                   <ValueIcon id={item.id} />
                 </span>
-                <span className="text-sm font-semibold text-white sm:text-[15px]">
+                <span className="text-sm font-semibold text-[var(--text-primary)] sm:text-[15px]">
                   {item.title}
                 </span>
               </div>
@@ -149,7 +156,7 @@ export default function Careers() {
         <Reveal delayMs={100} className="mt-16 flex justify-center md:mt-20">
           <Link
             href="/careers/apply"
-            className="pressable group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#DAFF01]/50 bg-[#DAFF01] px-8 py-3 text-sm font-semibold text-[#0C0C0C] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_20px_42px_-14px_rgba(218,255,1,0.38)] hover:bg-[#E5FF47] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
+            className="pressable group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[var(--accent-fill-border)] bg-[var(--accent-fill)] px-8 py-3 text-sm font-semibold text-[var(--accent-on-fill)] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_16px_34px_-14px_rgba(67,87,0,0.34)] hover:bg-[var(--accent-fill-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text-primary)] sm:text-base"
           >
             <span>Apply for Internship</span>
             <svg

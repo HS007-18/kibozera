@@ -86,26 +86,26 @@ export default function Process() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="border-t border-white/10 bg-[#121212] py-20 md:py-24"
+      className="border-t border-[var(--border-divider)] bg-[var(--surface-band)] py-20 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <h2
           ref={headingRef}
           id="process-heading"
-          className="font-heading max-w-3xl text-2xl font-bold leading-[1.25] tracking-[-0.01em] [word-spacing:0.05em] text-white sm:text-3xl md:text-[34px]"
+          className="font-heading max-w-3xl text-2xl font-bold leading-[1.25] tracking-[-0.01em] [word-spacing:0.05em] text-[var(--text-primary)] sm:text-3xl md:text-[34px]"
         >
           <span className="sr-only">{SLOGAN}</span>
           <span className="grid" aria-hidden="true">
             {/* Invisible spacer locks exact bounding box across desktop & mobile */}
             <span className="invisible col-start-1 row-start-1 select-none">
               <span>{PART_ONE}</span>
-              <span className="text-[#DAFF01]">{PART_TWO}</span>
+              <span className="text-[var(--accent-ink)]">{PART_TWO}</span>
             </span>
             <span className="col-start-1 row-start-1">
-              <span className="text-white">{part1Text}</span>
-              <span className="text-[#DAFF01]">{part2Text}</span>
+              <span className="text-[var(--text-primary)]">{part1Text}</span>
+              <span className="text-[var(--accent-ink)]">{part2Text}</span>
               <span
-                className={`ml-1.5 inline-block h-[0.86em] w-[3px] translate-y-[0.08em] rounded-full bg-[#DAFF01] transition-opacity duration-500 ${
+                className={`ml-1.5 inline-block h-[0.86em] w-[3px] translate-y-[0.08em] rounded-full bg-[var(--accent-ink)] transition-opacity duration-500 ${
                   done ? "opacity-0" : "opacity-100"
                 }`}
               />
@@ -114,23 +114,23 @@ export default function Process() {
         </h2>
 
         <Reveal delayMs={80}>
-          <div className="mt-10 grid grid-cols-1 divide-y divide-white/12 border-y border-white/12 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-white/12">
+          <div className="mt-10 grid grid-cols-1 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-[var(--border-subtle)]">
             {PROCESS_STEPS.map((step, idx) => (
               <div
                 key={step.number}
                 className={`py-7 sm:px-6 ${
                   idx === 0 ? "sm:pl-0" : ""
                 } ${idx === PROCESS_STEPS.length - 1 ? "lg:pr-0" : ""} ${
-                  idx >= 2 ? "sm:border-t sm:border-white/12 lg:border-t-0" : ""
-                } ${idx % 2 === 1 ? "sm:border-l sm:border-white/12 lg:border-l-0" : ""}`}
+                  idx >= 2 ? "sm:border-t sm:border-[var(--border-subtle)] lg:border-t-0" : ""
+                } ${idx % 2 === 1 ? "sm:border-l sm:border-[var(--border-subtle)] lg:border-l-0" : ""}`}
               >
-                <span className="font-mono-index text-[#DAFF01]">
+                <span className="font-mono-index text-[var(--accent-ink)]">
                   {step.number}
                 </span>
-                <h3 className="font-heading mt-3 text-lg font-bold text-white">
+                <h3 className="font-heading mt-3 text-lg font-bold text-[var(--text-primary)]">
                   {step.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-[1.6] text-[#C4C4C4]">
+                <p className="mt-2.5 text-sm leading-[1.6] text-[var(--text-secondary)]">
                   {step.description}
                 </p>
               </div>
