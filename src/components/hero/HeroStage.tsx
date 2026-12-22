@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { HERO_SCENES, HERO_STAGE_LABEL } from "./constants";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import {
   ConnectScene,
   OperateScene,
@@ -38,6 +39,7 @@ const getVisibilitySnapshot = () => !document.hidden;
 const getVisibilityServerSnapshot = () => true;
 
 export default function HeroStage() {
+  const { theme } = useTheme();
   const stageRef = useRef<HTMLDivElement>(null);
   const mode = useSyncExternalStore(
     subscribeReducedMotion,
@@ -129,7 +131,7 @@ export default function HeroStage() {
       {/* Persistent WebGL Canvas in active playback mode */}
       {mode === "play" && (
         <div aria-hidden="true" className="hero-webgl-layer">
-          <HeroScene3D scene={activeScene} running={!paused} cycleKey={cycle} />
+          <HeroScene3D scene={activeScene} running={!paused} cycleKey={cycle} theme={theme} />
         </div>
       )}
 

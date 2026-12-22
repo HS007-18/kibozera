@@ -60,7 +60,7 @@ export default function Hero() {
 
               <Link
                 href="/#products"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/16 bg-white/[0.04] px-6 text-sm font-semibold text-ice transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#DAFF01]/55 hover:bg-white/[0.08] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan sm:text-base"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--surface-chip)] px-6 text-sm font-semibold text-[var(--text-primary)] transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-ring)] hover:bg-[var(--surface-chip-hover)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)] sm:text-base"
               >
                 View Products
               </Link>

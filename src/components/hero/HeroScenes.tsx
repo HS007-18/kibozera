@@ -184,7 +184,7 @@ export function RiseScene({ animated = true }: { animated?: boolean }) {
               style={{
                 bottom: bottomPct,
                 background:
-                  "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 12%, rgba(255,255,255,0.08) 88%, transparent 100%)",
+                  "linear-gradient(90deg, transparent 0%, var(--border-divider) 12%, var(--border-divider) 88%, transparent 100%)",
                 ...(animated ? delayStyle(40 + idx * 45) : undefined),
               }}
             />
@@ -320,9 +320,10 @@ export function OperateScene({ duration = 4200 }: { duration?: number }) {
               Live
             </span>
             <span
-              className="flex h-6 w-6 items-center justify-center rounded-full text-[8px] font-semibold text-ice"
+              className="hero-avatar flex h-6 w-6 items-center justify-center rounded-full text-[8px] font-semibold"
               style={{
                 background: "linear-gradient(135deg, #27272A, #3F3F46)",
+                color: "#FFFFFF",
               }}
             >
               AK
@@ -377,7 +378,7 @@ export function OperateScene({ duration = 4200 }: { duration?: number }) {
                   <svg viewBox="0 0 48 16" fill="none" className="hidden h-3.5 w-10 sm:block">
                     <path
                       d="M1 14 L8 12 L14 13 L20 9 L27 10 L34 6 L41 7 L47 2"
-                      stroke="#DAFF01"
+                      stroke="var(--accent-ink)"
                       strokeWidth="1.6"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -666,9 +667,9 @@ export function TrackScene() {
             <stop offset="100%" stopColor="#DAFF01" stopOpacity="0.28" />
           </linearGradient>
           <linearGradient id="trackLineGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#757671" />
-            <stop offset="45%" stopColor="#C4C4C4" />
-            <stop offset="100%" stopColor="#DAFF01" />
+            <stop offset="0%" stopColor="var(--text-subtle)" />
+            <stop offset="45%" stopColor="var(--text-secondary)" />
+            <stop offset="100%" stopColor="var(--accent-ink)" />
           </linearGradient>
         </defs>
 
@@ -677,7 +678,7 @@ export function TrackScene() {
           y1="115"
           x2="563"
           y2="420"
-          stroke="rgba(218, 255, 1, 0.25)"
+          stroke="var(--accent-ring)"
           strokeWidth="1"
           strokeDasharray="3 4"
           vectorEffect="non-scaling-stroke"
@@ -711,7 +712,7 @@ export function TrackScene() {
             cx="18"
             cy="18"
             r="10"
-            stroke="#DAFF01"
+            stroke="var(--accent-ink)"
             strokeWidth="1.4"
             fill="none"
             className="graph-final-ring"
@@ -720,7 +721,7 @@ export function TrackScene() {
             cx="18"
             cy="18"
             r="4.2"
-            fill="#FFFFFF"
+            fill="var(--text-primary)"
             className="graph-final-dot"
           />
         </svg>
@@ -798,8 +799,8 @@ export function ConnectScene() {
       >
         <defs>
           <linearGradient id="flowStroke" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#757671" />
-            <stop offset="100%" stopColor="#DAFF01" />
+            <stop offset="0%" stopColor="var(--text-subtle)" />
+            <stop offset="100%" stopColor="var(--accent-ink)" />
           </linearGradient>
         </defs>
 
@@ -807,7 +808,7 @@ export function ConnectScene() {
           <g key={d}>
             <path
               d={d}
-              stroke="rgba(196, 196, 196, 0.55)"
+              stroke="var(--text-secondary)"
               strokeOpacity="0.16"
               strokeWidth="1.2"
               strokeLinecap="round"
@@ -823,7 +824,7 @@ export function ConnectScene() {
             />
             <path
               d={d}
-              stroke="#FFFFFF"
+              stroke="var(--text-primary)"
               strokeWidth="2.6"
               strokeLinecap="round"
               pathLength={1}

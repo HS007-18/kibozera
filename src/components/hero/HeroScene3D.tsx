@@ -5,7 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { BAR_BASE_Y, BAR_HEIGHTS } from "./constants";
 
-const FRONT_BAR_COLORS = [
+const FRONT_BAR_COLORS_DARK = [
   "#2C2D2A",
   "#3E403B",
   "#54564F",
@@ -16,9 +16,22 @@ const FRONT_BAR_COLORS = [
   "#DAFF01",
 ] as const;
 
-const ECHO_BAR_COLORS = ["#1A1B18", "#222320", "#2B2C28", "#35372E"] as const;
+const FRONT_BAR_COLORS_LIGHT = [
+  "#CFCFC5",
+  "#B9BBA9",
+  "#9FA48B",
+  "#858D6B",
+  "#6B7847",
+  "#8AA519",
+  "#A9CD08",
+  "#C8EE00",
+] as const;
 
-const PARTICLE_COLORS = ["#DAFF01", "#FFFFFF", "#C4C4C4", "#757671"] as const;
+const ECHO_BAR_COLORS_DARK = ["#1A1B18", "#222320", "#2B2C28", "#35372E"] as const;
+const ECHO_BAR_COLORS_LIGHT = ["#DFDFD5", "#D6D7CB", "#CCCCBE", "#C2C3B2"] as const;
+
+const PARTICLE_COLORS_DARK = ["#DAFF01", "#FFFFFF", "#C4C4C4", "#757671"] as const;
+const PARTICLE_COLORS_LIGHT = ["#435700", "#8AA519", "#62655B", "#11120F"] as const;
 
 function createSeededRng(seed: number) {
   let state = seed >>> 0;
@@ -61,7 +74,7 @@ function CameraRig() {
   return null;
 }
 
-function ParticleField() {
+function ParticleField({ isLight }: { isLight: boolean }) {
   const pointsRef = useRef<THREE.Points>(null);
   const clockRef = useRef(0);
 
@@ -70,7 +83,8 @@ function ParticleField() {
     const count = 180;
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
-    const palette = PARTICLE_COLORS.map((hex) => new THREE.Color(hex));
+    const sourcePalette = isLight ? PARTICLE_COLORS_LIGHT : PARTICLE_COLORS_DARK;
+    const palette = sourcePalette.map((hex) => new THREE.Color(hex));
 
     for (let i = 0; i < count; i++) {
       pos[i * 3] = (rng() - 0.5) * 10.6;
@@ -84,7 +98,7 @@ function ParticleField() {
     }
 
     return { positions: pos, colors: col };
-  }, []);
+  }, [isLight]);
 
   useFrame((_, delta) => {
     const points = pointsRef.current;
@@ -102,13 +116,13 @@ function ParticleField() {
         <bufferAttribute attach="attributes-color" args={[colors, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.034}
+        size={isLight ? 0.042 : 0.034}
         sizeAttenuation
         transparent
-        opacity={0.65}
+        opacity={isLight ? 0.35 : 0.65}
         vertexColors
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={isLight ? THREE.NormalBlending : THREE.AdditiveBlending}
       />
     </points>
   );
@@ -197,10 +211,13 @@ function GlassBar({
   );
 }
 
-function BarField() {
+function BarField({ isLight }: { isLight: boolean }) {
   const elapsedRef = useRef(0);
   const size = useThree((state) => state.size);
   const xScale = Math.min(1, size.width / Math.max(1, size.height) / 1.25);
+
+  const frontColors = isLight ? FRONT_BAR_COLORS_LIGHT : FRONT_BAR_COLORS_DARK;
+  const echoColors = isLight ? ECHO_BAR_COLORS_LIGHT : ECHO_BAR_COLORS_DARK;
 
   useFrame((_, delta) => {
     elapsedRef.current += Math.min(delta, 0.05);
@@ -217,12 +234,12 @@ function BarField() {
           z={-1.35}
           targetHeight={height * 0.62}
           widthDepth={0.28}
-          color={ECHO_BAR_COLORS[idx % ECHO_BAR_COLORS.length]}
-          capColor="#C4C4C4"
+          color={echoColors[idx % echoColors.length]}
+          capColor={isLight ? "#A7AB9A" : "#C4C4C4"}
           delay={0.2 + idx * 0.048}
-          opacity={0.28}
-          capOpacity={0.22}
-          emissiveIntensity={0.08}
+          opacity={isLight ? 0.42 : 0.28}
+          capOpacity={isLight ? 0.35 : 0.22}
+          emissiveIntensity={isLight ? 0.04 : 0.08}
           depthWrite={false}
           elapsedRef={elapsedRef}
         />
@@ -237,10 +254,18 @@ function BarField() {
           z={0}
           targetHeight={height}
           widthDepth={0.42}
-          color={FRONT_BAR_COLORS[idx]}
-          capColor={idx >= 5 ? "#F4FFAE" : "#FFFFFF"}
+          color={frontColors[idx]}
+          capColor={
+            isLight
+              ? idx >= 5
+                ? "#DAFF01"
+                : "#435700"
+              : idx >= 5
+                ? "#F4FFAE"
+                : "#FFFFFF"
+          }
           delay={idx * 0.072}
-          emissiveIntensity={idx >= 5 ? 0.24 : 0.1}
+          emissiveIntensity={isLight ? (idx >= 5 ? 0.16 : 0.04) : idx >= 5 ? 0.24 : 0.1}
           elapsedRef={elapsedRef}
         />
       ))}
@@ -252,13 +277,17 @@ interface HeroScene3DProps {
   scene: number;
   running: boolean;
   cycleKey: number;
+  theme?: "dark" | "light";
 }
 
 export default function HeroScene3D({
   scene,
   running,
   cycleKey,
+  theme = "dark",
 }: HeroScene3DProps) {
+  const isLight = theme === "light";
+
   return (
     <Canvas
       dpr={[1, 1.5]}
@@ -272,26 +301,26 @@ export default function HeroScene3D({
       fallback={<span aria-hidden="true" />}
       style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
     >
-      <ambientLight intensity={1.3} />
-      <directionalLight position={[4, 6, 8]} intensity={2.5} color="#FFFFFF" />
+      <ambientLight intensity={isLight ? 1.85 : 1.3} />
+      <directionalLight position={[4, 6, 8]} intensity={isLight ? 2.1 : 2.5} color="#FFFFFF" />
       <pointLight
         position={[4.2, 2.5, 4]}
-        intensity={48}
-        color="#DAFF01"
+        intensity={isLight ? 26 : 48}
+        color={isLight ? "#C8EE00" : "#DAFF01"}
         distance={18}
         decay={2}
       />
       <pointLight
         position={[-4, -1, 3.5]}
-        intensity={36}
-        color="#C4C4C4"
+        intensity={isLight ? 22 : 36}
+        color={isLight ? "#ECECE5" : "#C4C4C4"}
         distance={16}
         decay={2}
       />
 
       <CameraRig />
-      <ParticleField />
-      {scene === 0 && <BarField key={cycleKey} />}
+      <ParticleField isLight={isLight} />
+      {scene === 0 && <BarField key={`${cycleKey}-${theme}`} isLight={isLight} />}
     </Canvas>
   );
 }
