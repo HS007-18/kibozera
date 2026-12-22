@@ -22,26 +22,28 @@ export default function ContactSection({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-[var(--border-divider)] bg-[var(--surface-band)] py-20 text-[var(--text-primary)] md:py-24"
+      className="overflow-x-clip border-t border-[var(--border-divider)] bg-[var(--surface-band)] py-20 text-[var(--text-primary)] md:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Left Column */}
-          <Reveal className="lg:col-span-5">
-            <h2
-              id="contact-heading"
-              className="font-heading text-2xl font-bold leading-tight text-[var(--text-primary)] sm:text-3xl md:text-[34px]"
-            >
-              Tell us what you need built.
-            </h2>
-            <p className="mt-4 max-w-md text-base leading-[1.6] text-[var(--text-secondary)]">
-              Share your goal and timeline. We review every brief directly and
-              reply within one business day.
-            </p>
+          <div className="lg:col-span-5">
+            <Reveal>
+              <h2
+                id="contact-heading"
+                className="font-heading text-2xl font-bold leading-tight text-[var(--text-primary)] sm:text-3xl md:text-[34px]"
+              >
+                Tell us what you need built.
+              </h2>
+              <p className="mt-4 max-w-md text-base leading-[1.6] text-[var(--text-secondary)]">
+                Share your goal and timeline. We review every brief directly and
+                reply within one business day.
+              </p>
+            </Reveal>
 
             {/* Direct Contact Block */}
             <dl className="mt-10 space-y-5 border-t border-[var(--border-subtle)] pt-8 text-sm">
-              <div className="flex items-start gap-3.5">
+              <Reveal variant="left" delayMs={60} className="flex items-start gap-3.5">
                 <span
                   aria-hidden="true"
                   className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--accent-ink)]"
@@ -59,9 +61,9 @@ export default function ContactSection({
                     </a>
                   </dd>
                 </div>
-              </div>
+              </Reveal>
 
-              <div className="flex items-start gap-3.5">
+              <Reveal variant="left" delayMs={130} className="flex items-start gap-3.5">
                 <span
                   aria-hidden="true"
                   className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--accent-ink)]"
@@ -79,9 +81,9 @@ export default function ContactSection({
                     </a>
                   </dd>
                 </div>
-              </div>
+              </Reveal>
 
-              <div className="flex items-start gap-3.5">
+              <Reveal variant="left" delayMs={200} className="flex items-start gap-3.5">
                 <span
                   aria-hidden="true"
                   className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--accent-ink)]"
@@ -94,11 +96,11 @@ export default function ContactSection({
                     {BRAND.locationFull}
                   </dd>
                 </div>
-              </div>
+              </Reveal>
             </dl>
 
             {/* Social Channels */}
-            <div className="mt-8 border-t border-[var(--border-divider)] pt-6">
+            <Reveal delayMs={240} className="mt-8 border-t border-[var(--border-divider)] pt-6">
               <p className="font-mono-index text-[var(--text-muted)]">Connect</p>
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 <a
@@ -123,11 +125,11 @@ export default function ContactSection({
                   <span>LinkedIn</span>
                 </a>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
           {/* Right Column */}
-          <Reveal delayMs={80} className="lg:col-span-7">
+          <Reveal variant="right" delayMs={100} className="lg:col-span-7">
             <ContactForm
               nonce={nonce}
               initialProjectType={initialProjectType}

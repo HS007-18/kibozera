@@ -10,54 +10,68 @@ export default function Products() {
     <section
       id="products"
       aria-labelledby="products-heading"
-      className="border-t border-[var(--border-divider)] bg-[var(--surface-canvas)] py-20 md:py-28"
+      className="overflow-x-clip border-t border-[var(--border-divider)] bg-[var(--surface-canvas)] py-20 md:py-28"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <Reveal>
-          <h2
-            id="products-heading"
-            className="font-heading max-w-2xl text-2xl font-bold leading-tight text-[var(--text-primary)] sm:text-3xl md:text-[34px]"
-          >
-            Our Products.
-          </h2>
-          <p className="mt-3 max-w-2xl text-base leading-[1.6] text-[var(--text-secondary)]">
-            Beyond custom client builds, we offer dedicated software platforms
-            engineered for real academic, healthcare, and enterprise operations.
-          </p>
-        </Reveal>
+      <div className="mx-auto max-w-6xl px-6 sm:px-12 lg:px-16 xl:px-20">
+        <div className="mx-auto max-w-[980px]">
+          <Reveal>
+            <h2
+              id="products-heading"
+              className="font-heading max-w-2xl text-2xl font-bold leading-tight text-[var(--text-primary)] sm:text-3xl md:text-[34px]"
+            >
+              Our Products.
+            </h2>
+          </Reveal>
+          <Reveal delayMs={90}>
+            <p className="mt-3 max-w-2xl text-base leading-[1.6] text-[var(--text-secondary)]">
+              Beyond custom client builds, we offer dedicated software platforms
+              engineered for real academic, healthcare, and enterprise operations.
+            </p>
+          </Reveal>
+        </div>
 
         <div className="mt-14 space-y-16 md:space-y-24">
           {PRODUCTS.map((product, idx) => {
             const visualFirstOnDesktop = idx % 2 === 0;
 
             return (
-              <Reveal key={product.id} delayMs={60}>
-                <article className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
-                  {/* Visual Column — Scrollable 4-image diagonal stacked card deck */}
-                  <div
-                    className={
-                      visualFirstOnDesktop
-                        ? "w-full min-w-0 lg:order-1"
-                        : "w-full min-w-0 lg:order-2"
-                    }
-                  >
-                    <ProductPreviewFrame
-                      images={product.images}
-                      imageAlt={product.imageAlt}
-                      productName={product.name}
-                      priorityFirst={idx === 0}
-                      align={visualFirstOnDesktop ? "left" : "right"}
-                    />
-                  </div>
+              <article
+                key={product.id}
+                className={`mx-auto grid w-full max-w-[980px] grid-cols-1 items-center gap-10 lg:gap-8 xl:gap-10 ${
+                  visualFirstOnDesktop
+                    ? "lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,460px)_minmax(0,1fr)]"
+                    : "lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,460px)]"
+                }`}
+              >
+                {/* Visual Column — Scrollable 4-image diagonal stacked card deck */}
+                <Reveal
+                  variant={visualFirstOnDesktop ? "left" : "right"}
+                  delayMs={40}
+                  className={
+                    visualFirstOnDesktop
+                      ? "w-full min-w-0 lg:order-1"
+                      : "w-full min-w-0 lg:order-2"
+                  }
+                >
+                  <ProductPreviewFrame
+                    images={product.images}
+                    imageAlt={product.imageAlt}
+                    productName={product.name}
+                    priorityFirst={idx === 0}
+                    align={visualFirstOnDesktop ? "left" : "right"}
+                  />
+                </Reveal>
 
-                  {/* Copy Column */}
-                  <div
-                    className={
-                      visualFirstOnDesktop
-                        ? "w-full min-w-0 lg:order-2"
-                        : "w-full min-w-0 lg:order-1"
-                    }
-                  >
+                {/* Copy Column */}
+                <Reveal
+                  variant={visualFirstOnDesktop ? "right" : "left"}
+                  delayMs={120}
+                  className={
+                    visualFirstOnDesktop
+                      ? "w-full min-w-0 lg:order-2"
+                      : "w-full min-w-0 lg:order-1"
+                  }
+                >
                     <h3 className="font-heading text-2xl font-bold leading-snug text-[var(--text-primary)] sm:text-[28px]">
                       {product.name}
                     </h3>
@@ -115,9 +129,8 @@ export default function Products() {
                         </svg>
                       </a>
                     </div>
-                  </div>
+                  </Reveal>
                 </article>
-              </Reveal>
             );
           })}
         </div>

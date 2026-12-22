@@ -118,45 +118,50 @@ export default function Careers() {
         className="bg-grid-fade pointer-events-none absolute inset-0 opacity-40"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
-        <Reveal className="mx-auto max-w-4xl text-center">
-          <h2
-            id="careers-heading"
-            className="font-heading text-4xl font-bold leading-[1.2] !tracking-[0.025em] ![word-spacing:0.14em] text-[var(--text-primary)] sm:text-5xl md:text-[56px]"
-          >
-            <span className="block">Build Your Career</span>
-            <span className="text-gradient mt-2 block">With Kibozera</span>
-          </h2>
-          <p className="mx-auto mt-7 max-w-2xl text-base leading-[1.7] text-[var(--text-secondary)] sm:text-lg">
-            Work directly on real software, design systems, automation
-            pipelines, and AI applications alongside our engineering team.
-          </p>
+      <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+        <div className="mx-auto max-w-4xl text-center">
+          <Reveal>
+            <h2
+              id="careers-heading"
+              className="font-heading text-4xl font-bold leading-[1.2] !tracking-[0.025em] ![word-spacing:0.14em] text-[var(--text-primary)] sm:text-5xl md:text-[56px]"
+            >
+              <span className="block">Build Your Career</span>
+              <span className="text-gradient mt-2 block">With Kibozera</span>
+            </h2>
+          </Reveal>
+          <Reveal delayMs={100}>
+            <p className="mx-auto mt-7 max-w-2xl text-base leading-[1.7] text-[var(--text-secondary)] sm:text-lg">
+              Work directly on real software, design systems, automation
+              pipelines, and AI applications alongside our engineering team.
+            </p>
+          </Reveal>
 
           <div className="mx-auto mt-14 grid max-w-xl grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-4 sm:gap-4">
-            {CAREER_VALUES.map((item) => (
-              <div key={item.id} className="flex flex-col items-center gap-3">
-                <span
-                  style={{
-                    background: "var(--careers-tile-bg)",
-                    boxShadow: "var(--careers-tile-shadow)",
-                  }}
-                  className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border-medium)]"
-                >
-                  <ValueIcon id={item.id} />
+            {CAREER_VALUES.map((item, idx) => (
+              <Reveal
+                key={item.id}
+                variant="scale"
+                delayMs={80 + idx * 80}
+                className="career-value-item flex cursor-default flex-col items-center gap-3"
+              >
+                <span className="career-value-tile flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border-medium)]">
+                  <span className="career-value-icon inline-flex">
+                    <ValueIcon id={item.id} />
+                  </span>
                 </span>
-                <span className="text-sm font-semibold text-[var(--text-primary)] sm:text-[15px]">
+                <span className="career-value-label text-sm font-semibold text-[var(--text-primary)] sm:text-[15px]">
                   {item.title}
                 </span>
-              </div>
+              </Reveal>
             ))}
           </div>
-        </Reveal>
+        </div>
 
         {/* Centered Primary Apply CTA */}
-        <Reveal delayMs={100} className="mt-16 flex justify-center md:mt-20">
+        <Reveal delayMs={160} className="mt-16 flex justify-center md:mt-20">
           <Link
             href="/careers/apply"
-            className="pressable group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[var(--accent-fill-border)] bg-[var(--accent-fill)] px-8 py-3 text-sm font-semibold text-[var(--accent-on-fill)] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_16px_34px_-14px_rgba(67,87,0,0.34)] hover:bg-[var(--accent-fill-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text-primary)] sm:text-base"
+            className="pressable career-cta group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[var(--accent-fill-border)] bg-[var(--accent-fill)] px-8 py-3 text-sm font-semibold text-[var(--accent-on-fill)] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_16px_34px_-14px_rgba(67,87,0,0.34)] hover:bg-[var(--accent-fill-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text-primary)] sm:text-base"
           >
             <span>Apply for Internship</span>
             <svg

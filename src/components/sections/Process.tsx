@@ -13,7 +13,7 @@ export default function Process() {
   const [done, setDone] = useState(false);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const startedRef = useRef(false);
+  const isActiveRef = useRef(false);
 
   useEffect(() => {
     const el = headingRef.current;
@@ -26,15 +26,30 @@ export default function Process() {
     let timerId: number | undefined;
     let doneTimerId: number | undefined;
 
+    const clearTimers = () => {
+      if (timerId !== undefined) {
+        window.clearTimeout(timerId);
+        timerId = undefined;
+      }
+      if (doneTimerId !== undefined) {
+        window.clearTimeout(doneTimerId);
+        doneTimerId = undefined;
+      }
+    };
+
     const startTyping = () => {
-      if (startedRef.current) return;
-      startedRef.current = true;
+      if (isActiveRef.current) return;
+      isActiveRef.current = true;
+      clearTimers();
 
       if (prefersReducedMotion) {
         setCharCount(SLOGAN.length);
         setDone(true);
         return;
       }
+
+      setCharCount(0);
+      setDone(false);
 
       let current = 0;
       const tick = () => {
@@ -56,23 +71,44 @@ export default function Process() {
       timerId = window.setTimeout(tick, 90);
     };
 
-    const observer = new IntersectionObserver(
+    const resetTyping = () => {
+      if (!isActiveRef.current) return;
+      isActiveRef.current = false;
+      clearTimers();
+      if (!prefersReducedMotion) {
+        setCharCount(0);
+        setDone(false);
+      }
+    };
+
+    // Start typing once the heading clears the navbar / bottom edge
+    const enterObserver = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
           startTyping();
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.25, rootMargin: "-104px 0px -80px 0px" }
     );
 
-    observer.observe(el);
+    // Reset only after the heading is completely off-screen so it replays every visit
+    const exitObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.every((entry) => !entry.isIntersecting)) {
+          resetTyping();
+        }
+      },
+      { threshold: 0, rootMargin: "0px" }
+    );
+
+    enterObserver.observe(el);
+    exitObserver.observe(el);
 
     return () => {
-      startedRef.current = false;
-      observer.disconnect();
-      if (timerId !== undefined) window.clearTimeout(timerId);
-      if (doneTimerId !== undefined) window.clearTimeout(doneTimerId);
+      isActiveRef.current = false;
+      enterObserver.disconnect();
+      exitObserver.disconnect();
+      clearTimers();
     };
   }, []);
 
@@ -88,7 +124,7 @@ export default function Process() {
       aria-labelledby="process-heading"
       className="border-t border-[var(--border-divider)] bg-[var(--surface-band)] py-20 md:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
         <h2
           ref={headingRef}
           id="process-heading"
@@ -113,30 +149,28 @@ export default function Process() {
           </span>
         </h2>
 
-        <Reveal delayMs={80}>
-          <div className="mt-10 grid grid-cols-1 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-[var(--border-subtle)]">
-            {PROCESS_STEPS.map((step, idx) => (
-              <div
-                key={step.number}
-                className={`py-7 sm:px-6 ${
-                  idx === 0 ? "sm:pl-0" : ""
-                } ${idx === PROCESS_STEPS.length - 1 ? "lg:pr-0" : ""} ${
-                  idx >= 2 ? "sm:border-t sm:border-[var(--border-subtle)] lg:border-t-0" : ""
-                } ${idx % 2 === 1 ? "sm:border-l sm:border-[var(--border-subtle)] lg:border-l-0" : ""}`}
-              >
-                <span className="font-mono-index text-[var(--accent-ink)]">
+        <div className="mt-10 grid grid-cols-1 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-[var(--border-subtle)]">
+          {PROCESS_STEPS.map((step, idx) => (
+            <div
+              key={step.number}
+              className={`process-step px-4 py-8 sm:px-6 ${
+                idx >= 2 ? "sm:border-t sm:border-[var(--border-subtle)] lg:border-t-0" : ""
+              } ${idx % 2 === 1 ? "sm:border-l sm:border-[var(--border-subtle)] lg:border-l-0" : ""}`}
+            >
+              <Reveal delayMs={idx * 110}>
+                <span className="process-step-index font-mono-index inline-block text-[var(--accent-ink)]">
                   {step.number}
                 </span>
-                <h3 className="font-heading mt-3 text-lg font-bold text-[var(--text-primary)]">
+                <h3 className="process-step-title font-heading mt-3 text-lg font-bold text-[var(--text-primary)]">
                   {step.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-[1.6] text-[var(--text-secondary)]">
+                <p className="process-step-desc mt-2.5 text-sm leading-[1.6] text-[var(--text-secondary)]">
                   {step.description}
                 </p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
+              </Reveal>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
