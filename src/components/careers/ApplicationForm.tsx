@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   BRAND,
   CAREER_DOMAINS,
+  COUNTRY_OPTIONS,
   CURRENT_STATUS_OPTIONS,
   GENDER_OPTIONS,
   HEARD_FROM_OPTIONS,
@@ -60,19 +61,6 @@ const COMMON_EMAIL_TYPOS: Record<string, string> = {
   "icoud.com": "icloud.com",
 };
 
-const COUNTRY_SUGGESTIONS = [
-  "India",
-  "United States",
-  "United Kingdom",
-  "United Arab Emirates",
-  "Singapore",
-  "Canada",
-  "Australia",
-  "Germany",
-  "Malaysia",
-  "Other",
-] as const;
-
 function getEmailTypoSuggestion(email: string): string | null {
   const parts = email.trim().toLowerCase().split("@");
   if (parts.length !== 2) return null;
@@ -111,7 +99,7 @@ export default function ApplicationForm({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [gender, setGender] = useState("");
-  const [country, setCountry] = useState("India");
+  const [country, setCountry] = useState("");
 
   const [currentStatus, setCurrentStatus] = useState("");
   const [qualification, setQualification] = useState("");
@@ -619,35 +607,22 @@ export default function ApplicationForm({
                   <label htmlFor="app-country" className={labelClass}>
                     Country <span className="text-[#DAFF01]">*</span>
                   </label>
-                  <div className="relative">
-                    <input
-                      id="app-country"
-                      name="country"
-                      type="text"
-                      required
-                      list="country-suggestions"
-                      maxLength={80}
-                      autoComplete="country-name"
-                      value={country}
-                      onChange={(e) => setCountry(e.target.value)}
-                      placeholder="Select or type your country"
-                      className={`${inputClass} pr-16`}
-                    />
-                    {country && (
-                      <button
-                        type="button"
-                        onClick={() => setCountry("")}
-                        className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-xs font-medium text-[#93948E] transition-colors hover:text-[#DAFF01]"
-                      >
-                        Clear
-                      </button>
-                    )}
-                    <datalist id="country-suggestions">
-                      {COUNTRY_SUGGESTIONS.map((c) => (
-                        <option key={c} value={c} />
-                      ))}
-                    </datalist>
-                  </div>
+                  <select
+                    id="app-country"
+                    name="country"
+                    required
+                    autoComplete="country-name"
+                    value={country}
+                    onChange={(e) => setCountry(e.target.value)}
+                    className={`${inputClass} cursor-pointer`}
+                  >
+                    <option value="">Select your country</option>
+                    {COUNTRY_OPTIONS.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
             </section>
