@@ -21,6 +21,7 @@ import {
   MailIcon,
   PhoneIcon,
 } from "@/components/ui/ContactIcons";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 declare global {
   interface Window {
@@ -95,6 +96,7 @@ export default function ApplicationForm({
   nonce,
   initialDomain = "",
 }: ApplicationFormProps) {
+  const { theme } = useTheme();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -147,13 +149,13 @@ export default function ApplicationForm({
       turnstileContainerRef.current,
       {
         sitekey: TURNSTILE_SITE_KEY,
-        theme: "dark",
+        theme,
         callback: (token: string) => setTurnstileToken(token),
         "expired-callback": () => setTurnstileToken(""),
         "error-callback": () => setTurnstileToken(""),
       }
     );
-  }, []);
+  }, [theme]);
 
   useEffect(() => {
     mountTurnstile();
@@ -325,19 +327,26 @@ export default function ApplicationForm({
   }
 
   const inputClass =
-    "w-full rounded-xl border border-white/14 bg-[#0C0C0C] px-3.5 py-2.5 text-sm text-white placeholder-[#757671] transition-colors focus:border-[#DAFF01] focus:outline-none";
+    "w-full rounded-xl border border-[var(--border-medium)] bg-[var(--surface-input)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-subtle)] transition-colors focus:border-[var(--accent-ink)] focus:outline-none";
 
-  const labelClass = "mb-1.5 block text-xs font-medium text-white";
+  const labelClass = "mb-1.5 block text-xs font-medium text-[var(--text-primary)]";
+
+  const toggleBtnClass = (active: boolean) =>
+    `pressable min-h-[42px] cursor-pointer rounded-xl border px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)] ${
+      active
+        ? "border-[var(--accent-ring)] bg-[var(--accent-soft-strong)] text-[var(--accent-ink)]"
+        : "border-[var(--border-medium)] bg-[var(--surface-input)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+    }`;
 
   if (status.type === "success") {
     return (
-      <div className="min-h-screen bg-[#0C0C0C] pt-28 pb-20 sm:pt-32">
+      <div className="min-h-screen bg-[var(--surface-canvas)] pt-28 pb-20 sm:pt-32">
         <div className="mx-auto max-w-2xl px-5 sm:px-6">
           <div
             role="status"
-            className="card-elevation rounded-2xl border border-[#DAFF01]/35 bg-[#161616] p-8 text-center sm:p-10"
+            className="card-elevation rounded-2xl border border-[var(--accent-ring)] bg-[var(--surface-card)] p-8 text-center sm:p-10"
           >
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#DAFF01]/40 bg-[#DAFF01]/12 text-[#DAFF01]">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[var(--accent-ring)] bg-[var(--accent-soft)] text-[var(--accent-ink)]">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-7 w-7">
                 <path
                   d="m5.5 12.5 4.2 4.2L18.5 7.5"
@@ -349,38 +358,38 @@ export default function ApplicationForm({
               </svg>
             </span>
 
-            <h1 className="font-heading mt-6 text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl">
+            <h1 className="font-heading mt-6 text-2xl font-bold tracking-[-0.02em] text-[var(--text-primary)] sm:text-3xl">
               Application Received
             </h1>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-[1.65] text-[#C4C4C4] sm:text-base">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-[1.65] text-[var(--text-secondary)] sm:text-base">
               {status.message}
             </p>
 
-            <dl className="mx-auto mt-8 grid max-w-md grid-cols-1 gap-3 rounded-xl border border-white/10 bg-[#0C0C0C] p-4 text-left text-xs sm:grid-cols-2">
+            <dl className="mx-auto mt-8 grid max-w-md grid-cols-1 gap-3 rounded-xl border border-[var(--border-divider)] bg-[var(--surface-input)] p-4 text-left text-xs sm:grid-cols-2">
               <div>
-                <dt className="font-mono-index !text-[10px] text-[#93948E]">Applicant</dt>
-                <dd className="mt-1 font-medium text-white">{fullName}</dd>
+                <dt className="font-mono-index !text-[10px] text-[var(--text-muted)]">Applicant</dt>
+                <dd className="mt-1 font-medium text-[var(--text-primary)]">{fullName}</dd>
               </div>
               <div>
-                <dt className="font-mono-index !text-[10px] text-[#93948E]">Duration</dt>
-                <dd className="mt-1 font-medium text-white">{duration}</dd>
+                <dt className="font-mono-index !text-[10px] text-[var(--text-muted)]">Duration</dt>
+                <dd className="mt-1 font-medium text-[var(--text-primary)]">{duration}</dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="font-mono-index !text-[10px] text-[#93948E]">Domain</dt>
-                <dd className="mt-1 font-medium text-[#DAFF01]">{domain}</dd>
+                <dt className="font-mono-index !text-[10px] text-[var(--text-muted)]">Domain</dt>
+                <dd className="mt-1 font-medium text-[var(--accent-ink)]">{domain}</dd>
               </div>
             </dl>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/#careers"
-                className="pressable inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#DAFF01]/50 bg-[#DAFF01] px-6 text-sm font-semibold text-[#0C0C0C] hover:bg-[#E5FF47] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="pressable inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--accent-fill-border)] bg-[var(--accent-fill)] px-6 text-sm font-semibold text-[var(--accent-on-fill)] hover:bg-[var(--accent-fill-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-primary)]"
               >
                 Back to Careers
               </Link>
               <Link
                 href="/"
-                className="pressable inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/16 bg-[#0C0C0C] px-6 text-sm font-medium text-white hover:border-[#DAFF01]/60 hover:text-[#DAFF01]"
+                className="pressable inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-input)] px-6 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--accent-ring)] hover:text-[var(--accent-ink)]"
               >
                 Return Home
               </Link>
@@ -392,7 +401,7 @@ export default function ApplicationForm({
   }
 
   return (
-    <div className="min-h-screen bg-[#0C0C0C] pb-16">
+    <div className="min-h-screen bg-[var(--surface-canvas)] pb-16">
       {TURNSTILE_SITE_KEY && (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
@@ -402,22 +411,22 @@ export default function ApplicationForm({
         />
       )}
 
-      {/* Hero Header Banner (matching reference structure in Kibozera dark palette) */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#121212] pt-28 pb-12 sm:pt-32 sm:pb-14">
+      {/* Hero Header Banner */}
+      <section className="relative overflow-hidden border-b border-[var(--border-divider)] bg-[var(--surface-band)] pt-28 pb-12 sm:pt-32 sm:pb-14">
         <div
           aria-hidden="true"
-          className="bg-grid-fade pointer-events-none absolute inset-0 opacity-25"
+          className="bg-grid-fade pointer-events-none absolute inset-0 opacity-30"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(218,255,1,0.12),transparent_70%)] blur-3xl"
+          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(190,232,0,0.16),transparent_70%)] blur-3xl"
         />
 
         <div className="relative z-10 mx-auto max-w-3xl pl-8 pr-5 sm:pl-14 sm:pr-6">
           <Link
             href="/#careers"
             aria-label="Back to Careers"
-            className="pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/16 bg-[#0C0C0C]/80 text-[#C4C4C4] transition-colors hover:border-[#DAFF01]/60 hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01]"
+            className="pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-card)]/80 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-ring)] hover:text-[var(--accent-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)]"
           >
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-4 w-4">
               <path
@@ -430,29 +439,29 @@ export default function ApplicationForm({
             </svg>
           </Link>
 
-          <h1 className="font-heading mt-6 text-3xl font-bold leading-tight !tracking-[0.025em] ![word-spacing:0.14em] text-white sm:text-4xl md:text-[44px]">
+          <h1 className="font-heading mt-6 text-3xl font-bold leading-tight !tracking-[0.025em] ![word-spacing:0.14em] text-[var(--text-primary)] sm:text-4xl md:text-[44px]">
             Apply to join the team
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-[1.65] tracking-[0.01em] [word-spacing:0.06em] text-[#C4C4C4] sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-[1.65] tracking-[0.01em] [word-spacing:0.06em] text-[var(--text-secondary)] sm:text-base">
             A few details about you and the domain you want. Fields marked{" "}
-            <span className="font-semibold text-[#DAFF01]">*</span> are required.
+            <span className="font-semibold text-[var(--accent-ink)]">*</span> are required.
           </p>
 
           {/* Minimal Metadata Strip — Duration only per specification */}
-          <dl className="mt-8 flex flex-wrap gap-8 border-t border-white/10 pt-6 sm:gap-12">
+          <dl className="mt-8 flex flex-wrap gap-8 border-t border-[var(--border-divider)] pt-6 sm:gap-12">
             <div>
-              <dt className="font-mono-index !text-[10px] text-[#93948E]">
+              <dt className="font-mono-index !text-[10px] text-[var(--text-muted)]">
                 Applying for
               </dt>
-              <dd className="mt-1 text-sm font-semibold tracking-[0.01em] [word-spacing:0.06em] text-white">
+              <dd className="mt-1 text-sm font-semibold tracking-[0.01em] [word-spacing:0.06em] text-[var(--text-primary)]">
                 {domain || "Choose a domain"}
               </dd>
             </div>
             <div>
-              <dt className="font-mono-index !text-[10px] text-[#93948E]">
+              <dt className="font-mono-index !text-[10px] text-[var(--text-muted)]">
                 Duration
               </dt>
-              <dd className="mt-1 text-sm font-semibold tracking-[0.01em] [word-spacing:0.06em] text-white">
+              <dd className="mt-1 text-sm font-semibold tracking-[0.01em] [word-spacing:0.06em] text-[var(--text-primary)]">
                 {INTERNSHIP_DURATIONS.join(", ")}
               </dd>
             </div>
@@ -482,17 +491,17 @@ export default function ApplicationForm({
             {/* 1. Personal Information */}
             <section
               id="section-personal"
-              className="card-elevation scroll-mt-28 rounded-2xl border border-white/12 bg-[#161616] p-6 sm:p-8"
+              className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
             >
-              <div className="flex items-start gap-3 border-b border-white/10 pb-5">
-                <span className="font-mono-index mt-0.5 text-sm font-bold text-[#DAFF01]">
+              <div className="flex items-start gap-3 border-b border-[var(--border-divider)] pb-5">
+                <span className="font-mono-index mt-0.5 text-sm font-bold text-[var(--accent-ink)]">
                   1
                 </span>
                 <div>
-                  <h2 className="font-heading text-lg font-bold !tracking-[0.02em] ![word-spacing:0.1em] text-white sm:text-xl">
+                  <h2 className="font-heading text-lg font-bold !tracking-[0.02em] ![word-spacing:0.1em] text-[var(--text-primary)] sm:text-xl">
                     Personal Information
                   </h2>
-                  <p className="mt-0.5 text-xs text-[#93948E] sm:text-sm">
+                  <p className="mt-0.5 text-xs text-[var(--text-muted)] sm:text-sm">
                     Tell us who you are
                   </p>
                 </div>
@@ -502,7 +511,7 @@ export default function ApplicationForm({
                 <div>
                   <label htmlFor="app-full-name" className={labelClass}>
                     Full Name (as on certificate){" "}
-                    <span className="text-[#DAFF01]">*</span>
+                    <span className="text-[var(--accent-ink)]">*</span>
                   </label>
                   <input
                     id="app-full-name"
@@ -521,7 +530,7 @@ export default function ApplicationForm({
 
                 <div>
                   <label htmlFor="app-email" className={labelClass}>
-                    Email Address <span className="text-[#DAFF01]">*</span>
+                    Email Address <span className="text-[var(--accent-ink)]">*</span>
                   </label>
                   <input
                     id="app-email"
@@ -536,7 +545,7 @@ export default function ApplicationForm({
                     className={inputClass}
                   />
                   {emailSuggestion ? (
-                    <p className="mt-1.5 text-xs text-[#DAFF01]">
+                    <p className="mt-1.5 text-xs text-[var(--accent-ink)]">
                       Did you mean{" "}
                       <button
                         type="button"
@@ -548,7 +557,7 @@ export default function ApplicationForm({
                       ?
                     </p>
                   ) : (
-                    <p className="mt-1.5 text-[11px] text-[#757671]">
+                    <p className="mt-1.5 text-[11px] text-[var(--text-subtle)]">
                       Check for typos: gamil.com → gmail.com
                     </p>
                   )}
@@ -557,7 +566,7 @@ export default function ApplicationForm({
                 <div>
                   <label htmlFor="app-phone" className={labelClass}>
                     Contact Number (without country code){" "}
-                    <span className="text-[#DAFF01]">*</span>
+                    <span className="text-[var(--accent-ink)]">*</span>
                   </label>
                   <input
                     id="app-phone"
@@ -577,7 +586,7 @@ export default function ApplicationForm({
                 <div>
                   <span className={labelClass}>
                     Gender{" "}
-                    <span className="font-normal text-[#757671]">(optional)</span>
+                    <span className="font-normal text-[var(--text-subtle)]">(optional)</span>
                   </span>
                   <div className="grid grid-cols-3 gap-2.5">
                     {GENDER_OPTIONS.map((option) => {
@@ -590,11 +599,7 @@ export default function ApplicationForm({
                           onClick={() =>
                             setGender((prev) => (prev === option ? "" : option))
                           }
-                          className={`pressable min-h-[42px] cursor-pointer rounded-xl border px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] ${
-                            active
-                              ? "border-[#DAFF01] bg-[#DAFF01]/14 text-[#DAFF01]"
-                              : "border-white/14 bg-[#0C0C0C] text-[#C4C4C4] hover:border-white/30 hover:text-white"
-                          }`}
+                          className={toggleBtnClass(active)}
                         >
                           {option}
                         </button>
@@ -605,7 +610,7 @@ export default function ApplicationForm({
 
                 <div>
                   <label htmlFor="app-country" className={labelClass}>
-                    Country <span className="text-[#DAFF01]">*</span>
+                    Country <span className="text-[var(--accent-ink)]">*</span>
                   </label>
                   <select
                     id="app-country"
@@ -630,17 +635,17 @@ export default function ApplicationForm({
             {/* 2. Academic Details */}
             <section
               id="section-academic"
-              className="card-elevation scroll-mt-28 rounded-2xl border border-white/12 bg-[#161616] p-6 sm:p-8"
+              className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
             >
-              <div className="flex items-start gap-3 border-b border-white/10 pb-5">
-                <span className="font-mono-index mt-0.5 text-sm font-bold text-[#DAFF01]">
+              <div className="flex items-start gap-3 border-b border-[var(--border-divider)] pb-5">
+                <span className="font-mono-index mt-0.5 text-sm font-bold text-[var(--accent-ink)]">
                   2
                 </span>
                 <div>
-                  <h2 className="font-heading text-lg font-bold !tracking-[0.02em] ![word-spacing:0.1em] text-white sm:text-xl">
+                  <h2 className="font-heading text-lg font-bold !tracking-[0.02em] ![word-spacing:0.1em] text-[var(--text-primary)] sm:text-xl">
                     Academic Details
                   </h2>
-                  <p className="mt-0.5 text-xs text-[#93948E] sm:text-sm">
+                  <p className="mt-0.5 text-xs text-[var(--text-muted)] sm:text-sm">
                     Your education background
                   </p>
                 </div>
@@ -649,7 +654,7 @@ export default function ApplicationForm({
               <div className="mt-6 space-y-5">
                 <div>
                   <span className={labelClass}>
-                    Right now I am <span className="text-[#DAFF01]">*</span>
+                    Right now I am <span className="text-[var(--accent-ink)]">*</span>
                   </span>
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                     {CURRENT_STATUS_OPTIONS.map((option) => {
@@ -660,11 +665,7 @@ export default function ApplicationForm({
                           type="button"
                           aria-pressed={active}
                           onClick={() => setCurrentStatus(option)}
-                          className={`pressable min-h-[42px] cursor-pointer rounded-xl border px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] ${
-                            active
-                              ? "border-[#DAFF01] bg-[#DAFF01]/14 text-[#DAFF01]"
-                              : "border-white/14 bg-[#0C0C0C] text-[#C4C4C4] hover:border-white/30 hover:text-white"
-                          }`}
+                          className={toggleBtnClass(active)}
                         >
                           {option}
                         </button>
@@ -676,7 +677,7 @@ export default function ApplicationForm({
                 <div>
                   <label htmlFor="app-qualification" className={labelClass}>
                     Highest Academic Qualification{" "}
-                    <span className="text-[#DAFF01]">*</span>
+                    <span className="text-[var(--accent-ink)]">*</span>
                   </label>
                   <select
                     id="app-qualification"
@@ -698,7 +699,7 @@ export default function ApplicationForm({
                 <div>
                   <label htmlFor="app-college" className={labelClass}>
                     College / University{" "}
-                    <span className="text-[#DAFF01]">*</span>
+                    <span className="text-[var(--accent-ink)]">*</span>
                   </label>
                   <input
                     id="app-college"
@@ -719,17 +720,17 @@ export default function ApplicationForm({
             {/* 3. Internship Preferences */}
             <section
               id="section-preferences"
-              className="card-elevation scroll-mt-28 rounded-2xl border border-white/12 bg-[#161616] p-6 sm:p-8"
+              className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
             >
-              <div className="flex items-start gap-3 border-b border-white/10 pb-5">
-                <span className="font-mono-index mt-0.5 text-sm font-bold text-[#DAFF01]">
+              <div className="flex items-start gap-3 border-b border-[var(--border-divider)] pb-5">
+                <span className="font-mono-index mt-0.5 text-sm font-bold text-[var(--accent-ink)]">
                   3
                 </span>
                 <div>
-                  <h2 className="font-heading text-lg font-bold !tracking-[0.02em] ![word-spacing:0.1em] text-white sm:text-xl">
+                  <h2 className="font-heading text-lg font-bold !tracking-[0.02em] ![word-spacing:0.1em] text-[var(--text-primary)] sm:text-xl">
                     Internship Preferences
                   </h2>
-                  <p className="mt-0.5 text-xs text-[#93948E] sm:text-sm">
+                  <p className="mt-0.5 text-xs text-[var(--text-muted)] sm:text-sm">
                     What you&apos;re looking for
                   </p>
                 </div>
@@ -739,7 +740,7 @@ export default function ApplicationForm({
                 <div>
                   <label htmlFor="app-domain" className={labelClass}>
                     Preferred Internship Domain{" "}
-                    <span className="text-[#DAFF01]">*</span>
+                    <span className="text-[var(--accent-ink)]">*</span>
                   </label>
                   <select
                     id="app-domain"
@@ -761,7 +762,7 @@ export default function ApplicationForm({
                 <div>
                   <span className={labelClass}>
                     Your Skill Level{" "}
-                    <span className="font-normal text-[#757671]">(optional)</span>
+                    <span className="font-normal text-[var(--text-subtle)]">(optional)</span>
                   </span>
                   <div className="grid grid-cols-3 gap-2.5">
                     {SKILL_LEVEL_OPTIONS.map((option) => {
@@ -776,11 +777,7 @@ export default function ApplicationForm({
                               prev === option ? "" : option
                             )
                           }
-                          className={`pressable min-h-[42px] cursor-pointer rounded-xl border px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] ${
-                            active
-                              ? "border-[#DAFF01] bg-[#DAFF01]/14 text-[#DAFF01]"
-                              : "border-white/14 bg-[#0C0C0C] text-[#C4C4C4] hover:border-white/30 hover:text-white"
-                          }`}
+                          className={toggleBtnClass(active)}
                         >
                           {option}
                         </button>
@@ -792,7 +789,7 @@ export default function ApplicationForm({
                 <div>
                   <label htmlFor="app-duration" className={labelClass}>
                     Internship Duration{" "}
-                    <span className="text-[#DAFF01]">*</span>
+                    <span className="text-[var(--accent-ink)]">*</span>
                   </label>
                   <select
                     id="app-duration"
@@ -814,7 +811,7 @@ export default function ApplicationForm({
                 <div>
                   <span className={labelClass}>
                     Interested in Full-time Opportunities?{" "}
-                    <span className="font-normal text-[#757671]">(optional)</span>
+                    <span className="font-normal text-[var(--text-subtle)]">(optional)</span>
                   </span>
                   <div className="grid grid-cols-2 gap-2.5">
                     {(["Yes", "No"] as const).map((option) => {
@@ -829,11 +826,7 @@ export default function ApplicationForm({
                               prev === option ? "" : option
                             )
                           }
-                          className={`pressable min-h-[42px] cursor-pointer rounded-xl border px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] ${
-                            active
-                              ? "border-[#DAFF01] bg-[#DAFF01]/14 text-[#DAFF01]"
-                              : "border-white/14 bg-[#0C0C0C] text-[#C4C4C4] hover:border-white/30 hover:text-white"
-                          }`}
+                          className={toggleBtnClass(active)}
                         >
                           {option}
                         </button>
@@ -847,17 +840,17 @@ export default function ApplicationForm({
             {/* 4. Documents & Portfolio */}
             <section
               id="section-documents"
-              className="card-elevation scroll-mt-28 rounded-2xl border border-white/12 bg-[#161616] p-6 sm:p-8"
+              className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
             >
-              <div className="flex items-start gap-3 border-b border-white/10 pb-5">
-                <span className="font-mono-index mt-0.5 text-sm font-bold text-[#DAFF01]">
+              <div className="flex items-start gap-3 border-b border-[var(--border-divider)] pb-5">
+                <span className="font-mono-index mt-0.5 text-sm font-bold text-[var(--accent-ink)]">
                   4
                 </span>
                 <div>
-                  <h2 className="font-heading text-lg font-bold !tracking-[0.02em] ![word-spacing:0.1em] text-white sm:text-xl">
+                  <h2 className="font-heading text-lg font-bold !tracking-[0.02em] ![word-spacing:0.1em] text-[var(--text-primary)] sm:text-xl">
                     Documents &amp; Portfolio
                   </h2>
-                  <p className="mt-0.5 text-xs text-[#93948E] sm:text-sm">
+                  <p className="mt-0.5 text-xs text-[var(--text-muted)] sm:text-sm">
                     Show us your work
                   </p>
                 </div>
@@ -867,7 +860,7 @@ export default function ApplicationForm({
                 <div>
                   <label htmlFor="app-portfolio" className={labelClass}>
                     Portfolio / GitHub / LinkedIn Link{" "}
-                    <span className="font-normal text-[#757671]">(optional)</span>
+                    <span className="font-normal text-[var(--text-subtle)]">(optional)</span>
                   </label>
                   <input
                     id="app-portfolio"
@@ -879,14 +872,14 @@ export default function ApplicationForm({
                     placeholder="https://github.com/yourusername"
                     className={inputClass}
                   />
-                  <p className="mt-1.5 text-[11px] text-[#757671]">
+                  <p className="mt-1.5 text-[11px] text-[var(--text-subtle)]">
                     Share any link to your work or profile, if you have one.
                   </p>
                 </div>
 
                 <div>
                   <label htmlFor="app-resume" className={labelClass}>
-                    Upload Resume <span className="text-[#DAFF01]">*</span>
+                    Upload Resume <span className="text-[var(--accent-ink)]">*</span>
                   </label>
 
                   <input
@@ -900,9 +893,9 @@ export default function ApplicationForm({
                   />
 
                   {resumeFile ? (
-                    <div className="flex items-center justify-between gap-4 rounded-xl border border-[#DAFF01]/45 bg-[#0C0C0C] px-4 py-3.5">
+                    <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--accent-ring)] bg-[var(--surface-input)] px-4 py-3.5">
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#DAFF01]/35 bg-[#DAFF01]/10 text-[#DAFF01]">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-ring)] bg-[var(--accent-soft)] text-[var(--accent-ink)]">
                           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-5 w-5">
                             <path
                               d="M6 2.5h5.5L15 6v11.5H6a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 6 2.5Z"
@@ -914,10 +907,10 @@ export default function ApplicationForm({
                           </svg>
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-white">
+                          <p className="truncate text-sm font-medium text-[var(--text-primary)]">
                             {resumeFile.name}
                           </p>
-                          <p className="text-xs text-[#93948E]">
+                          <p className="text-xs text-[var(--text-muted)]">
                             {formatBytes(resumeFile.size)} · Ready to upload
                           </p>
                         </div>
@@ -925,7 +918,7 @@ export default function ApplicationForm({
                       <button
                         type="button"
                         onClick={handleRemoveResume}
-                        className="pressable shrink-0 cursor-pointer rounded-lg border border-white/14 bg-[#161616] px-3 py-1.5 text-xs font-medium text-[#C4C4C4] transition-colors hover:border-red-400/60 hover:text-red-300"
+                        className="pressable shrink-0 cursor-pointer rounded-lg border border-[var(--border-medium)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-red-500/60 hover:text-red-500"
                       >
                         Remove
                       </button>
@@ -947,15 +940,15 @@ export default function ApplicationForm({
                       }}
                       onDragLeave={() => setDragActive(false)}
                       onDrop={handleDrop}
-                      className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-6 py-9 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] ${
+                      className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-6 py-9 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)] ${
                         dragActive
-                          ? "border-[#DAFF01] bg-[#DAFF01]/8"
+                          ? "border-[var(--accent-ink)] bg-[var(--accent-soft)]"
                           : resumeError
-                            ? "border-red-400/70 bg-red-950/15"
-                            : "border-white/20 bg-[#0C0C0C] hover:border-[#DAFF01]/60"
+                            ? "border-[var(--error-border)] bg-[var(--error-bg)]"
+                            : "border-[var(--border-strong)] bg-[var(--surface-input)] hover:border-[var(--accent-ring)]"
                       }`}
                     >
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/14 bg-[#161616] text-[#DAFF01]">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-medium)] bg-[var(--surface-card)] text-[var(--accent-ink)]">
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5">
                           <path
                             d="M12 16V7m0 0-3.5 3.5M12 7l3.5 3.5M5 17.5A3.5 3.5 0 0 1 6.2 11a5.5 5.5 0 0 1 10.6-1.5A4 4 0 0 1 19 17.5"
@@ -966,20 +959,20 @@ export default function ApplicationForm({
                           />
                         </svg>
                       </span>
-                      <p className="mt-3 text-sm font-medium text-white">
+                      <p className="mt-3 text-sm font-medium text-[var(--text-primary)]">
                         Drag &amp; drop your resume here
                       </p>
-                      <p className="mt-0.5 text-xs text-[#C4C4C4]">
-                        or <span className="text-[#DAFF01] underline underline-offset-2">click to browse</span>
+                      <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                        or <span className="text-[var(--accent-ink)] underline underline-offset-2">click to browse</span>
                       </p>
-                      <p className="mt-2 font-mono-index !text-[10px] text-[#757671]">
+                      <p className="mt-2 font-mono-index !text-[10px] text-[var(--text-subtle)]">
                         PDF or DOCX · MAX 4 MB
                       </p>
                     </div>
                   )}
 
                   {resumeError && (
-                    <p role="alert" className="mt-2 text-xs text-red-300">
+                    <p role="alert" className="mt-2 text-xs text-[var(--error-text)]">
                       {resumeError}
                     </p>
                   )}
@@ -990,17 +983,17 @@ export default function ApplicationForm({
             {/* 5. Additional Information */}
             <section
               id="section-additional"
-              className="card-elevation scroll-mt-28 rounded-2xl border border-white/12 bg-[#161616] p-6 sm:p-8"
+              className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
             >
-              <div className="flex items-start gap-3 border-b border-white/10 pb-5">
-                <span className="font-mono-index mt-0.5 text-sm font-bold text-[#DAFF01]">
+              <div className="flex items-start gap-3 border-b border-[var(--border-divider)] pb-5">
+                <span className="font-mono-index mt-0.5 text-sm font-bold text-[var(--accent-ink)]">
                   5
                 </span>
                 <div>
-                  <h2 className="font-heading text-lg font-bold !tracking-[0.02em] ![word-spacing:0.1em] text-white sm:text-xl">
+                  <h2 className="font-heading text-lg font-bold !tracking-[0.02em] ![word-spacing:0.1em] text-[var(--text-primary)] sm:text-xl">
                     Additional Information
                   </h2>
-                  <p className="mt-0.5 text-xs text-[#93948E] sm:text-sm">
+                  <p className="mt-0.5 text-xs text-[var(--text-muted)] sm:text-sm">
                     A few final touches
                   </p>
                 </div>
@@ -1010,7 +1003,7 @@ export default function ApplicationForm({
                 <div>
                   <label htmlFor="app-heard-from" className={labelClass}>
                     How did you hear about us?{" "}
-                    <span className="text-[#DAFF01]">*</span>
+                    <span className="text-[var(--accent-ink)]">*</span>
                   </label>
                   <select
                     id="app-heard-from"
@@ -1032,7 +1025,7 @@ export default function ApplicationForm({
                 <div>
                   <span className={labelClass}>
                     Social Media Connections{" "}
-                    <span className="font-normal text-[#757671]">(optional)</span>
+                    <span className="font-normal text-[var(--text-subtle)]">(optional)</span>
                   </span>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {(
@@ -1041,13 +1034,13 @@ export default function ApplicationForm({
                           key: "LinkedIn" as const,
                           title: "Connected on LinkedIn?",
                           sub: "Follow Kibozera on LinkedIn for updates!",
-                          icon: <LinkedInIcon className="h-4 w-4 text-[#DAFF01]" />,
+                          icon: <LinkedInIcon className="h-4 w-4 text-[var(--accent-ink)]" />,
                         },
                         {
                           key: "Instagram" as const,
                           title: "Connected on Instagram?",
                           sub: "Follow Kibozera on Instagram for updates!",
-                          icon: <InstagramIcon className="h-4 w-4 text-[#DAFF01]" />,
+                          icon: <InstagramIcon className="h-4 w-4 text-[var(--accent-ink)]" />,
                         },
                       ] as const
                     ).map((social) => {
@@ -1062,28 +1055,28 @@ export default function ApplicationForm({
                               prev === social.key ? "" : social.key
                             )
                           }
-                          className={`pressable flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] ${
+                          className={`pressable flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)] ${
                             active
-                              ? "border-[#DAFF01] bg-[#DAFF01]/10"
-                              : "border-white/14 bg-[#0C0C0C] hover:border-white/30"
+                              ? "border-[var(--accent-ring)] bg-[var(--accent-soft)]"
+                              : "border-[var(--border-medium)] bg-[var(--surface-input)] hover:border-[var(--border-strong)]"
                           }`}
                         >
                           <span
                             aria-hidden="true"
                             className={`mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                              active ? "border-[#DAFF01]" : "border-white/30"
+                              active ? "border-[var(--accent-ink)]" : "border-[var(--border-strong)]"
                             }`}
                           >
                             {active && (
-                              <span className="h-2 w-2 rounded-full bg-[#DAFF01]" />
+                              <span className="h-2 w-2 rounded-full bg-[var(--accent-ink)]" />
                             )}
                           </span>
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2 text-sm font-medium text-white">
+                            <div className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)]">
                               {social.icon}
                               <span>{social.title}</span>
                             </div>
-                            <p className="mt-1 text-xs text-[#93948E]">
+                            <p className="mt-1 text-xs text-[var(--text-muted)]">
                               {social.sub}
                             </p>
                           </div>
@@ -1096,7 +1089,7 @@ export default function ApplicationForm({
                 <div>
                   <label htmlFor="app-questions" className={labelClass}>
                     Any question for us?{" "}
-                    <span className="font-normal text-[#757671]">(optional)</span>
+                    <span className="font-normal text-[var(--text-subtle)]">(optional)</span>
                   </label>
                   <textarea
                     id="app-questions"
@@ -1123,7 +1116,7 @@ export default function ApplicationForm({
             {status.type === "error" && (
               <div
                 role="alert"
-                className="rounded-xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-xs text-red-200 sm:text-sm"
+                className="rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-3 text-xs text-[var(--error-text)] sm:text-sm"
               >
                 {status.message}
               </div>
@@ -1134,7 +1127,7 @@ export default function ApplicationForm({
               <button
                 type="submit"
                 disabled={!isFormComplete || status.type === "loading"}
-                className="pressable group inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#DAFF01]/50 bg-[#DAFF01] px-8 py-3 text-sm font-semibold text-[#0C0C0C] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_18px_36px_-14px_rgba(218,255,1,0.3)] hover:bg-[#E5FF47] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto sm:text-base"
+                className="pressable group inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--accent-fill-border)] bg-[var(--accent-fill)] px-8 py-3 text-sm font-semibold text-[var(--accent-on-fill)] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_16px_34px_-14px_rgba(67,87,0,0.3)] hover:bg-[var(--accent-fill-hover)] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-primary)] sm:w-auto sm:text-base"
               >
                 <span>
                   {status.type === "loading"
@@ -1164,7 +1157,7 @@ export default function ApplicationForm({
             aria-label="Connect with us"
             className="mt-14 flex flex-col items-center gap-4 text-center"
           >
-            <p className="font-mono-index !text-[11px] text-[#93948E]">
+            <p className="font-mono-index !text-[11px] text-[var(--text-muted)]">
               Connect With Us
             </p>
             <div className="flex items-center justify-center gap-4">
@@ -1203,7 +1196,7 @@ export default function ApplicationForm({
                   rel={item.external ? "noopener noreferrer" : undefined}
                   aria-label={item.label}
                   title={item.label}
-                  className="pressable flex h-11 w-11 items-center justify-center rounded-full text-[#C4C4C4] transition-colors duration-150 hover:bg-[#DAFF01]/12 hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01]"
+                  className="pressable flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--accent-soft)] hover:text-[var(--accent-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)]"
                 >
                   {item.icon}
                 </a>

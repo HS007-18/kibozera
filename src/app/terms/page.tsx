@@ -23,7 +23,7 @@ export default function TermsPage() {
   };
 
   const linkClass =
-    "rounded font-medium text-[#DAFF01] underline decoration-[#DAFF01]/45 underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DAFF01]";
+    "rounded font-medium text-[var(--accent-ink)] underline decoration-[var(--accent-ring)] underline-offset-4 transition-colors hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-ink)]";
 
   return (
     <>
@@ -32,26 +32,26 @@ export default function TermsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
 
-      <article className="bg-[#0C0C0C] pt-28 pb-20 text-white sm:pt-32 md:pb-24">
+      <article className="bg-[var(--surface-canvas)] pt-28 pb-20 text-[var(--text-primary)] sm:pt-32 md:pb-24">
         <div className="mx-auto max-w-3xl px-5 sm:px-6">
           <Link
             href="/"
-            className="pressable inline-flex min-h-[40px] items-center rounded-full border border-white/14 bg-[#161616] px-4 py-1.5 font-mono-index text-[#C4C4C4] transition-[border-color,color] duration-200 hover:border-[#DAFF01]/55 hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01]"
+            className="pressable inline-flex min-h-[40px] items-center rounded-full border border-[var(--border-medium)] bg-[var(--surface-card)] px-4 py-1.5 font-mono-index text-[var(--text-secondary)] transition-[border-color,color] duration-200 hover:border-[var(--accent-ring)] hover:text-[var(--accent-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)]"
           >
             ← Back to Home
           </Link>
 
-          <h1 className="font-heading mt-5 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+          <h1 className="font-heading mt-5 text-3xl font-bold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl">
             Terms of Service
           </h1>
-          <p className="mt-2 text-sm text-[#93948E]">
+          <p className="mt-2 text-sm text-[var(--text-muted)]">
             Last Updated: December 2026 · {BRAND.name} ({BRAND.legalLine} ·{" "}
             {BRAND.locationFull})
           </p>
 
-          <div className="card-elevation mt-10 space-y-8 rounded-2xl border border-white/14 bg-[#161616] p-6 text-sm leading-[1.7] text-[#C4C4C4] sm:p-8">
+          <div className="card-elevation mt-10 space-y-8 rounded-2xl border border-[var(--border-medium)] bg-[var(--surface-card)] p-6 text-sm leading-[1.7] text-[var(--text-secondary)] sm:p-8">
             <section>
-              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-[var(--text-primary)]">
                 1. Scope of Engineering Services
               </h2>
               <p className="mt-2">
@@ -67,7 +67,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-[var(--text-primary)]">
                 2. Intellectual Property &amp; Ownership
               </h2>
               <p className="mt-2">
@@ -80,7 +80,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-[var(--text-primary)]">
                 3. Client Infrastructure &amp; Credentials
               </h2>
               <p className="mt-2">
@@ -91,7 +91,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-[var(--text-primary)]">
                 4. Acceptance &amp; Post-Launch Support
               </h2>
               <p className="mt-2">
@@ -103,7 +103,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-white">
+              <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-[var(--text-primary)]">
                 5. Governing Law &amp; Contact
               </h2>
               <p className="mt-2">

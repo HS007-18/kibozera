@@ -4,6 +4,7 @@ import Script from "next/script";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BRAND, PROJECT_TYPES, type ProjectType } from "@/data/site";
 import { SELECT_PROJECT_EVENT } from "@/lib/projectSelect";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 declare global {
   interface Window {
@@ -35,6 +36,7 @@ export default function ContactForm({
   nonce,
   initialProjectType = PROJECT_TYPES[0],
 }: ContactFormProps) {
+  const { theme } = useTheme();
   const [fullName, setFullName] = useState("");
   const [workEmail, setWorkEmail] = useState("");
   const [projectType, setProjectType] = useState<ProjectType>(initialProjectType);
@@ -68,13 +70,13 @@ export default function ContactForm({
       turnstileContainerRef.current,
       {
         sitekey: TURNSTILE_SITE_KEY,
-        theme: "dark",
+        theme,
         callback: (token: string) => setTurnstileToken(token),
         "expired-callback": () => setTurnstileToken(""),
         "error-callback": () => setTurnstileToken(""),
       }
     );
-  }, []);
+  }, [theme]);
 
   useEffect(() => {
     const handleSelectProject = (event: Event) => {
@@ -212,7 +214,7 @@ export default function ContactForm({
   }
 
   return (
-    <div className="card-elevation relative rounded-2xl border border-white/14 bg-[#161616] p-6 sm:p-8">
+    <div className="card-elevation relative rounded-2xl border border-[var(--border-medium)] bg-[var(--surface-card)] p-6 sm:p-8">
       {TURNSTILE_SITE_KEY && (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
@@ -225,18 +227,18 @@ export default function ContactForm({
       {status.type === "success" ? (
         <div
           role="status"
-          className="rounded-xl border border-white/12 bg-[#0C0C0C] p-6 text-left"
+          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-input)] p-6 text-left"
         >
-          <h3 className="font-heading text-xl font-bold text-white">
+          <h3 className="font-heading text-xl font-bold text-[var(--text-primary)]">
             Thank you. We have received your inquiry.
           </h3>
-          <p className="mt-2 text-sm leading-[1.6] text-[#C4C4C4]">
+          <p className="mt-2 text-sm leading-[1.6] text-[var(--text-secondary)]">
             {status.message}
           </p>
           <button
             type="button"
             onClick={() => setStatus({ type: "idle", message: "" })}
-            className="pressable mt-5 inline-flex cursor-pointer items-center justify-center rounded-full border border-white/16 bg-[#161616] px-4 py-2 text-xs font-medium text-white hover:border-[#DAFF01]"
+            className="pressable mt-5 inline-flex cursor-pointer items-center justify-center rounded-full border border-[var(--border-medium)] bg-[var(--surface-card)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-ring)]"
           >
             Send Another Brief
           </button>
@@ -259,9 +261,9 @@ export default function ContactForm({
             <div>
               <label
                 htmlFor="contact-full-name"
-                className="mb-1.5 block text-xs font-medium text-white"
+                className="mb-1.5 block text-xs font-medium text-[var(--text-primary)]"
               >
-                Full Name <span className="text-[#DAFF01]">*</span>
+                Full Name <span className="text-[var(--accent-ink)]">*</span>
               </label>
               <input
                 ref={nameInputRef}
@@ -275,16 +277,16 @@ export default function ContactForm({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="xx"
-                className="w-full rounded-xl border border-white/14 bg-[#0C0C0C] px-3.5 py-2.5 text-sm text-white placeholder-[#757671] transition-colors focus:border-[#DAFF01] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-medium)] bg-[var(--surface-input)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-subtle)] transition-colors focus:border-[var(--accent-ink)] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-work-email"
-                className="mb-1.5 block text-xs font-medium text-white"
+                className="mb-1.5 block text-xs font-medium text-[var(--text-primary)]"
               >
-                Work Email <span className="text-[#DAFF01]">*</span>
+                Work Email <span className="text-[var(--accent-ink)]">*</span>
               </label>
               <input
                 id="contact-work-email"
@@ -296,7 +298,7 @@ export default function ContactForm({
                 value={workEmail}
                 onChange={(e) => setWorkEmail(e.target.value)}
                 placeholder="xx@organization.com"
-                className="w-full rounded-xl border border-white/14 bg-[#0C0C0C] px-3.5 py-2.5 text-sm text-white placeholder-[#757671] transition-colors focus:border-[#DAFF01] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-medium)] bg-[var(--surface-input)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-subtle)] transition-colors focus:border-[var(--accent-ink)] focus:outline-none"
               />
             </div>
           </div>
@@ -305,7 +307,7 @@ export default function ContactForm({
             <label
               id="contact-project-type-label"
               htmlFor="contact-project-type"
-              className="mb-1.5 block text-xs font-medium text-white"
+              className="mb-1.5 block text-xs font-medium text-[var(--text-primary)]"
             >
               Project Type
             </label>
@@ -322,10 +324,10 @@ export default function ContactForm({
                 aria-controls="contact-project-listbox"
                 onClick={() => setDropdownOpen((prev) => !prev)}
                 onKeyDown={handleSelectKeyDown}
-                className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border bg-[#0C0C0C] px-3.5 py-2.5 text-left text-sm text-white transition-[border-color,box-shadow] duration-150 focus:outline-none ${
+                className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border bg-[var(--surface-input)] px-3.5 py-2.5 text-left text-sm text-[var(--text-primary)] transition-[border-color,box-shadow] duration-150 focus:outline-none ${
                   dropdownOpen
-                    ? "border-[#DAFF01] shadow-[0_0_0_1px_rgba(218,255,1,0.22)]"
-                    : "border-white/14 hover:border-white/30 focus-visible:border-[#DAFF01]"
+                    ? "border-[var(--accent-ink)] shadow-[0_0_0_1px_var(--accent-ring)]"
+                    : "border-[var(--border-medium)] hover:border-[var(--border-strong)] focus-visible:border-[var(--accent-ink)]"
                 }`}
               >
                 <span className="truncate">{projectType}</span>
@@ -335,8 +337,8 @@ export default function ContactForm({
                   aria-hidden="true"
                   className={`h-4 w-4 shrink-0 transition-transform duration-200 ease-[var(--ease-out)] ${
                     dropdownOpen
-                      ? "rotate-180 text-[#DAFF01]"
-                      : "text-[#C4C4C4]"
+                      ? "rotate-180 text-[var(--accent-ink)]"
+                      : "text-[var(--text-secondary)]"
                   }`}
                 >
                   <path
@@ -354,7 +356,7 @@ export default function ContactForm({
                 role="listbox"
                 aria-labelledby="contact-project-type-label"
                 aria-hidden={!dropdownOpen}
-                className={`absolute top-[calc(100%+6px)] right-0 left-0 z-30 max-h-72 origin-top overflow-y-auto rounded-xl border border-white/14 bg-[#141414] p-1.5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.95)] backdrop-blur-xl transition-[opacity,transform] duration-150 ease-[var(--ease-out)] ${
+                className={`absolute top-[calc(100%+6px)] right-0 left-0 z-30 max-h-72 origin-top overflow-y-auto rounded-xl border border-[var(--border-medium)] bg-[var(--surface-card)] p-1.5 shadow-[var(--shadow-drawer)] backdrop-blur-xl transition-[opacity,transform] duration-150 ease-[var(--ease-out)] ${
                   dropdownOpen
                     ? "translate-y-0 scale-100 opacity-100"
                     : "pointer-events-none -translate-y-1 scale-[0.98] opacity-0"
@@ -378,8 +380,8 @@ export default function ContactForm({
                         }}
                         className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100 ${
                           selected
-                            ? "bg-[#DAFF01]/14 font-medium text-[#DAFF01]"
-                            : "text-[#C4C4C4] hover:bg-white/[0.06] hover:text-white"
+                            ? "bg-[var(--accent-soft-strong)] font-medium text-[var(--accent-ink)]"
+                            : "text-[var(--text-secondary)] hover:bg-[var(--surface-chip)] hover:text-[var(--text-primary)]"
                         }`}
                       >
                         <span className="truncate">{option}</span>
@@ -388,7 +390,7 @@ export default function ContactForm({
                             viewBox="0 0 16 16"
                             fill="none"
                             aria-hidden="true"
-                            className="h-3.5 w-3.5 shrink-0 text-[#DAFF01]"
+                            className="h-3.5 w-3.5 shrink-0 text-[var(--accent-ink)]"
                           >
                             <path
                               d="M3.5 8.5 6.5 11.5 12.5 4.5"
@@ -410,10 +412,10 @@ export default function ContactForm({
           <div>
             <label
               htmlFor="contact-summary"
-              className="mb-1.5 block text-xs font-medium text-white"
+              className="mb-1.5 block text-xs font-medium text-[var(--text-primary)]"
             >
               Project Summary &amp; Timeline{" "}
-              <span className="text-[#DAFF01]">*</span>
+              <span className="text-[var(--accent-ink)]">*</span>
             </label>
             <textarea
               id="contact-summary"
@@ -425,7 +427,7 @@ export default function ContactForm({
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
               placeholder="Outline your operational requirements, target users, and expected timeline..."
-              className="w-full resize-y rounded-xl border border-white/14 bg-[#0C0C0C] px-3.5 py-2.5 text-sm leading-[1.6] text-white placeholder-[#757671] transition-colors focus:border-[#DAFF01] focus:outline-none"
+              className="w-full resize-y rounded-xl border border-[var(--border-medium)] bg-[var(--surface-input)] px-3.5 py-2.5 text-sm leading-[1.6] text-[var(--text-primary)] placeholder-[var(--text-subtle)] transition-colors focus:border-[var(--accent-ink)] focus:outline-none"
             />
           </div>
 
@@ -440,7 +442,7 @@ export default function ContactForm({
           {status.type === "error" && (
             <div
               role="alert"
-              className="rounded-xl border border-red-500/40 bg-red-950/30 px-3.5 py-2.5 text-xs text-red-200"
+              className="rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-3.5 py-2.5 text-xs text-[var(--error-text)]"
             >
               {status.message}
             </div>
@@ -449,7 +451,7 @@ export default function ContactForm({
           <button
             type="submit"
             disabled={status.type === "loading"}
-            className="pressable group inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#DAFF01]/50 bg-[#DAFF01] px-6 py-2.5 text-sm font-semibold text-[#0C0C0C] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] hover:bg-[#E5FF47] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
+            className="pressable group inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--accent-fill-border)] bg-[var(--accent-fill)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-on-fill)] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] hover:bg-[var(--accent-fill-hover)] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-primary)] sm:w-auto"
           >
             <span>
               {status.type === "loading" ? "Sending..." : "Send Project Brief"}
