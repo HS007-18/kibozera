@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND, SITE_URL } from "@/data/site";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -41,15 +42,18 @@ export default function PrivacyPage() {
             ← Back to Home
           </Link>
 
-          <h1 className="font-heading mt-5 text-3xl font-bold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl">
-            Privacy Policy
-          </h1>
-          <p className="mt-2 text-sm text-[var(--text-muted)]">
-            Last Updated: December 2026 · {BRAND.name} ({BRAND.legalLine} ·{" "}
-            {BRAND.locationFull})
-          </p>
+          <Reveal>
+            <h1 className="font-heading mt-5 text-3xl font-bold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl">
+              Privacy Policy
+            </h1>
+            <p className="mt-2 text-sm text-[var(--text-muted)]">
+              Last Updated: December 2026 · {BRAND.name} ({BRAND.legalLine} ·{" "}
+              {BRAND.locationFull})
+            </p>
+          </Reveal>
 
-          <div className="card-elevation mt-10 space-y-8 rounded-2xl border border-[var(--border-medium)] bg-[var(--surface-card)] p-6 text-sm leading-[1.7] text-[var(--text-secondary)] sm:p-8">
+          <Reveal delayMs={100}>
+            <div className="card-elevation mt-10 space-y-8 rounded-2xl border border-[var(--border-medium)] bg-[var(--surface-card)] p-6 text-sm leading-[1.7] text-[var(--text-secondary)] sm:p-8">
             <section>
               <h2 className="font-heading text-lg font-bold tracking-[-0.02em] text-[var(--text-primary)]">
                 1. Commitment to Data Confidentiality
@@ -123,7 +127,8 @@ export default function PrivacyPage() {
                 .
               </p>
             </section>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </article>
     </>

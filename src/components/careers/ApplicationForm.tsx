@@ -22,6 +22,7 @@ import {
   PhoneIcon,
 } from "@/components/ui/ContactIcons";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import Reveal from "@/components/ui/Reveal";
 
 declare global {
   interface Window {
@@ -439,16 +440,16 @@ export default function ApplicationForm({
             </svg>
           </Link>
 
-          <h1 className="font-heading mt-6 text-3xl font-bold leading-tight !tracking-[0.025em] ![word-spacing:0.14em] text-[var(--text-primary)] sm:text-4xl md:text-[44px]">
+          <h1 className="hero-enter hero-enter-1 font-heading mt-6 text-3xl font-bold leading-tight !tracking-[0.025em] ![word-spacing:0.14em] text-[var(--text-primary)] sm:text-4xl md:text-[44px]">
             Apply to join the team
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-[1.65] tracking-[0.01em] [word-spacing:0.06em] text-[var(--text-secondary)] sm:text-base">
+          <p className="hero-enter hero-enter-2 mt-3 max-w-2xl text-sm leading-[1.65] tracking-[0.01em] [word-spacing:0.06em] text-[var(--text-secondary)] sm:text-base">
             A few details about you and the domain you want. Fields marked{" "}
             <span className="font-semibold text-[var(--accent-ink)]">*</span> are required.
           </p>
 
           {/* Minimal Metadata Strip — Duration only per specification */}
-          <dl className="mt-8 flex flex-wrap gap-8 border-t border-[var(--border-divider)] pt-6 sm:gap-12">
+          <dl className="hero-enter hero-enter-3 mt-8 flex flex-wrap gap-8 border-t border-[var(--border-divider)] pt-6 sm:gap-12">
             <div>
               <dt className="font-mono-index !text-[10px] text-[var(--text-muted)]">
                 Applying for
@@ -489,10 +490,11 @@ export default function ApplicationForm({
             />
 
             {/* 1. Personal Information */}
-            <section
-              id="section-personal"
-              className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
-            >
+            <Reveal delayMs={60}>
+              <section
+                id="section-personal"
+                className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
+              >
               <div className="flex items-start gap-3 border-b border-[var(--border-divider)] pb-5">
                 <span className="font-mono-index mt-0.5 text-sm font-bold text-[var(--accent-ink)]">
                   1
@@ -631,12 +633,14 @@ export default function ApplicationForm({
                 </div>
               </div>
             </section>
+            </Reveal>
 
             {/* 2. Academic Details */}
-            <section
-              id="section-academic"
-              className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
-            >
+            <Reveal>
+              <section
+                id="section-academic"
+                className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
+              >
               <div className="flex items-start gap-3 border-b border-[var(--border-divider)] pb-5">
                 <span className="font-mono-index mt-0.5 text-sm font-bold text-[var(--accent-ink)]">
                   2
@@ -716,12 +720,14 @@ export default function ApplicationForm({
                 </div>
               </div>
             </section>
+            </Reveal>
 
             {/* 3. Internship Preferences */}
-            <section
-              id="section-preferences"
-              className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
-            >
+            <Reveal>
+              <section
+                id="section-preferences"
+                className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
+              >
               <div className="flex items-start gap-3 border-b border-[var(--border-divider)] pb-5">
                 <span className="font-mono-index mt-0.5 text-sm font-bold text-[var(--accent-ink)]">
                   3
@@ -836,12 +842,14 @@ export default function ApplicationForm({
                 </div>
               </div>
             </section>
+            </Reveal>
 
             {/* 4. Documents & Portfolio */}
-            <section
-              id="section-documents"
-              className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
-            >
+            <Reveal>
+              <section
+                id="section-documents"
+                className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
+              >
               <div className="flex items-start gap-3 border-b border-[var(--border-divider)] pb-5">
                 <span className="font-mono-index mt-0.5 text-sm font-bold text-[var(--accent-ink)]">
                   4
@@ -979,12 +987,14 @@ export default function ApplicationForm({
                 </div>
               </div>
             </section>
+            </Reveal>
 
             {/* 5. Additional Information */}
-            <section
-              id="section-additional"
-              className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
-            >
+            <Reveal>
+              <section
+                id="section-additional"
+                className="card-elevation scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-8"
+              >
               <div className="flex items-start gap-3 border-b border-[var(--border-divider)] pb-5">
                 <span className="font-mono-index mt-0.5 text-sm font-bold text-[var(--accent-ink)]">
                   5
@@ -1104,6 +1114,7 @@ export default function ApplicationForm({
                 </div>
               </div>
             </section>
+            </Reveal>
 
             {TURNSTILE_SITE_KEY && (
               <div
@@ -1123,7 +1134,7 @@ export default function ApplicationForm({
             )}
 
             {/* End-of-Form Submit Action */}
-            <div className="flex flex-col items-center gap-3 pt-4 text-center">
+            <Reveal className="flex flex-col items-center gap-3 pt-4 text-center">
               <button
                 type="submit"
                 disabled={!isFormComplete || status.type === "loading"}
@@ -1149,14 +1160,15 @@ export default function ApplicationForm({
                   />
                 </svg>
               </button>
-            </div>
+            </Reveal>
           </form>
 
           {/* Bottom contact & social links (dockless, replaces floating rail on this page) */}
-          <nav
-            aria-label="Connect with us"
-            className="mt-14 flex flex-col items-center gap-4 text-center"
-          >
+          <Reveal variant="fade" delayMs={80}>
+            <nav
+              aria-label="Connect with us"
+              className="mt-14 flex flex-col items-center gap-4 text-center"
+            >
             <p className="font-mono-index !text-[11px] text-[var(--text-muted)]">
               Connect With Us
             </p>
@@ -1202,7 +1214,8 @@ export default function ApplicationForm({
                 </a>
               ))}
             </div>
-          </nav>
+            </nav>
+          </Reveal>
         </div>
       </div>
     );

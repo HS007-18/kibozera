@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BRAND, CUSTOM_SOLUTIONS } from "@/data/site";
 import { selectProjectAndScroll } from "@/lib/projectSelect";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import Reveal from "@/components/ui/Reveal";
 
 const DIAL_CENTER = 200;
 const DIAL_OUTER_R = 186;
@@ -232,20 +233,22 @@ export default function Services() {
       ref={sectionRef}
       id="services"
       aria-labelledby="services-heading"
-      className="border-t border-[var(--border-divider)] bg-[var(--surface-band)] py-20 lg:min-h-[210vh] lg:py-0"
+      className="overflow-x-clip border-t border-[var(--border-divider)] bg-[var(--surface-band)] py-20 lg:min-h-[210vh] lg:py-0"
     >
       <div className="lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-16 lg:pb-14">
-        <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
-          <h2
-            id="services-heading"
-            className="font-heading max-w-xl text-2xl font-bold leading-tight text-[var(--text-primary)] sm:text-3xl md:text-[34px]"
-          >
-            Custom Solutions.
-          </h2>
+        <div className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-14">
+          <Reveal>
+            <h2
+              id="services-heading"
+              className="font-heading max-w-xl text-2xl font-bold leading-tight text-[var(--text-primary)] sm:text-3xl md:text-[34px]"
+            >
+              Custom Solutions.
+            </h2>
+          </Reveal>
 
           <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Column: Clickable + Scroll-Driven Radial Donut Dial */}
-            <div className="lg:col-span-5">
+            <Reveal variant="scale" delayMs={80} className="lg:col-span-5">
               <div
                 onClick={handleDialRingClick}
                 className="relative mx-auto aspect-square w-full max-w-[330px] cursor-pointer select-none sm:max-w-[385px]"
@@ -379,10 +382,10 @@ export default function Services() {
                   })}
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Right Column: Clean Editorial Reading Pane (all 5 panels kept in SSR DOM for crawlers) */}
-            <div className="lg:col-span-7">
+            <Reveal variant="right" delayMs={150} className="lg:col-span-7">
               {CUSTOM_SOLUTIONS.map((solution, idx) => {
                 const isSelected = idx === activeIndex;
                 return (
@@ -465,7 +468,7 @@ export default function Services() {
                   </article>
                 );
               })}
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
