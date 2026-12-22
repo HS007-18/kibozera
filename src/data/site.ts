@@ -12,8 +12,8 @@ export const BRAND = {
   addressRegion: "Tamil Nadu",
   postalCode: "641606",
   addressCountry: "IN",
-  locationFull: "Tiruppur, Tamil Nadu, India · Serving Worldwide",
-  locationShort: "Tiruppur, India · Serving Worldwide",
+  locationFull: "Tiruppur, Tamil Nadu, India",
+  locationShort: "Tiruppur, India",
   email: "contact@kibozera.com",
   emailHref: "mailto:contact@kibozera.com",
   phoneDisplay: "+91 73395 68730",
@@ -498,3 +498,103 @@ export const FAQ_ITEMS: readonly FAQItem[] = [
       "Submit a brief summary using the project form below or email contact@kibozera.com. We review every inquiry personally, assess technical feasibility, and respond within one business day with a proposed scope or a scheduled discovery call for qualified projects.",
   },
 ] as const;
+
+export interface CareerValue {
+  id: "growth" | "mentorship" | "portfolio" | "ai";
+  title: string;
+}
+
+export const CAREER_VALUES: readonly CareerValue[] = [
+  { id: "growth", title: "Hands-On Growth" },
+  { id: "mentorship", title: "Mentored Reviews" },
+  { id: "portfolio", title: "Portfolio-Ready" },
+  { id: "ai", title: "AI-First Stack" },
+] as const;
+
+export interface CareerDomain {
+  slug: string;
+  title: string;
+  summary: string;
+}
+
+export const CAREER_DOMAINS: readonly CareerDomain[] = [
+  {
+    slug: "full-stack",
+    title: "Full-Stack Software Development",
+    summary:
+      "Build end-to-end web applications across interfaces, APIs, and relational databases.",
+  },
+  {
+    slug: "ui-ux",
+    title: "UI/UX & Product Design",
+    summary:
+      "Design clear user flows, wireframes, and cohesive visual systems for live products.",
+  },
+  {
+    slug: "ai-ml",
+    title: "AI & Machine Learning Engineering",
+    summary:
+      "Train, evaluate, and integrate practical machine learning models into real workflows.",
+  },
+  {
+    slug: "genai-llm",
+    title: "Generative AI & LLM Application Development",
+    summary:
+      "Engineer LLM assistants, prompt workflows, and retrieval pipelines on real data.",
+  },
+  {
+    slug: "backend-api",
+    title: "Backend & API Engineering",
+    summary:
+      "Architect secure server APIs, authentication flows, and scalable database schemas.",
+  },
+  {
+    slug: "automation",
+    title: "Business Process Automation & Systems Integration",
+    summary:
+      "Automate operations by connecting forms, APIs, and internal tools into reliable pipelines.",
+  },
+] as const;
+
+export const INTERNSHIP_DURATIONS = [
+  "1 Month",
+  "2 Months",
+  "3 Months",
+] as const;
+
+export type InternshipDuration = (typeof INTERNSHIP_DURATIONS)[number];
+
+export const GENDER_OPTIONS = ["Male", "Female", "Other"] as const;
+
+export const CURRENT_STATUS_OPTIONS = [
+  "Studying",
+  "Working",
+  "Looking for work",
+] as const;
+
+export const QUALIFICATION_OPTIONS = [
+  "High School / Diploma",
+  "B.E. / B.Tech",
+  "B.Sc / BCA / B.Com / BBA",
+  "M.E. / M.Tech",
+  "M.Sc / MCA / MBA",
+  "PhD / Research",
+  "Other",
+] as const;
+
+export const SKILL_LEVEL_OPTIONS = [
+  "Beginner",
+  "Intermediate",
+  "Advanced",
+] as const;
+
+export const HEARD_FROM_OPTIONS = [
+  "LinkedIn",
+  "Instagram",
+  "College / Faculty Referral",
+  "Friend or Peer",
+  "Search Engine (Google)",
+  "Other",
+] as const;
+
+export const MAX_RESUME_BYTES = 4 * 1024 * 1024; // 4 MB (fits reliably under Vercel 4.5 MB limit)

@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { PROCESS_STEPS } from "@/data/site";
 import Reveal from "@/components/ui/Reveal";
 
-const PART_ONE = "We listen...";
-const PART_TWO = " before we build...";
+const PART_ONE = "We Listen...";
+const PART_TWO = " Before We Build...";
 const SLOGAN = `${PART_ONE}${PART_TWO}`;
 
 export default function Process() {

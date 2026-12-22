@@ -120,6 +120,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${plusJakartaSans.variable} ${inter.variable} ${ibmPlexMono.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-[#0C0C0C] text-white antialiased selection:bg-[#DAFF01] selection:text-[#0C0C0C]">

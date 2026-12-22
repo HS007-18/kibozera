@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: "Services", href: "/#services" },
   { label: "Products", href: "/#products" },
   { label: "Process", href: "/#process" },
+  { label: "Careers", href: "/#careers" },
   { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/#contact" },
 ] as const;
@@ -116,7 +117,7 @@ export default function Header() {
                     }
                   }}
                   onFocus={(e) => showPillFor(e.currentTarget, link.href)}
-                  className={`pressable relative z-10 rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] ${
+                  className={`pressable relative z-10 rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] lg:px-4 ${
                     highlighted
                       ? "text-white"
                       : "text-[#C4C4C4] hover:text-white"

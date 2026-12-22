@@ -13,14 +13,13 @@ import {
 export default function FloatingContactRail() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
+  const isHiddenRoute =
+    pathname === "/contact" || (pathname?.startsWith("/careers") ?? false);
 
   useEffect(() => {
-    const computeVisibility = () => {
-      if (pathname === "/contact") {
-        setVisible(false);
-        return;
-      }
+    if (isHiddenRoute) return;
 
+    const computeVisibility = () => {
       const vh = window.innerHeight || 800;
       const heroEl = document.querySelector<HTMLElement>(
         'section[aria-label="Overview"]'
@@ -61,7 +60,11 @@ export default function FloatingContactRail() {
       window.removeEventListener("scroll", computeVisibility);
       window.removeEventListener("resize", computeVisibility);
     };
-  }, [pathname]);
+  }, [isHiddenRoute]);
+
+  if (isHiddenRoute) {
+    return null;
+  }
 
   const items = [
     {
