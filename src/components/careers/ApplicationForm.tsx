@@ -1031,7 +1031,7 @@ export default function ApplicationForm({
 
                 <div>
                   <span className={labelClass}>
-                    Social Media Connections — pick one{" "}
+                    Social Media Connections{" "}
                     <span className="font-normal text-[#757671]">(optional)</span>
                   </span>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
