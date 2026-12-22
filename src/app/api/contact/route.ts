@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 import { z } from "zod";
 import { BRAND, PROJECT_TYPES } from "@/data/site";
 
@@ -82,6 +83,19 @@ function sanitizeInput(value: string): string {
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
     .replace(/\r\n/g, "\n")
     .trim();
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function sanitizeHeaderValue(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
 }
 
 async function verifyTurnstile(
@@ -233,6 +247,89 @@ export async function POST(request: NextRequest) {
     };
 
     const webhookUrl = process.env.LEAD_WEBHOOK_URL?.trim();
+    const smtpUser = process.env.EMAIL_USER?.trim();
+    const smtpPass = process.env.EMAIL_PASS?.trim();
+    const smtpHost = process.env.SMTP_HOST?.trim() || "smtp.zoho.in";
+    const parsedPort = Number.parseInt(process.env.SMTP_PORT?.trim() || "465", 10);
+    const smtpPort = Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 465;
+    const emailTo = process.env.CONTACT_TO?.trim() || BRAND.email;
+
+    let delivered = false;
+
+    if (smtpUser && smtpPass) {
+      const safeName = sanitizeHeaderValue(fullName);
+      const safeProjectType = sanitizeHeaderValue(parsed.data.projectType);
+      const safeReplyTo = sanitizeHeaderValue(workEmail);
+      const subject = `[Kibozera Lead] ${safeProjectType} — ${safeName}`;
+
+      const textBody = [
+        `Name: ${fullName}`,
+        `Email: ${workEmail}`,
+        `Project Type: ${parsed.data.projectType}`,
+        `Submitted At: ${leadPayload.submittedAt}`,
+        "",
+        "Project Summary:",
+        summary,
+      ].join("\n");
+
+      const htmlBody = `
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff; color: #0f172a;">
+          <h2 style="margin: 0 0 16px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0; font-size: 20px; color: #0f172a;">
+            New Kibozera Website Inquiry
+          </h2>
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <tr>
+              <td style="padding: 8px 0; font-weight: 600; width: 130px; color: #475569;">Name</td>
+              <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(fullName)}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; font-weight: 600; color: #475569;">Email</td>
+              <td style="padding: 8px 0;"><a href="mailto:${escapeHtml(workEmail)}" style="color: #2563eb;">${escapeHtml(workEmail)}</a></td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; font-weight: 600; color: #475569;">Project Type</td>
+              <td style="padding: 8px 0; font-weight: 600; color: #0f172a;">${escapeHtml(parsed.data.projectType)}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; font-weight: 600; color: #475569;">Submitted At</td>
+              <td style="padding: 8px 0; color: #64748b;">${escapeHtml(leadPayload.submittedAt)}</td>
+            </tr>
+          </table>
+          <div style="margin-top: 20px; padding: 16px; background-color: #f8fafc; border-left: 4px solid #0f172a; border-radius: 6px;">
+            <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #475569;">Project Summary &amp; Timeline</p>
+            <p style="margin: 0; white-space: pre-wrap; line-height: 1.6; font-size: 14px; color: #0f172a;">${escapeHtml(summary)}</p>
+          </div>
+          <p style="margin: 24px 0 0; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #94a3b8; text-align: center;">
+            Sent from kibozera.com contact form
+          </p>
+        </div>
+      `;
+
+      const transporter = nodemailer.createTransport({
+        host: smtpHost,
+        port: smtpPort,
+        secure: smtpPort === 465,
+        auth: {
+          user: smtpUser,
+          pass: smtpPass,
+        },
+        connectionTimeout: 8000,
+        greetingTimeout: 8000,
+        socketTimeout: 10000,
+      });
+
+      await transporter.sendMail({
+        from: `"Kibozera Website" <${smtpUser}>`,
+        replyTo: safeReplyTo,
+        to: emailTo,
+        subject,
+        text: textBody,
+        html: htmlBody,
+      });
+
+      delivered = true;
+    }
+
     if (webhookUrl) {
       const webhookResponse = await fetch(webhookUrl, {
         method: "POST",
@@ -248,16 +345,34 @@ export async function POST(request: NextRequest) {
         console.error(
           `[Kibozera Lead API] Webhook returned status ${webhookResponse.status}`
         );
+        if (!delivered) {
+          return NextResponse.json(
+            {
+              error: `We could not deliver your brief right now. Please email ${BRAND.email} or call ${BRAND.phoneDisplay}.`,
+            },
+            { status: 502 }
+          );
+        }
+      } else {
+        delivered = true;
+      }
+    }
+
+    if (!delivered) {
+      if (process.env.NODE_ENV === "production") {
+        console.error(
+          "[Kibozera Lead API] Neither EMAIL_USER/EMAIL_PASS nor LEAD_WEBHOOK_URL is configured."
+        );
         return NextResponse.json(
           {
-            error: `We could not deliver your brief right now. Please email ${BRAND.email} or call ${BRAND.phoneDisplay}.`,
+            error: `Form delivery is temporarily unavailable. Please email ${BRAND.email} or call ${BRAND.phoneDisplay}.`,
           },
-          { status: 502 }
+          { status: 503 }
         );
       }
-    } else {
-      console.info(
-        "[Kibozera Lead API] Validated project brief received (LEAD_WEBHOOK_URL not configured):",
+
+      console.warn(
+        "[Kibozera Lead API] SMTP (EMAIL_USER/EMAIL_PASS) and LEAD_WEBHOOK_URL are not set; logging inquiry locally:",
         JSON.stringify(leadPayload)
       );
     }

@@ -53,16 +53,40 @@ Automated pipelines that replace manual data entry, scheduling, approvals, and r
 ## Our Products
 
 ### Automated Question Paper Generator (Education Infrastructure)
-A structured exam-authoring platform that generates formatted, syllabus-aligned question papers in minutes instead of days.
-- Custom institutional templates and mark distributions
-- Zero formatting errors with instant print-ready exports
-- Built for high-reliability institutional exam cycles
+A structured exam-authoring platform that generates formatted, syllabus-aligned question papers in minutes instead of days. Used in production by Kangeyam Institute of Technology since the 2025–2026 academic year to present.
+- Custom institutional templates, Bloom's taxonomy & mark distributions
+- Automated Set A/B generation with balanced unit coverage
+- Instant print-ready A4 PDF exports with zero formatting errors
 
-### COE Examination Portal (Institutional Management)
-A centralized web portal engineered for Controller of Examinations offices to manage exam operations, records, and institutional workflows securely.
-- Role-scoped access for examination administrators
-- Centralized digital records and workflow tracking
-- Clean interface built for zero-friction daily adoption
+### HR Management System (Workforce Operations)
+A ready-to-deploy, customizable people operations platform that unifies employee records, attendance tracking, leave approvals, and payroll cycles in one clean workspace.
+- Centralized employee directory, onboarding, and role-based profiles
+- Monthly attendance calendars with streamlined leave approval queues
+- Automated payroll summaries, deductions, and downloadable payslips
+
+### Hospital Management System (Healthcare Operations)
+A ready-to-deploy, customizable clinical and hospital operations platform designed to streamline OPD queues, doctor schedules, patient records, diagnostics, and billing.
+- Live OPD token queues with priority triage and patient registration
+- Multi-doctor appointment scheduling with department-level visibility
+- Digital EHR records, e-prescriptions, lab tracking, and itemized billing
+
+### College Outpass System (Campus Safety)
+A ready-to-deploy, customizable digital outpass workflow replacing paper gate slips with structured approvals, parent notifications, QR gate passes, and live exit/return logs.
+- Multi-step student request, warden review, and HOD approval workflow
+- Instant tamper-resistant digital QR gate passes with validity windows
+- Real-time security gate check-in/out logs with late-return alerts
+
+### College Directory (Institutional Information)
+A ready-to-deploy, customizable institutional directory organizing faculty profiles, academic departments, campus blocks, laboratories, and admin records for instant lookup.
+- Instant search across faculty, designations, rooms, and extensions
+- Structured department index with HOD details and lab capacities
+- Admin console with CSV imports, visibility controls, and audit history
+
+### Enterprise & Campus ERP System (Unified Operations)
+A ready-to-deploy, customizable ERP platform uniting finance, fee ledgers, procurement, inventory, HR modules, and role-based reporting across organizations and campuses.
+- Executive command dashboard unifying collections, expenses, and alerts
+- Integrated invoice/fee ledger, purchase orders, and stock monitoring
+- Granular role-based access matrix with timestamped audit logs
 
 ## Engagement Process ("We listen... before we build...")
 1. **01 Scope:** We review your workflow, define deliverables, and lock a clear timeline.
@@ -73,7 +97,7 @@ A centralized web portal engineered for Controller of Examinations offices to ma
 ## Verified Frequently Asked Questions
 
 ### Q: What does Kibozera build?
-A: Kibozera engineers three core solutions: full-stack websites and web applications, custom operational and institutional portals, and private AI assistants for customer support and internal document search. We also build dedicated education products including our Automated Question Paper Generator and COE Examination Portal.
+A: Kibozera engineers custom websites and full-stack web applications, operational portals, workflow automations, and private AI assistants, alongside our product suite: Automated Question Paper Generator (used in production at Kangeyam Institute of Technology since the 2025–2026 academic year), HR Management System, Hospital Management System, College Outpass System, College Directory, and Enterprise & Campus ERP System.
 
 ### Q: Does Kibozera work with clients outside India?
 A: Yes. Kibozera is headquartered in Tiruppur, Tamil Nadu, India and delivers software projects remotely for clients across North America, Europe, the Middle East, and Asia. All scoping, sprint reviews, and handovers run online with direct asynchronous updates and scheduled milestone calls.
@@ -81,31 +105,14 @@ A: Yes. Kibozera is headquartered in Tiruppur, Tamil Nadu, India and delivers so
 ### Q: How does Kibozera keep company data private in AI assistants?
 A: Our private AI assistants are grounded strictly on your approved documents, catalogs, and policies using controlled retrieval architectures. Client data is isolated per deployment, never shared across accounts, and configured so proprietary records are not used to train external public models.
 
-### Q: Can colleges customize the Question Paper Generator and COE Portal?
-A: Yes. Both the Automated Question Paper Generator and the COE Examination Portal are engineered to adapt to your institution's specific exam patterns, grading schemes, templates, and administrative approval workflows. Contact us to schedule a live walkthrough.
+### Q: Can organizations customize Kibozera's ready-to-deploy products?
+A: Yes. All six platforms — including the Automated Question Paper Generator (used in production at Kangeyam Institute of Technology since the 2025–2026 academic year), HR Management System, Hospital Management System, College Outpass System, College Directory, and Enterprise & Campus ERP System — are customizable to match your workflows, branding, role permissions, and approval rules. Contact us to schedule a live walkthrough.
 
 ### Q: How do I start a project with Kibozera?
 A: Submit a brief summary using the project form below or email contact@kibozera.com. We review every inquiry personally, assess technical feasibility, and respond within one business day with a proposed scope or a scheduled discovery call for qualified projects.
 
-## Kibozera AI & Automations — Free 1-Month Remote Internship
-- **Program Dates:** 23 December 2026 – 23 January 2027 (1 Month)
-- **Registration Deadline:** 22 December 2026 (22/12/26)
-- **Mode:** 100% Remote
-- **Fee:** Free (No registration or program fee)
-- **Structure:** Guided mentoring by the Kibozera team, weekly progress reviews, real-world project execution, and an Official Internship Completion Certificate upon completion.
-- **Tracks:**
-  1. Full-Stack Software Development
-  2. Frontend Development & Web Engineering
-  3. UI/UX & Product Design
-  4. AI & Machine Learning Engineering
-  5. Generative AI & LLM Application Development
-  6. Business Process Automation & Systems Integration
-  7. Backend & API Engineering
-- **Application Form:** https://docs.google.com/forms/d/e/1FAIpQLSfHGoBvyrsQJIzBGCMKszK4nDuReROyfkMjgnXGPpNg2fX5cg/viewform?usp=send_form
-
 ## Canonical Pages
 - Homepage: https://kibozera.com
-- Internship Section: https://kibozera.com/#internship
 - Privacy Policy: https://kibozera.com/privacy
 - Terms of Service: https://kibozera.com/terms
 - Summary Briefing: https://kibozera.com/llms.txt

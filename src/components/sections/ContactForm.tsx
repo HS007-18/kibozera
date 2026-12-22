@@ -354,7 +354,7 @@ export default function ContactForm({
                 role="listbox"
                 aria-labelledby="contact-project-type-label"
                 aria-hidden={!dropdownOpen}
-                className={`absolute top-[calc(100%+6px)] right-0 left-0 z-30 origin-top rounded-xl border border-white/14 bg-[#141414] p-1.5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.95)] backdrop-blur-xl transition-[opacity,transform] duration-150 ease-[var(--ease-out)] ${
+                className={`absolute top-[calc(100%+6px)] right-0 left-0 z-30 max-h-72 origin-top overflow-y-auto rounded-xl border border-white/14 bg-[#141414] p-1.5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.95)] backdrop-blur-xl transition-[opacity,transform] duration-150 ease-[var(--ease-out)] ${
                   dropdownOpen
                     ? "translate-y-0 scale-100 opacity-100"
                     : "pointer-events-none -translate-y-1 scale-[0.98] opacity-0"

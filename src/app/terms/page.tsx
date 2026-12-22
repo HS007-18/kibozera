@@ -57,10 +57,12 @@ export default function TermsPage() {
               <p className="mt-2">
                 {BRAND.name} delivers custom websites and full-stack
                 applications, operational portals, private AI assistants, and
-                institutional software platforms including our Automated
-                Question Paper Generator and COE Examination Portal. Each
-                engagement is governed by an agreed written scope outlining
-                deliverables, milestones, and handover criteria.
+                dedicated software platforms including our Automated Question
+                Paper Generator, HR Management System, Hospital Management
+                System, College Outpass System, College Directory, and
+                Enterprise &amp; Campus ERP System. Each engagement is governed
+                by an agreed written scope outlining deliverables, milestones,
+                and handover criteria.
               </p>
             </section>
 

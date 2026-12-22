@@ -49,13 +49,16 @@ export const SEO_KEYWORDS: readonly string[] = [
   "business process automation",
   "backend and API engineering",
   "Automated Question Paper Generator",
-  "COE Examination Portal",
+  "HR Management System",
+  "Hospital Management System",
+  "College Outpass System",
+  "College Directory",
+  "Enterprise & Campus ERP System",
   "software company in Tiruppur",
   "AI company in Tiruppur",
   "AI automation company Tamil Nadu",
   "software company India",
   "Nachipalayam Tiruppur 641606",
-  "free remote software AI internship",
 ] as const;
 
 export const KNOWS_ABOUT: readonly string[] = [
@@ -71,7 +74,11 @@ export const KNOWS_ABOUT: readonly string[] = [
   "Workflow Automation",
   "SaaS Platforms & Client Portals",
   "Backend & API Engineering",
-  "Controller of Examinations (COE) Portals",
+  "HR Management Systems",
+  "Hospital Management Systems",
+  "College Outpass Systems",
+  "College Directory Platforms",
+  "Enterprise & Campus ERP Systems",
   "Automated Question Paper Generation",
 ] as const;
 
@@ -79,8 +86,12 @@ export const PROJECT_TYPES = [
   "Website or Full-Stack App",
   "Custom Operational Portal",
   "Private AI Assistant",
-  "Question Paper Generator Demo",
-  "COE Portal Demo",
+  "Question Paper Generator",
+  "HR Management System",
+  "Hospital Management System",
+  "College Outpass System",
+  "College Directory",
+  "ERP System",
   "Other",
 ] as const;
 
@@ -182,47 +193,249 @@ export const CUSTOM_SOLUTIONS: readonly CustomSolution[] = [
 
 export const SERVICE_PRACTICES = CUSTOM_SOLUTIONS;
 
-export interface ShippedProduct {
+export interface ProductImage {
+  src: string;
+  alt: string;
+  label: string;
+}
+
+export interface ProductItem {
   id: string;
   tag: string;
   name: string;
   description: string;
+  descriptionHighlight?: string;
   highlights: readonly [string, string, string];
   demoProjectType: ProjectType;
-  previewVariant: "qgen" | "coe";
+  applicationCategory: string;
+  images: readonly [ProductImage, ProductImage, ProductImage, ProductImage];
   imageAlt: string;
 }
 
-export const SHIPPED_PRODUCTS: readonly ShippedProduct[] = [
+export const PRODUCTS: readonly ProductItem[] = [
   {
     id: "question-paper-generator",
     tag: "EDUCATION INFRASTRUCTURE",
     name: "Automated Question Paper Generator",
     description:
-      "A structured exam-authoring platform that generates formatted, syllabus-aligned question papers in minutes instead of days.",
+      "A structured exam-authoring platform that generates formatted, syllabus-aligned question papers in minutes instead of days. Used in production by Kangeyam Institute of Technology since the 2025–2026 academic year to present.",
+    descriptionHighlight:
+      "Kangeyam Institute of Technology since the 2025–2026 academic year to present.",
     highlights: [
-      "Custom institutional templates and mark distributions",
-      "Zero formatting errors with instant print-ready exports",
-      "Built for high-reliability institutional exam cycles",
+      "Custom institutional templates, Bloom's taxonomy & mark distributions",
+      "Automated Set A/B generation with balanced unit coverage",
+      "Instant print-ready A4 PDF exports with zero formatting errors",
     ],
-    demoProjectType: "Question Paper Generator Demo",
-    previewVariant: "qgen",
-    imageAlt: "Automated Question Paper Generator workspace preview",
+    demoProjectType: "Question Paper Generator",
+    applicationCategory: "EducationalApplication",
+    imageAlt: "Automated Question Paper Generator light-theme workspace",
+    images: [
+      {
+        src: "/images/products/qpg-question-bank.jpg",
+        alt: "Question Bank and syllabus tagging interface showing unit filters, Bloom's levels, and marks",
+        label: "Question Bank & Syllabus Tagging",
+      },
+      {
+        src: "/images/products/qpg-blueprint.jpg",
+        alt: "Exam blueprint builder displaying Part A and Part B rules with balanced unit marks allocation",
+        label: "Exam Blueprint & Marks Allocation",
+      },
+      {
+        src: "/images/products/qpg-generator.jpg",
+        alt: "Automated Set A and Set B question paper generator preview with difficulty balance summary",
+        label: "Automated Set A / Set B Generation",
+      },
+      {
+        src: "/images/products/qpg-print-pdf.jpg",
+        alt: "Print-ready formatted A4 semester examination PDF sheet preview",
+        label: "Print-Ready Formatted A4 Exam PDF",
+      },
+    ],
   },
   {
-    id: "coe-examination-portal",
-    tag: "INSTITUTIONAL MANAGEMENT",
-    name: "COE Examination Portal",
+    id: "hr-management-system",
+    tag: "WORKFORCE OPERATIONS",
+    name: "HR Management System",
     description:
-      "A centralized web portal engineered for Controller of Examinations offices to manage exam operations, records, and institutional workflows securely.",
+      "A ready-to-deploy, customizable people operations platform that unifies employee records, attendance tracking, leave approvals, and payroll cycles in one clean workspace.",
     highlights: [
-      "Role-scoped access for examination administrators",
-      "Centralized digital records and workflow tracking",
-      "Clean interface built for zero-friction daily adoption",
+      "Centralized employee directory, onboarding, and role-based profiles",
+      "Monthly attendance calendars with streamlined leave approval queues",
+      "Automated payroll summaries, deductions, and downloadable payslips",
     ],
-    demoProjectType: "COE Portal Demo",
-    previewVariant: "coe",
-    imageAlt: "COE Examination Portal dashboard preview",
+    demoProjectType: "HR Management System",
+    applicationCategory: "BusinessApplication",
+    imageAlt: "HR Management System light-theme workspace",
+    images: [
+      {
+        src: "/images/products/hr-dashboard.jpg",
+        alt: "HR overview dashboard with headcount KPIs, attendance chart, and department breakdown",
+        label: "HR Overview & Workforce Analytics",
+      },
+      {
+        src: "/images/products/hr-employees.jpg",
+        alt: "Searchable employee directory table with department filters and status badges",
+        label: "Employee Directory & Profiles",
+      },
+      {
+        src: "/images/products/hr-attendance-leave.jpg",
+        alt: "Monthly attendance calendar paired with pending leave approval queue",
+        label: "Attendance & Leave Management",
+      },
+      {
+        src: "/images/products/hr-payroll.jpg",
+        alt: "Payroll processing cycle table with itemized payslip preview and PDF export",
+        label: "Payroll Processing & Payslips",
+      },
+    ],
+  },
+  {
+    id: "hospital-management-system",
+    tag: "HEALTHCARE OPERATIONS",
+    name: "Hospital Management System",
+    description:
+      "A ready-to-deploy, customizable clinical and hospital operations platform designed to streamline OPD queues, doctor schedules, patient records, diagnostics, and billing.",
+    highlights: [
+      "Live OPD token queues with priority triage and patient registration",
+      "Multi-doctor appointment scheduling with department-level visibility",
+      "Digital EHR records, e-prescriptions, lab tracking, and itemized billing",
+    ],
+    demoProjectType: "Hospital Management System",
+    applicationCategory: "HealthApplication",
+    imageAlt: "Hospital Management System light-theme workspace",
+    images: [
+      {
+        src: "/images/products/hospital-opd.jpg",
+        alt: "OPD desk live token queue with patient registration and triage priority badges",
+        label: "OPD Queue & Patient Registration",
+      },
+      {
+        src: "/images/products/hospital-appointments.jpg",
+        alt: "Multi-doctor daily appointment schedule calendar across departments",
+        label: "Doctor Schedule & Appointments",
+      },
+      {
+        src: "/images/products/hospital-emr.jpg",
+        alt: "Patient electronic health record summary with vitals and e-prescription builder",
+        label: "Patient Records & Prescriptions",
+      },
+      {
+        src: "/images/products/hospital-billing.jpg",
+        alt: "Lab report status tracker alongside itemized hospital invoice and receipt console",
+        label: "Lab Reports & Billing Console",
+      },
+    ],
+  },
+  {
+    id: "college-outpass-system",
+    tag: "CAMPUS SAFETY",
+    name: "College Outpass System",
+    description:
+      "A ready-to-deploy, customizable digital outpass workflow replacing paper gate slips with structured approvals, parent notifications, QR gate passes, and live exit/return logs.",
+    highlights: [
+      "Multi-step student request, warden review, and HOD approval workflow",
+      "Instant tamper-resistant digital QR gate passes with validity windows",
+      "Real-time security gate check-in/out logs with late-return alerts",
+    ],
+    demoProjectType: "College Outpass System",
+    applicationCategory: "EducationalApplication",
+    imageAlt: "College Outpass System light-theme workspace",
+    images: [
+      {
+        src: "/images/products/outpass-requests.jpg",
+        alt: "Student outpass requests queue with hostel, pass type, and approval status filters",
+        label: "Student Outpass Requests",
+      },
+      {
+        src: "/images/products/outpass-approvals.jpg",
+        alt: "Warden and HOD outpass approval panel with multi-step stepper and parent verification",
+        label: "Warden & HOD Approval Workflow",
+      },
+      {
+        src: "/images/products/outpass-qr-pass.jpg",
+        alt: "Verified digital QR gate pass card with student details and validity timestamp",
+        label: "Digital QR Gate Pass",
+      },
+      {
+        src: "/images/products/outpass-gate-log.jpg",
+        alt: "Security gate check-in and check-out log tracking campus exits and late returns",
+        label: "Security Gate Check-In / Out Log",
+      },
+    ],
+  },
+  {
+    id: "college-directory",
+    tag: "INSTITUTIONAL INFORMATION",
+    name: "College Directory",
+    description:
+      "A ready-to-deploy, customizable institutional directory organizing faculty profiles, academic departments, campus blocks, laboratories, and admin records for instant lookup.",
+    highlights: [
+      "Instant search across faculty, designations, rooms, and extensions",
+      "Structured department index with HOD details and lab capacities",
+      "Admin console with CSV imports, visibility controls, and audit history",
+    ],
+    demoProjectType: "College Directory",
+    applicationCategory: "EducationalApplication",
+    imageAlt: "College Directory light-theme workspace",
+    images: [
+      {
+        src: "/images/products/directory-faculty.jpg",
+        alt: "Searchable faculty and staff directory cards with department filters and contact actions",
+        label: "Faculty & Staff Directory",
+      },
+      {
+        src: "/images/products/directory-departments.jpg",
+        alt: "Academic departments and leadership index grid with faculty and lab counts",
+        label: "Departments & Leadership Index",
+      },
+      {
+        src: "/images/products/directory-campus.jpg",
+        alt: "Campus buildings, labs, and facilities directory table with floor and capacity filters",
+        label: "Campus Blocks, Labs & Facilities",
+      },
+      {
+        src: "/images/products/directory-admin.jpg",
+        alt: "Directory admin console with CSV import, role visibility badges, and verification status",
+        label: "Admin Directory Management",
+      },
+    ],
+  },
+  {
+    id: "erp-system",
+    tag: "UNIFIED OPERATIONS",
+    name: "Enterprise & Campus ERP System",
+    description:
+      "A ready-to-deploy, customizable ERP platform uniting finance, fee ledgers, procurement, inventory, HR modules, and role-based reporting across organizations and campuses.",
+    highlights: [
+      "Executive command dashboard unifying collections, expenses, and alerts",
+      "Integrated invoice/fee ledger, purchase orders, and stock monitoring",
+      "Granular role-based access matrix with timestamped audit logs",
+    ],
+    demoProjectType: "ERP System",
+    applicationCategory: "BusinessApplication",
+    imageAlt: "Enterprise and Campus ERP System light-theme workspace",
+    images: [
+      {
+        src: "/images/products/erp-overview.jpg",
+        alt: "Unified ERP command dashboard with cross-module KPIs and monthly financial trend chart",
+        label: "Unified ERP Command Dashboard",
+      },
+      {
+        src: "/images/products/erp-finance.jpg",
+        alt: "Finance, fees, and accounting ledger showing invoices, collections, and payment status",
+        label: "Finance, Fees & Accounting",
+      },
+      {
+        src: "/images/products/erp-inventory.jpg",
+        alt: "Procurement and inventory control table with stock levels, reorder alerts, and vendors",
+        label: "Procurement & Inventory Control",
+      },
+      {
+        src: "/images/products/erp-operations.jpg",
+        alt: "Role-based access permissions matrix paired with audit trail and report exports",
+        label: "Role-Based Access & Workflow Reports",
+      },
+    ],
   },
 ] as const;
 
@@ -262,7 +475,7 @@ export const FAQ_ITEMS: readonly FAQItem[] = [
   {
     question: "What does Kibozera build?",
     answer:
-      "Kibozera engineers three core solutions: full-stack websites and web applications, custom operational and institutional portals, and private AI assistants for customer support and internal document search. We also build dedicated education products including our Automated Question Paper Generator and COE Examination Portal.",
+      "Kibozera engineers custom websites and full-stack web applications, operational portals, workflow automations, and private AI assistants, alongside our product suite: Automated Question Paper Generator (used in production at Kangeyam Institute of Technology since the 2025–2026 academic year), HR Management System, Hospital Management System, College Outpass System, College Directory, and Enterprise & Campus ERP System.",
   },
   {
     question: "Does Kibozera work with clients outside India?",
@@ -275,111 +488,13 @@ export const FAQ_ITEMS: readonly FAQItem[] = [
       "Our private AI assistants are grounded strictly on your approved documents, catalogs, and policies using controlled retrieval architectures. Client data is isolated per deployment, never shared across accounts, and configured so proprietary records are not used to train external public models.",
   },
   {
-    question: "Can colleges customize the Question Paper Generator and COE Portal?",
+    question: "Can organizations customize Kibozera's ready-to-deploy products?",
     answer:
-      "Yes. Both the Automated Question Paper Generator and the COE Examination Portal are engineered to adapt to your institution's specific exam patterns, grading schemes, templates, and administrative approval workflows. Contact us to schedule a live walkthrough.",
+      "Yes. All six platforms — including the Automated Question Paper Generator (used in production at Kangeyam Institute of Technology since the 2025–2026 academic year), HR Management System, Hospital Management System, College Outpass System, College Directory, and Enterprise & Campus ERP System — are customizable to match your workflows, branding, role permissions, and approval rules. Contact us to schedule a live walkthrough.",
   },
   {
     question: "How do I start a project with Kibozera?",
     answer:
       "Submit a brief summary using the project form below or email contact@kibozera.com. We review every inquiry personally, assess technical feasibility, and respond within one business day with a proposed scope or a scheduled discovery call for qualified projects.",
-  },
-] as const;
-
-export const INTERNSHIP_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSfHGoBvyrsQJIzBGCMKszK4nDuReROyfkMjgnXGPpNg2fX5cg/viewform?usp=send_form" as const;
-
-export const INTERNSHIP_DEADLINE = {
-  label: "Register Before",
-  value: "22 Dec 2026",
-  shortDate: "22/12/26",
-} as const;
-
-export interface InternshipHighlight {
-  label: string;
-  value: string;
-  detail: string;
-}
-
-export const INTERNSHIP_HIGHLIGHTS: readonly InternshipHighlight[] = [
-  {
-    label: "Duration",
-    value: "23 Dec 2026 – 23 Jan 2027",
-    detail: "1 Month Program",
-  },
-  {
-    label: "Mode",
-    value: "100% Remote",
-    detail: "Real-World Projects",
-  },
-  {
-    label: "Fee",
-    value: "Free",
-    detail: "No registration or program fee",
-  },
-  {
-    label: "Mentorship",
-    value: "Guided + Weekly Reviews",
-    detail: "Completion Certificate",
-  },
-] as const;
-
-export type InternshipDomainVisualId =
-  | "full-stack"
-  | "frontend"
-  | "ui-ux"
-  | "ai-ml"
-  | "genai-llm"
-  | "automation"
-  | "backend";
-
-export interface InternshipDomain {
-  id: InternshipDomainVisualId;
-  title: string;
-  summary: string;
-}
-
-export const INTERNSHIP_DOMAINS: readonly InternshipDomain[] = [
-  {
-    id: "full-stack",
-    title: "Full-Stack Software Development",
-    summary:
-      "Build end-to-end web apps across UI, APIs, and databases in mentored sprints.",
-  },
-  {
-    id: "frontend",
-    title: "Frontend Development & Web Engineering",
-    summary:
-      "Craft fast, responsive interfaces with modern web frameworks and clean UI systems.",
-  },
-  {
-    id: "ui-ux",
-    title: "UI/UX & Product Design",
-    summary:
-      "Design clear user flows, wireframes, and cohesive visual systems for live products.",
-  },
-  {
-    id: "ai-ml",
-    title: "AI & Machine Learning Engineering",
-    summary:
-      "Train, evaluate, and integrate practical ML models into real-world data pipelines.",
-  },
-  {
-    id: "genai-llm",
-    title: "Generative AI & LLM Application Development",
-    summary:
-      "Build LLM assistants, prompt workflows, and retrieval pipelines on real project data.",
-  },
-  {
-    id: "automation",
-    title: "Business Process Automation & Systems Integration",
-    summary:
-      "Automate workflows by linking forms, APIs, and tools into reliable pipelines.",
-  },
-  {
-    id: "backend",
-    title: "Backend & API Engineering",
-    summary:
-      "Architect secure server APIs, auth flows, and scalable database schemas for apps.",
   },
 ] as const;

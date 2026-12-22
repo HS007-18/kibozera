@@ -34,22 +34,26 @@ Kibozera is a software engineering, UI/UX web design, and AI & automations compa
 
 ## Our Products
 1. **Automated Question Paper Generator**
-   - A structured exam-authoring platform that generates formatted, syllabus-aligned question papers in minutes instead of days.
-   - Features: Custom institutional templates and mark distributions, zero formatting errors with instant print-ready exports, built for high-reliability institutional exam cycles.
-2. **COE Examination Portal**
-   - A centralized web portal engineered for Controller of Examinations offices to manage exam operations, records, and institutional workflows securely.
-   - Features: Role-scoped access for examination administrators, centralized digital records and workflow tracking, clean interface built for zero-friction daily adoption.
-
-## Free 1-Month Remote Internship (Kibozera AI & Automations)
-- **Duration:** 23 Dec 2026 – 23 Jan 2027 (1 Month)
-- **Registration Deadline:** 22 Dec 2026 (22/12/26)
-- **Mode & Fee:** 100% Remote · Free (no registration or program fee) · Guided mentoring, weekly progress reviews, and completion certificate
-- **Domains:** Full-Stack Software Development, Frontend Development & Web Engineering, UI/UX & Product Design, AI & Machine Learning Engineering, Generative AI & LLM Application Development, Business Process Automation & Systems Integration, Backend & API Engineering
-- **Apply:** https://docs.google.com/forms/d/e/1FAIpQLSfHGoBvyrsQJIzBGCMKszK4nDuReROyfkMjgnXGPpNg2fX5cg/viewform?usp=send_form
+   - A structured exam-authoring platform that generates formatted, syllabus-aligned question papers in minutes instead of days. Used in production by Kangeyam Institute of Technology since the 2025–2026 academic year to present.
+   - Features: Custom institutional templates, Bloom's taxonomy & mark distributions, automated Set A/B generation, instant print-ready A4 PDF exports.
+2. **HR Management System**
+   - Ready-to-deploy, customizable people operations platform unifying employee records, attendance, leave approvals, and payroll cycles.
+   - Features: Employee directory & onboarding, monthly attendance calendars & leave queues, automated payroll summaries and downloadable payslips.
+3. **Hospital Management System**
+   - Ready-to-deploy, customizable clinical and hospital operations platform streamlining OPD queues, doctor schedules, patient records, diagnostics, and billing.
+   - Features: Live OPD token queues & triage, multi-doctor scheduling, digital EHR records, e-prescriptions, lab tracking, and itemized billing.
+4. **College Outpass System**
+   - Ready-to-deploy, customizable digital outpass workflow replacing paper gate slips with structured approvals, parent notifications, QR gate passes, and live logs.
+   - Features: Multi-step warden & HOD approval workflow, digital QR gate passes, real-time gate check-in/out logs with late-return alerts.
+5. **College Directory**
+   - Ready-to-deploy, customizable institutional directory organizing faculty profiles, academic departments, campus blocks, laboratories, and admin records.
+   - Features: Instant search across faculty, rooms & extensions, department & HOD index, admin console with CSV imports and visibility controls.
+6. **Enterprise & Campus ERP System**
+   - Ready-to-deploy, customizable ERP platform uniting finance, fee ledgers, procurement, inventory, HR modules, and role-based reporting.
+   - Features: Unified executive dashboard, invoice/fee ledger & inventory control, granular role-based access matrix with audit logs.
 
 ## Canonical URLs
 - **Homepage:** https://kibozera.com
-- **Internship:** https://kibozera.com/#internship
 - **Privacy Policy:** https://kibozera.com/privacy
 - **Terms of Service:** https://kibozera.com/terms
 - **Extended Fact Sheet:** https://kibozera.com/llms-full.txt

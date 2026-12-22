@@ -1,382 +1,588 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { ProductImage } from "@/data/site";
 
 interface ProductPreviewFrameProps {
-  variant: "qgen" | "coe";
-  imageSrc?: string;
+  images: readonly [ProductImage, ProductImage, ProductImage, ProductImage];
   imageAlt: string;
-  compact?: boolean;
+  productName: string;
+  priorityFirst?: boolean;
+  align?: "left" | "right";
+}
+
+const DECK_OFFSETS = [
+  { x: 0, y: 0, zPx: 0, rot: 0, scale: 1, z: 40, dim: 0, shadow: "0 24px 52px -16px rgba(0,0,0,0.8)" },
+  { x: 4.5, y: -5.5, zPx: -18, rot: 2.4, scale: 0.96, z: 30, dim: 0.14, shadow: "0 18px 40px -16px rgba(0,0,0,0.68)" },
+  { x: 9, y: -11, zPx: -36, rot: 4.8, scale: 0.92, z: 20, dim: 0.28, shadow: "0 14px 32px -16px rgba(0,0,0,0.58)" },
+  { x: 13.5, y: -16.5, zPx: -54, rot: 7.2, scale: 0.88, z: 10, dim: 0.42, shadow: "0 10px 26px -16px rgba(0,0,0,0.48)" },
+] as const;
+
+const WHEEL_THRESHOLD = 42;
+const WHEEL_COOLDOWN_MS = 380;
+const PEEL_PHASE_MS = 220;
+const SWIPE_DISTANCE_PX = 55;
+const SWIPE_VELOCITY_THRESHOLD = 0.32; // px/ms
+
+interface TransitionState {
+  idx: number;
+  kind: "to-back" | "to-front";
 }
 
 /**
- * Architectural browser frame for Kibozera shipped product previews.
- * Pass imageSrc="/images/qgen-preview.webp" or "/images/coe-preview.webp"
- * once static screenshot assets are placed under public/images/.
+ * Compact diagonal stacked card deck displaying 4 light-theme product screens.
+ * Scrolling deals the front card outward and tucks it smoothly behind to the last slot
+ * (and reverses smoothly when scrolling up). Supports 1:1 drag/flick, clicking peeking
+ * cards, keyboard arrows, and a click-to-zoom lightbox.
  */
 export default function ProductPreviewFrame({
-  variant,
-  imageSrc,
+  images,
   imageAlt,
-  compact = false,
+  productName,
+  priorityFirst = false,
+  align = "left",
 }: ProductPreviewFrameProps) {
-  return (
-    <div className="card-elevation group overflow-hidden rounded-2xl border border-white/14 bg-[#141414]">
-      {/* Window chrome dots */}
-      <div className="flex items-center border-b border-white/12 bg-[#1A1A1A] px-4 py-3">
-        <div className="flex items-center gap-2" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
-        </div>
-      </div>
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [transitionCard, setTransitionCard] = useState<TransitionState | null>(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [dragOffset, setDragOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
-      {/* Preview stage: zoom only static screenshots; keep interactive previews locked to prevent text/layout jitter */}
-      <div className="overflow-hidden bg-[#121212]">
-        {imageSrc ? (
-          <div className="product-frame-zoom origin-center">
-            <Image
-              src={imageSrc}
-              alt={imageAlt}
-              width={1200}
-              height={780}
-              className="h-auto w-full object-cover"
-            />
-          </div>
-        ) : variant === "qgen" ? (
-          <QgenInteractivePreview compact={compact} />
-        ) : (
-          <CoeInteractivePreview compact={compact} />
-        )}
-      </div>
-    </div>
+  const deckRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const frontButtonRef = useRef<HTMLButtonElement>(null);
+  const wheelAccumRef = useRef(0);
+  const wheelLockUntilRef = useRef(0);
+  const phaseTimerRef = useRef<number | null>(null);
+  const activeIndexRef = useRef(0);
+
+  const dragStateRef = useRef<{
+    active: boolean;
+    moved: boolean;
+    pointerId: number | null;
+    startX: number;
+    startY: number;
+    lastX: number;
+    lastTime: number;
+    velocityX: number;
+  }>({
+    active: false,
+    moved: false,
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastTime: 0,
+    velocityX: 0,
+  });
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
+  useEffect(() => {
+    return () => {
+      if (phaseTimerRef.current !== null) {
+        window.clearTimeout(phaseTimerRef.current);
+      }
+    };
+  }, []);
+
+  const count = images.length;
+  const activeImage = images[activeIndex];
+
+  const scheduleClearTransition = useCallback(() => {
+    if (phaseTimerRef.current !== null) {
+      window.clearTimeout(phaseTimerRef.current);
+    }
+    phaseTimerRef.current = window.setTimeout(() => {
+      setTransitionCard(null);
+      phaseTimerRef.current = null;
+    }, PEEL_PHASE_MS);
+  }, []);
+
+  const stepTo = useCallback(
+    (nextIdx: number, directionHint?: 1 | -1) => {
+      const normalized = ((nextIdx % count) + count) % count;
+      const current = activeIndexRef.current;
+      if (normalized === current) return;
+
+      const forwardDelta = (normalized - current + count) % count;
+      const isForward =
+        directionHint !== undefined ? directionHint === 1 : forwardDelta <= count / 2;
+
+      if (!reducedMotion) {
+        setTransitionCard({
+          idx: isForward ? current : normalized,
+          kind: isForward ? "to-back" : "to-front",
+        });
+        scheduleClearTransition();
+      }
+
+      activeIndexRef.current = normalized;
+      setActiveIndex(normalized);
+    },
+    [count, reducedMotion, scheduleClearTransition]
   );
-}
 
-const QGEN_SETS = {
-  A: {
-    code: "CS3401 · SET-A",
-    partA: "Define asymptotic notation and classify growth rates. [Unit I · 2M]",
-    partB: "Derive recurrence bounds for divide-and-conquer sorting. [Unit II · 16M]",
-    units: [
-      { code: "Unit I", share: "20%", count: "18 Qs" },
-      { code: "Unit II", share: "20%", count: "16 Qs" },
-      { code: "Unit III", share: "20%", count: "20 Qs" },
-      { code: "Unit IV", share: "20%", count: "15 Qs" },
-      { code: "Unit V", share: "20%", count: "17 Qs" },
-    ],
-  },
-  B: {
-    code: "CS3401 · SET-B",
-    partA: "Distinguish greedy choice from dynamic programming subproblems. [Unit III · 2M]",
-    partB: "Compare branch-and-bound pruning across state trees. [Unit IV · 16M]",
-    units: [
-      { code: "Unit I", share: "20%", count: "16 Qs" },
-      { code: "Unit II", share: "20%", count: "19 Qs" },
-      { code: "Unit III", share: "20%", count: "17 Qs" },
-      { code: "Unit IV", share: "20%", count: "18 Qs" },
-      { code: "Unit V", share: "20%", count: "16 Qs" },
-    ],
-  },
-} as const;
+  const goPrev = useCallback(() => {
+    stepTo(activeIndexRef.current - 1, -1);
+  }, [stepTo]);
 
-export function QgenInteractivePreview({ compact = false }: { compact?: boolean }) {
-  const [tab, setTab] = useState<"syllabus" | "layout">("syllabus");
-  const [paperSet, setPaperSet] = useState<"A" | "B">("A");
-  const active = QGEN_SETS[paperSet];
+  const goNext = useCallback(() => {
+    stepTo(activeIndexRef.current + 1, 1);
+  }, [stepTo]);
+
+  const closeLightbox = useCallback(() => {
+    setLightboxOpen(false);
+    window.setTimeout(() => {
+      frontButtonRef.current?.focus({ preventScroll: true });
+    }, 0);
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(mq.matches);
+    const raf = window.requestAnimationFrame(sync);
+    mq.addEventListener("change", sync);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      mq.removeEventListener("change", sync);
+    };
+  }, []);
+
+  // Wheel scroll over the stacked deck cycles cards smoothly, releasing normal page scroll at first/last card
+  useEffect(() => {
+    const el = deckRef.current;
+    if (!el) return;
+
+    const onWheel = (event: WheelEvent) => {
+      if (lightboxOpen) return;
+
+      const delta =
+        Math.abs(event.deltaY) >= Math.abs(event.deltaX)
+          ? event.deltaY
+          : event.deltaX;
+
+      if (Math.abs(delta) < 2) return;
+
+      const current = activeIndexRef.current;
+      const movingForward = delta > 0;
+      const atEnd = current === count - 1;
+      const atStart = current === 0;
+
+      // Let normal page scroll continue cleanly at the deck edges
+      if ((movingForward && atEnd) || (!movingForward && atStart)) {
+        wheelAccumRef.current = 0;
+        return;
+      }
+
+      event.preventDefault();
+
+      const now = performance.now();
+      if (now < wheelLockUntilRef.current) return;
+
+      wheelAccumRef.current += delta;
+
+      if (Math.abs(wheelAccumRef.current) >= WHEEL_THRESHOLD) {
+        wheelLockUntilRef.current = now + WHEEL_COOLDOWN_MS;
+        const direction: 1 | -1 = wheelAccumRef.current > 0 ? 1 : -1;
+        wheelAccumRef.current = 0;
+        stepTo(current + direction, direction);
+      }
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+    };
+  }, [count, lightboxOpen, stepTo]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus({ preventScroll: true });
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeLightbox();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goPrev();
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goNext();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [lightboxOpen, closeLightbox, goPrev, goNext]);
+
+  function handleGalleryKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (lightboxOpen) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goPrev();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goNext();
+    }
+  }
+
+  function handleFrontPointerDown(event: React.PointerEvent<HTMLButtonElement>) {
+    if (event.button !== 0 && event.pointerType === "mouse") return;
+    if (dragStateRef.current.active) return;
+
+    event.currentTarget.setPointerCapture(event.pointerId);
+    const now = performance.now();
+    dragStateRef.current = {
+      active: true,
+      moved: false,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      lastX: event.clientX,
+      lastTime: now,
+      velocityX: 0,
+    };
+    setIsDragging(true);
+  }
+
+  function handleFrontPointerMove(event: React.PointerEvent<HTMLButtonElement>) {
+    const state = dragStateRef.current;
+    if (!state.active || state.pointerId !== event.pointerId) return;
+
+    const dx = event.clientX - state.startX;
+    const dy = event.clientY - state.startY;
+    if (!state.moved && Math.hypot(dx, dy) > 8) {
+      state.moved = true;
+    }
+
+    const now = performance.now();
+    const dt = Math.max(1, now - state.lastTime);
+    state.velocityX = (event.clientX - state.lastX) / dt;
+    state.lastX = event.clientX;
+    state.lastTime = now;
+
+    if (state.moved) {
+      setDragOffset({ x: dx, y: dy * 0.22 });
+    }
+  }
+
+  function handleFrontPointerEnd(event: React.PointerEvent<HTMLButtonElement>) {
+    const state = dragStateRef.current;
+    if (!state.active || state.pointerId !== event.pointerId) return;
+
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+
+    const dx = event.clientX - state.startX;
+    const velocity = state.velocityX;
+    const wasMoved = state.moved;
+
+    dragStateRef.current.active = false;
+    dragStateRef.current.pointerId = null;
+    setIsDragging(false);
+    setDragOffset({ x: 0, y: 0 });
+
+    if (!wasMoved) {
+      setLightboxOpen(true);
+      return;
+    }
+
+    if (dx <= -SWIPE_DISTANCE_PX || velocity <= -SWIPE_VELOCITY_THRESHOLD) {
+      goNext();
+    } else if (dx >= SWIPE_DISTANCE_PX || velocity >= SWIPE_VELOCITY_THRESHOLD) {
+      goPrev();
+    }
+  }
+
+  const isRightAligned = align === "right";
+  const dir = isRightAligned ? 1 : -1;
+  const alignmentClass = isRightAligned
+    ? "mx-auto lg:ml-auto lg:mr-0"
+    : "mx-auto lg:mr-auto lg:ml-0";
+  const deckPaddingClass = isRightAligned
+    ? "pt-[12%] pr-[13%] pb-5"
+    : "pt-[12%] pl-[13%] pb-5";
+  const stageAngle = reducedMotion
+    ? "none"
+    : `rotateY(${isRightAligned ? -7 : 7}deg) rotateX(2deg)`;
 
   return (
     <div
-      className={`bg-[#141414] ${compact ? "p-4 sm:p-5" : "p-5 sm:p-6"}`}
-      aria-label="Automated Question Paper Generator workspace preview"
+      className={`w-full max-w-[480px] space-y-3.5 ${alignmentClass}`}
+      onKeyDown={handleGalleryKeyDown}
+      aria-label={`${productName} stacked card gallery`}
     >
-      {/* Controls bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
-        <div>
-          <p className="font-mono-index !text-[10px] text-[#DAFF01]">
-            PAPER TEMPLATE · 100 MARKS
-          </p>
-          <p className="mt-0.5 text-sm font-semibold text-white">
-            Semester Examination · {active.code}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-1.5">
-          <div
-            role="tablist"
-            aria-label="Question Paper Generator view"
-            className="inline-flex rounded-lg border border-white/12 bg-[#0C0C0C] p-0.5 text-[11px] font-medium"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "syllabus"}
-              onClick={() => setTab("syllabus")}
-              className={`cursor-pointer rounded-md px-2.5 py-1 transition-[background-color,color] duration-150 ${
-                tab === "syllabus"
-                  ? "bg-white text-[#0C0C0C] font-semibold"
-                  : "text-[#C4C4C4] hover:text-white"
-              }`}
-            >
-              Syllabus Rules
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "layout"}
-              onClick={() => setTab("layout")}
-              className={`cursor-pointer rounded-md px-2.5 py-1 transition-[background-color,color] duration-150 ${
-                tab === "layout"
-                  ? "bg-white text-[#0C0C0C] font-semibold"
-                  : "text-[#C4C4C4] hover:text-white"
-              }`}
-            >
-              Print Sheet
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setPaperSet((prev) => (prev === "A" ? "B" : "A"))}
-            className="cursor-pointer rounded-lg border border-white/16 bg-[#1C1C1C] px-2.5 py-1 text-[11px] font-medium text-white transition-colors duration-150 hover:border-[#DAFF01]/60 hover:text-[#DAFF01]"
-          >
-            Set {paperSet}
-          </button>
-        </div>
-      </div>
-
-      {/* Main view — fixed minimum body height keeps sibling description stationary across tab/set switches */}
-      <div className="mt-4 sm:min-h-[268px]">
-        {tab === "syllabus" ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
-            {/* Unit Balance */}
-            <div className="rounded-xl border border-white/10 bg-[#0C0C0C] p-3.5 sm:col-span-5">
-              <div className="flex items-center justify-between text-[11px] font-medium text-[#93948E]">
-                <span>Unit Balance</span>
-                <span className="text-white">5 Units</span>
-              </div>
-              <div className="mt-3 space-y-2.5">
-                {active.units.slice(0, compact ? 4 : 5).map((unit) => (
-                  <div key={unit.code} className="space-y-1">
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-medium text-white">{unit.code}</span>
-                      <span className="text-[#93948E]">
-                        {unit.count} · {unit.share}
-                      </span>
-                    </div>
-                    <div className="h-1.5 w-full rounded-full bg-white/10">
-                      <div className="h-full w-full rounded-full bg-[#DAFF01]" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Paper structure */}
-            <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#181818] p-3.5 sm:col-span-7">
-              <div>
-                <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                  <span className="text-xs font-semibold text-white">
-                    Pattern Validation
-                  </span>
-                  <span className="text-[11px] font-medium text-[#DAFF01]">
-                    0 Errors
-                  </span>
-                </div>
-
-                <div className="mt-3 space-y-2.5 text-[11px] text-[#C4C4C4]">
-                  <div className="rounded-lg border border-white/10 bg-[#0C0C0C] p-2.5">
-                    <div className="flex items-center justify-between gap-2 font-medium text-white">
-                      <span>Part A · Short Answer</span>
-                      <span className="whitespace-nowrap text-[#DAFF01]">
-                        10 × 2 = 20 Marks
-                      </span>
-                    </div>
-                    <p className="mt-1 min-h-[2.75em] text-[#93948E]">
-                      {active.partA}
-                    </p>
-                  </div>
-
-                  <div className="rounded-lg border border-white/10 bg-[#0C0C0C] p-2.5">
-                    <div className="flex items-center justify-between gap-2 font-medium text-white">
-                      <span>Part B · Structured Essay</span>
-                      <span className="whitespace-nowrap text-[#DAFF01]">
-                        5 × 16 = 80 Marks
-                      </span>
-                    </div>
-                    <p className="mt-1 min-h-[2.75em] text-[#93948E]">
-                      {active.partB}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {!compact && (
-                <div className="flex items-center justify-between gap-2 pt-2.5 text-[11px] text-[#93948E]">
-                  <span>Template &amp; marks verified</span>
-                  <span className="shrink-0 whitespace-nowrap font-medium text-white">
-                    Print Ready
-                  </span>
-                </div>
-              )}
-            </div>
-          </div>
-        ) : (
-          <div className="flex h-full min-h-[268px] flex-col justify-between rounded-xl border border-white/10 bg-[#0C0C0C] p-4">
-            <div className="border-b border-white/10 pb-2.5 text-center">
-              <p className="font-mono-index !text-[10px] text-[#93948E]">
-                END SEMESTER EXAMINATION · {active.code}
-              </p>
-              <p className="mt-1 text-xs font-semibold text-white">
-                Max Marks: 100 · Duration: 3 Hours · Print Export Verified
-              </p>
-            </div>
-            <div className="mt-3 space-y-2.5 text-xs text-[#C4C4C4]">
-              <p className="font-semibold text-white">
-                PART A (Answer all questions — 10 × 2 = 20 Marks)
-              </p>
-              <p className="min-h-[3.25em] rounded-lg border border-white/10 bg-[#161616] px-3 py-2 text-[11px]">
-                1. {active.partA}
-              </p>
-              <p className="pt-1 font-semibold text-white">
-                PART B (Answer all questions — 5 × 16 = 80 Marks)
-              </p>
-              <p className="min-h-[3.25em] rounded-lg border border-white/10 bg-[#161616] px-3 py-2 text-[11px]">
-                11 (a). {active.partB}
-              </p>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-const COE_DEPARTMENTS = [
-  { dept: "Computer Science & Engg.", papers: "18 Papers", status: "Approved" },
-  { dept: "Electronics & Comm.", papers: "14 Papers", status: "Approved" },
-  { dept: "Mechanical Engineering", papers: "16 Papers", status: "In Review" },
-  { dept: "Business Administration", papers: "12 Papers", status: "Locked" },
-] as const;
-
-export function CoeInteractivePreview({ compact = false }: { compact?: boolean }) {
-  const [filter, setFilter] = useState<"All" | "Approved">("All");
-  const rows =
-    filter === "All"
-      ? COE_DEPARTMENTS
-      : COE_DEPARTMENTS.filter((row) => row.status === "Approved");
-
-  return (
-    <div
-      className={`bg-[#141414] ${compact ? "p-4 sm:p-5" : "p-5 sm:p-6"}`}
-      aria-label="COE Examination Portal workspace preview"
-    >
-      {/* Top bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
-        <div>
-          <p className="font-mono-index !text-[10px] text-[#DAFF01]">
-            CONTROLLER OF EXAMINATIONS
-          </p>
-          <p className="mt-0.5 text-sm font-semibold text-white">
-            Examination Operations &amp; Records
-          </p>
-        </div>
+      {/* Fanned playing-card deck with subtle 3D tilt toward the viewer */}
+      <div
+        ref={deckRef}
+        style={{ perspective: "1200px" }}
+        className={`relative w-full touch-pan-y select-none ${deckPaddingClass}`}
+      >
         <div
-          role="tablist"
-          aria-label="COE status filter"
-          className="inline-flex rounded-lg border border-white/12 bg-[#0C0C0C] p-0.5 text-[11px] font-medium"
+          style={{
+            transform: stageAngle,
+            transformStyle: "preserve-3d",
+            transition: "transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
+          }}
+          className="relative aspect-[16/9] w-full"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={filter === "All"}
-            onClick={() => setFilter("All")}
-            className={`cursor-pointer rounded-md px-2.5 py-1 transition-[background-color,color] duration-150 ${
-              filter === "All"
-                ? "bg-white text-[#0C0C0C] font-semibold"
-                : "text-[#C4C4C4] hover:text-white"
-            }`}
-          >
-            All Depts
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={filter === "Approved"}
-            onClick={() => setFilter("Approved")}
-            className={`cursor-pointer rounded-md px-2.5 py-1 transition-[background-color,color] duration-150 ${
-              filter === "Approved"
-                ? "bg-white text-[#0C0C0C] font-semibold"
-                : "text-[#C4C4C4] hover:text-white"
-            }`}
-          >
-            Approved
-          </button>
-        </div>
-      </div>
+          {images.map((img, idx) => {
+            const depth = (idx - activeIndex + count) % count;
+            const slot = DECK_OFFSETS[depth] ?? DECK_OFFSETS[3];
+            const isFront = depth === 0;
+            const isPeelingOut =
+              !reducedMotion &&
+              transitionCard !== null &&
+              transitionCard.idx === idx;
 
-      {/* Metrics row */}
-      <div className="mt-4 grid grid-cols-3 gap-2.5">
-        <div className="rounded-xl border border-white/10 bg-[#0C0C0C] p-3">
-          <p className="text-[11px] text-[#93948E]">Active Session</p>
-          <p className="mt-0.5 text-sm font-semibold text-white">
-            End-Sem Cycle
-          </p>
-        </div>
-        <div className="rounded-xl border border-white/10 bg-[#0C0C0C] p-3">
-          <p className="text-[11px] text-[#93948E]">Departments</p>
-          <p className="mt-0.5 text-sm font-semibold text-white">
-            12 Active
-          </p>
-        </div>
-        <div className="rounded-xl border border-white/10 bg-[#0C0C0C] p-3">
-          <p className="text-[11px] text-[#93948E]">Audit Log</p>
-          <p className="mt-0.5 text-sm font-semibold text-[#DAFF01]">
-            Verified
-          </p>
-        </div>
-      </div>
+            // Physical fanned-card peel-out & tuck-to-back motion
+            let transformValue = `translate3d(${slot.x * dir}%, ${slot.y}%, ${slot.zPx}px) scale(${slot.scale}) rotate(${slot.rot * dir}deg)`;
+            let zIndexValue: number = slot.z;
+            let opacityValue = 1;
+            let shadowValue: string = slot.shadow;
+            let dimOpacity: number = slot.dim;
+            let transitionValue =
+              "transform 420ms cubic-bezier(0.23, 1, 0.32, 1), opacity 280ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 320ms cubic-bezier(0.23, 1, 0.32, 1)";
 
-      {/* Workflow table */}
-      <div className="mt-4 overflow-hidden rounded-xl border border-white/10">
-        <div className="grid grid-cols-12 border-b border-white/10 bg-[#1A1A1A] px-3.5 py-2 text-[11px] font-medium text-[#93948E]">
-          <span className="col-span-6">Department</span>
-          <span className="col-span-3">Queue</span>
-          <span className="col-span-3 text-right">Status</span>
-        </div>
-        <div
-          className={`flex flex-col justify-between bg-[#0C0C0C] ${
-            compact ? "min-h-[112px]" : "min-h-[148px]"
-          }`}
-        >
-          <div className="divide-y divide-white/10">
-            {rows.slice(0, compact ? 3 : 4).map((row) => (
+            if (reducedMotion) {
+              transformValue = "translate3d(0, 0, 0)";
+              opacityValue = isFront ? 1 : 0;
+              transitionValue = "opacity 200ms ease";
+            } else if (isFront && isDragging && dragOffset.x !== 0) {
+              transformValue = `translate3d(${dragOffset.x}px, ${dragOffset.y}px, 24px) rotate(${Math.max(-8, Math.min(8, dragOffset.x * 0.035))}deg)`;
+              transitionValue = "none";
+            } else if (isPeelingOut && transitionCard.kind === "to-back") {
+              // Phase 1: lift forward and deal off outward before tucking behind into the last slot
+              transformValue = `translate3d(${-16 * dir}%, 8%, 28px) scale(0.95) rotate(${-5 * dir}deg)`;
+              zIndexValue = 50;
+              opacityValue = 0.92;
+              dimOpacity = 0;
+              shadowValue = "0 30px 64px -18px rgba(0,0,0,0.82)";
+              transitionValue =
+                "transform 210ms cubic-bezier(0.23, 1, 0.32, 1), opacity 210ms ease-out";
+            } else if (isPeelingOut && transitionCard.kind === "to-front") {
+              // Reverse Phase 1: sweep out from behind before landing on top as the front card
+              transformValue = `translate3d(${-16 * dir}%, 8%, 28px) scale(0.95) rotate(${-5 * dir}deg)`;
+              zIndexValue = 50;
+              opacityValue = 0.94;
+              dimOpacity = 0;
+              shadowValue = "0 30px 64px -18px rgba(0,0,0,0.82)";
+              transitionValue =
+                "transform 210ms cubic-bezier(0.23, 1, 0.32, 1), opacity 210ms ease-out";
+            }
+
+            return (
               <div
-                key={row.dept}
-                className="grid grid-cols-12 items-center px-3.5 py-2.5 text-xs"
+                key={img.src}
+                style={{
+                  zIndex: zIndexValue,
+                  transform: transformValue,
+                  opacity: opacityValue,
+                  boxShadow: shadowValue,
+                  transition: transitionValue,
+                  transformOrigin: "center 82%",
+                }}
+                className="absolute inset-0 overflow-hidden rounded-xl border border-white/25 bg-white will-change-transform sm:rounded-2xl"
               >
-                <span className="col-span-6 truncate font-medium text-white">
-                  {row.dept}
-                </span>
-                <span className="col-span-3 text-[#C4C4C4]">{row.papers}</span>
-                <span
-                  className={`col-span-3 text-right font-medium ${
-                    row.status === "Approved" ? "text-[#DAFF01]" : "text-[#C4C4C4]"
-                  }`}
-                >
-                  {row.status}
-                </span>
+                {isFront ? (
+                  <button
+                    ref={frontButtonRef}
+                    type="button"
+                    onPointerDown={handleFrontPointerDown}
+                    onPointerMove={handleFrontPointerMove}
+                    onPointerUp={handleFrontPointerEnd}
+                    onPointerCancel={handleFrontPointerEnd}
+                    aria-label={`Zoom ${img.label} screenshot for ${productName}`}
+                    className={`block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#DAFF01] ${
+                      isDragging ? "cursor-grabbing" : "cursor-zoom-in"
+                    }`}
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.alt || imageAlt}
+                      width={1280}
+                      height={720}
+                      draggable={false}
+                      loading={priorityFirst && idx === 0 ? "eager" : "lazy"}
+                      sizes="(max-width: 1024px) 90vw, 460px"
+                      className="pointer-events-none h-full w-full object-cover object-top"
+                    />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => stepTo(idx)}
+                    aria-label={`Show screen ${idx + 1}: ${img.label}`}
+                    className="group/card relative block h-full w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#DAFF01]"
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.label}
+                      width={1280}
+                      height={720}
+                      draggable={false}
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 90vw, 460px"
+                      className="pointer-events-none h-full w-full object-cover object-top"
+                    />
+                    <span
+                      aria-hidden="true"
+                      style={{ opacity: dimOpacity }}
+                      className="pointer-events-none absolute inset-0 bg-[#0C0C0C] transition-opacity duration-200 group-hover/card:opacity-0"
+                    />
+                  </button>
+                )}
               </div>
-            ))}
-          </div>
-          {filter === "Approved" && (
-            <div className="border-t border-white/10 px-3.5 py-2 text-[11px] text-[#757671]">
-              Showing approved departments only
-            </div>
-          )}
+            );
+          })}
         </div>
       </div>
+
+      {/* Minimal step dots */}
+      <div
+        className="flex items-center justify-center gap-2 pt-1"
+        role="group"
+        aria-label={`${productName} screens`}
+      >
+        {images.map((img, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <button
+              key={img.src}
+              type="button"
+              onClick={() => stepTo(idx)}
+              aria-pressed={isActive}
+              aria-label={`View screen ${idx + 1}: ${img.label}`}
+              className={`cursor-pointer rounded-full transition-[width,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] ${
+                isActive
+                  ? "h-2 w-6 bg-[#DAFF01]"
+                  : "h-2 w-2 bg-white/25 hover:bg-white/55"
+              }`}
+            />
+          );
+        })}
+      </div>
+
+      {/* Click-to-zoom lightbox modal */}
+      {lightboxOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${productName} — ${activeImage.label}`}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0C0C0C]/92 p-4 backdrop-blur-md sm:p-6"
+          onClick={closeLightbox}
+        >
+          <div
+            className="relative flex w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/16 bg-[#141414] shadow-[0_32px_90px_-16px_rgba(0,0,0,0.95)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-white/12 bg-[#1A1A1A] px-4 py-3 sm:px-5">
+              <div className="min-w-0">
+                <p className="font-mono-index !text-[10px] text-[#DAFF01]">
+                  {productName} · 0{activeIndex + 1} / 0{count}
+                </p>
+                <p className="truncate text-sm font-semibold text-white">
+                  {activeImage.label}
+                </p>
+              </div>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={closeLightbox}
+                aria-label="Close enlarged screenshot"
+                className="pressable inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/14 bg-[#0C0C0C] text-white transition-colors hover:border-[#DAFF01] hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01]"
+              >
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-4 w-4">
+                  <path
+                    d="M4 4l8 8M12 4l-8 8"
+                    stroke="currentColor"
+                    strokeWidth="1.65"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <div className="relative aspect-[16/9] w-full bg-[#F8FAFC]">
+              <Image
+                src={activeImage.src}
+                alt={activeImage.alt || imageAlt}
+                width={1600}
+                height={900}
+                sizes="(max-width: 1024px) 95vw, 1024px"
+                className="h-full w-full object-contain"
+              />
+
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous screenshot"
+                className="pressable absolute top-1/2 left-3 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-[#0C0C0C]/80 text-white shadow-lg transition-colors hover:border-[#DAFF01] hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01]"
+              >
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-5 w-5">
+                  <path
+                    d="M10 3.5 5.5 8l4.5 4.5"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next screenshot"
+                className="pressable absolute top-1/2 right-3 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-[#0C0C0C]/80 text-white shadow-lg transition-colors hover:border-[#DAFF01] hover:text-[#DAFF01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01]"
+              >
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-5 w-5">
+                  <path
+                    d="M6 3.5 10.5 8 6 12.5"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-2 border-t border-white/12 bg-[#141414] px-4 py-3">
+              {images.map((img, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={img.src}
+                    type="button"
+                    onClick={() => stepTo(idx)}
+                    className={`pressable cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] ${
+                      isActive
+                        ? "border-[#DAFF01] bg-[#DAFF01]/14 text-[#DAFF01]"
+                        : "border-white/14 bg-[#0C0C0C] text-[#C4C4C4] hover:border-white/35 hover:text-white"
+                    }`}
+                  >
+                    {idx + 1}. {img.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

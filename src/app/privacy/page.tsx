@@ -83,11 +83,13 @@ export default function PrivacyPage() {
               </h2>
               <p className="mt-2">
                 Our private AI assistants are grounded strictly on your
-                approved company documents, catalogs, and policies. Institutional
-                systems, including the Automated Question Paper Generator and
-                COE Examination Portal, are engineered with role-scoped access
-                boundaries so sensitive records remain under your administrative
-                control.
+                approved company documents, catalogs, and policies. Operational
+                and institutional systems — including our Automated Question
+                Paper Generator, HR Management System, Hospital Management
+                System, College Outpass System, College Directory, and
+                Enterprise &amp; Campus ERP System — are engineered with
+                role-scoped access boundaries so sensitive records remain under
+                your administrative control.
               </p>
             </section>
 
