@@ -1,17 +1,21 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+
+export type RevealVariant = "up" | "left" | "right" | "scale" | "fade";
 
 interface RevealProps {
   children: ReactNode;
   className?: string;
   delayMs?: number;
+  variant?: RevealVariant;
 }
 
 export default function Reveal({
   children,
   className = "",
   delayMs = 0,
+  variant = "up",
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -28,30 +32,58 @@ export default function Reveal({
       return;
     }
 
-    const observer = new IntersectionObserver(
+    // Enter observer: symmetrical margins clear fixed header (~96px) on scroll-up and bottom edge on scroll-down
+    const enterObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             el.setAttribute("data-reveal", "visible");
-            observer.unobserve(el);
           }
         }
       },
       {
-        threshold: 0.08,
-        rootMargin: "0px 0px -32px 0px",
+        threshold: 0.06,
+        rootMargin: "-104px 0px -96px 0px",
       }
     );
 
-    observer.observe(el);
-    return () => observer.disconnect();
+    // Exit observer: re-primes directionally only after element is 100% off-screen (zero flicker)
+    const exitObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            const rect = entry.boundingClientRect;
+            const exitedTop = rect.bottom <= 0;
+            el.setAttribute("data-reveal", exitedTop ? "hidden-above" : "");
+          }
+        }
+      },
+      {
+        threshold: 0,
+        rootMargin: "0px",
+      }
+    );
+
+    enterObserver.observe(el);
+    exitObserver.observe(el);
+
+    return () => {
+      enterObserver.disconnect();
+      exitObserver.disconnect();
+    };
   }, []);
+
+  const style =
+    delayMs > 0
+      ? ({ "--reveal-delay": `${delayMs}ms` } as CSSProperties)
+      : undefined;
 
   return (
     <div
       ref={ref}
       data-reveal=""
-      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
+      data-reveal-variant={variant !== "up" ? variant : undefined}
+      style={style}
       className={className}
     >
       {children}

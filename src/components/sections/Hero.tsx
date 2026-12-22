@@ -17,16 +17,16 @@ export default function Hero() {
         className="pointer-events-none absolute -top-28 -left-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(218,255,1,0.08),transparent_68%)] blur-3xl"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.06fr_0.94fr] lg:gap-10 xl:gap-14">
-          {/* Left Column (stable, non-animated) */}
+          {/* Left Column */}
           <div className="flex flex-col items-start text-left lg:pt-4">
-            <h1 className="font-heading text-[clamp(2.35rem,5.1vw,3.85rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ice">
+            <h1 className="hero-enter hero-enter-1 font-heading text-[clamp(2.35rem,5.1vw,3.85rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ice">
               Software that makes you{" "}
               <span className="text-gradient">more productive.</span>
             </h1>
 
-            <p className="mt-5 text-[13px] leading-[1.55] text-mist sm:text-base">
+            <p className="hero-enter hero-enter-2 mt-5 text-[13px] leading-[1.55] text-mist sm:text-base">
               <span className="block whitespace-nowrap">
                 AI and automation that remove busywork.
               </span>
@@ -36,7 +36,7 @@ export default function Hero() {
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <div className="hero-enter hero-enter-3 mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
               <Link
                 href="/#contact"
                 className="btn-primary group min-h-[48px] rounded-xl px-6 text-sm hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan sm:text-base"
@@ -68,7 +68,7 @@ export default function Hero() {
           </div>
 
           {/* Right Column: Borderless Floating Hero Animation (no outer card) */}
-          <div className="relative">
+          <div className="hero-enter-stage relative">
             <HeroStage />
           </div>
         </div>

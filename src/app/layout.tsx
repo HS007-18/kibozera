@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingContactRail from "@/components/layout/FloatingContactRail";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { BRAND, SEO_KEYWORDS, SITE_URL } from "@/data/site";
 
@@ -135,6 +136,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: themeInitScript }}
         />
         <ThemeProvider>
+          <ScrollProgress />
           <Header />
           <main className="flex-1">{children}</main>
           <FloatingContactRail />

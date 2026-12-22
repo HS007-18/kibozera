@@ -52,7 +52,7 @@ export default function Header() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 sm:pt-3.5">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-8 sm:pt-3.5 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <nav
           aria-label="Kibozera primary navigation"
