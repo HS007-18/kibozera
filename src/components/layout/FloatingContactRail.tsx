@@ -105,7 +105,7 @@ export default function FloatingContactRail() {
     >
       <nav
         aria-label="Floating social and contact links"
-        className="flex flex-row items-center gap-0.5 rounded-2xl border border-white/14 bg-[#0C0C0C]/92 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_-14px_rgba(0,0,0,0.92)] backdrop-blur-xl xl:flex-col xl:gap-1 xl:p-1.5"
+        className="flex flex-row items-center gap-0.5 rounded-2xl border border-[var(--border-medium)] bg-[var(--surface-rail)] p-1 shadow-[var(--shadow-nav)] backdrop-blur-xl xl:flex-col xl:gap-1 xl:p-1.5"
       >
         {items.map((item) => (
           <a
@@ -116,7 +116,7 @@ export default function FloatingContactRail() {
             rel={item.external ? "noopener noreferrer" : undefined}
             aria-label={item.label}
             title={item.label}
-            className="pressable group relative flex h-9 w-9 items-center justify-center rounded-xl text-[#C4C4C4] transition-colors duration-150 hover:bg-[#DAFF01] hover:text-[#0C0C0C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DAFF01] xl:h-10 xl:w-10"
+            className="pressable group relative flex h-9 w-9 items-center justify-center rounded-xl text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--accent-fill)] hover:text-[var(--accent-on-fill)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)] xl:h-10 xl:w-10"
           >
             {item.icon}
           </a>

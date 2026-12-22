@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingContactRail from "@/components/layout/FloatingContactRail";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { BRAND, SEO_KEYWORDS, SITE_URL } from "@/data/site";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -115,19 +116,30 @@ export default async function RootLayout({
 }>) {
   // Reading x-nonce forces dynamic SSR so Next.js automatically applies the per-request CSP nonce to hydration scripts
   const headersList = await headers();
-  void headersList.get("x-nonce");
+  const nonce = headersList.get("x-nonce") ?? undefined;
+
+  const themeInitScript = `try{var t=localStorage.getItem("kibozera-theme");var v=t==="light"?"light":"dark";document.documentElement.dataset.theme=v;document.documentElement.style.colorScheme=v;}catch(e){document.documentElement.dataset.theme="dark";}`;
 
   return (
     <html
       lang="en"
+      data-theme="dark"
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${inter.variable} ${ibmPlexMono.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col bg-[#0C0C0C] text-white antialiased selection:bg-[#DAFF01] selection:text-[#0C0C0C]">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <FloatingContactRail />
-        <Footer />
+      <body className="flex min-h-full flex-col bg-[var(--surface-canvas)] text-[var(--text-primary)] antialiased selection:bg-[#DAFF01] selection:text-[#0C0C0C]">
+        <script
+          nonce={nonce}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+        />
+        <ThemeProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <FloatingContactRail />
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
