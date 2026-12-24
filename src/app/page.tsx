@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import Hero from "@/components/sections/Hero";
 import Services from "@/components/sections/Services";
 import Products from "@/components/sections/Products";
+import Proof from "@/components/sections/Proof";
 import Process from "@/components/sections/Process";
 import FAQ from "@/components/sections/FAQ";
 import Careers from "@/components/sections/Careers";
@@ -184,6 +185,7 @@ export default async function HomePage({
       <Hero />
       <Services />
       <Products />
+      <Proof />
       <Process />
       <Careers />
       <FAQ />

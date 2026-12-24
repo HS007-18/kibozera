@@ -492,7 +492,7 @@ export const FAQ_ITEMS: readonly FAQItem[] = [
   {
     question: "Can organizations customize Kibozera's ready-to-deploy products?",
     answer:
-      "Yes. All six platforms — including the Automated Question Paper Generator (used in production at Kangeyam Institute of Technology since the 2025–2026 academic year), HR Management System, Hospital Management System, College Outpass System, College Directory, and Enterprise & Campus ERP System — are customizable to match your workflows, branding, role permissions, and approval rules. Contact us to schedule a live walkthrough.",
+      "Yes. All six platforms — including the Automated Question Paper Generator (used in production at Kangeyam Institute of Technology since the 2025–2026 academic year), HR Management System, Hospital Management System, College Outpass System, College Directory, and Enterprise & Campus ERP System — are customizable to match your workflows, branding, role permissions, and approval rules. Contact us for more details.",
   },
   {
     question: "How do I start a project with Kibozera?",
