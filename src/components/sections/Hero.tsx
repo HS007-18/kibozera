@@ -26,13 +26,9 @@ export default function Hero() {
               <span className="text-gradient">more productive.</span>
             </h1>
 
-            <p className="hero-enter hero-enter-2 mt-5 text-[13px] leading-[1.55] text-mist sm:text-base">
-              <span className="block whitespace-nowrap">
-                AI and automation that remove busywork.
-              </span>
-              <span className="block whitespace-nowrap">
-                Software that keeps your team moving.
-              </span>
+            <p className="hero-enter hero-enter-2 mt-5 max-w-xl text-[15px] leading-[1.6] text-mist sm:text-base">
+              Custom software, AI and automation for colleges, hospitals
+              and growing teams — built in Tiruppur, used in production.
             </p>
 
             {/* Primary & Secondary CTAs */}
@@ -65,6 +61,11 @@ export default function Hero() {
                 View Products
               </Link>
             </div>
+
+            <p className="hero-enter hero-enter-3 mt-5 text-xs leading-[1.6] text-[var(--text-muted)] sm:text-[13px]">
+              Registered MSME · Tiruppur, Tamil Nadu · Replies within one
+              business day
+            </p>
           </div>
 
           {/* Right Column: Borderless Floating Hero Animation (no outer card) */}

@@ -8,6 +8,7 @@ import {
   LinkedInIcon,
   MailIcon,
   PhoneIcon,
+  WhatsAppIcon,
 } from "@/components/ui/ContactIcons";
 
 export default function FloatingContactRail() {
@@ -67,6 +68,12 @@ export default function FloatingContactRail() {
   }
 
   const items = [
+    {
+      label: "Chat on WhatsApp",
+      href: BRAND.whatsappHref,
+      external: true,
+      icon: <WhatsAppIcon className="h-4 w-4" />,
+    },
     {
       label: "Instagram",
       href: BRAND.instagram,

@@ -19,6 +19,8 @@ export const BRAND = {
   phoneDisplay: "+91 73395 68730",
   phoneHref: "tel:+917339568730",
   phoneSchema: "+91-73395-68730",
+  whatsappHref:
+    "https://wa.me/917339568730?text=Hi%20Kibozera%2C%20I%27d%20like%20to%20discuss%20a%20project.",
   logoPath: "/kz.png",
   logoUrl: `${SITE_URL}/kz.png`,
   instagram: "https://www.instagram.com/kibo_zera",

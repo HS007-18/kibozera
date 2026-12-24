@@ -6,6 +6,7 @@ import {
   LocationIcon,
   MailIcon,
   PhoneIcon,
+  WhatsAppIcon,
 } from "@/components/ui/ContactIcons";
 import Reveal from "@/components/ui/Reveal";
 
@@ -103,6 +104,17 @@ export default function ContactSection({
             <Reveal delayMs={240} className="mt-8 border-t border-[var(--border-divider)] pt-6">
               <p className="font-mono-index text-[var(--text-muted)]">Connect</p>
               <div className="mt-3 flex flex-wrap items-center gap-3">
+                <a
+                  href={BRAND.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with Kibozera on WhatsApp"
+                  className="pressable inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[var(--border-medium)] bg-[var(--surface-card)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-ring)] hover:text-[var(--accent-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-ink)]"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  <span>WhatsApp</span>
+                </a>
+
                 <a
                   href={BRAND.instagram}
                   target="_blank"
