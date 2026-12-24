@@ -85,7 +85,6 @@ const nextConfig: NextConfig = {
       { source: "/industries/:slug*", destination: "/#services", statusCode: 301 },
       { source: "/technologies/:slug*", destination: "/#services", statusCode: 301 },
       { source: "/locations/:slug*", destination: "/#services", statusCode: 301 },
-      { source: "/products", destination: "/#products", statusCode: 301 },
       { source: "/kiboexam", destination: "/#products", statusCode: 301 },
     ];
   },

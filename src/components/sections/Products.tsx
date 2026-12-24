@@ -1,7 +1,6 @@
 "use client";
 
 import { PRODUCTS } from "@/data/site";
-import { selectProjectAndScroll } from "@/lib/projectSelect";
 import ProductPreviewFrame from "@/components/ui/ProductPreviewFrame";
 import Reveal from "@/components/ui/Reveal";
 
@@ -105,14 +104,10 @@ export default function Products() {
 
                     <div className="mt-7">
                       <a
-                        href="#contact"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          selectProjectAndScroll(product.demoProjectType);
-                        }}
+                        href={`/products/${product.id}`}
                         className="pressable group inline-flex items-center gap-2 rounded-full border border-[var(--accent-fill-border)] bg-[var(--accent-fill)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-on-fill)] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] hover:bg-[var(--accent-fill-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text-primary)]"
                       >
-                        <span>Get More Details</span>
+                        <span>View Product</span>
                         <svg
                           viewBox="0 0 16 16"
                           fill="none"
