@@ -184,8 +184,8 @@ export default async function HomePage({
 
       <Hero />
       <Services />
-      <Products />
       <Proof />
+      <Products />
       <Process />
       <Careers />
       <FAQ />
