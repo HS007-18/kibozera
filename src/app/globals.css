@@ -300,7 +300,7 @@ h4,
 /* Scroll reveal: rich, slow bidirectional GPU-accelerated choreography */
 [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 48px, 0) scale(0.96);
+  transform: translate3d(0, 24px, 0) scale(0.98);
   transition: none;
   will-change: opacity, transform;
 }
@@ -335,12 +335,19 @@ h4,
   transform: translate3d(0, -30px, 0);
 }
 
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 [data-reveal="visible"] {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
   transition:
-    opacity 920ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1050ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: auto;
 }

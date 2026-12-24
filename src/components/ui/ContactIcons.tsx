@@ -94,3 +94,19 @@ export function LinkedInIcon({ className = "h-4 w-4" }: IconProps) {
     </svg>
   );
 }
+
+export function WhatsAppIcon({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+      <path
+        d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+      <circle cx="8.6" cy="12" r="1" fill="currentColor" />
+      <circle cx="12" cy="12" r="1" fill="currentColor" />
+      <circle cx="15.4" cy="12" r="1" fill="currentColor" />
+    </svg>
+  );
+}

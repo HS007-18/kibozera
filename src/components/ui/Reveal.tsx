@@ -32,44 +32,27 @@ export default function Reveal({
       return;
     }
 
-    // Enter observer: symmetrical margins clear fixed header (~96px) on scroll-up and bottom edge on scroll-down
-    const enterObserver = new IntersectionObserver(
+    // Reveal once and stay visible. Re-hiding on scroll-away made sections
+    // look blank/broken when visitors scrolled back up.
+    const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             el.setAttribute("data-reveal", "visible");
+            observer.disconnect();
           }
         }
       },
       {
         threshold: 0.06,
-        rootMargin: "-104px 0px -96px 0px",
+        rootMargin: "0px 0px -48px 0px",
       }
     );
 
-    // Exit observer: re-primes directionally only after element is 100% off-screen (zero flicker)
-    const exitObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) {
-            const rect = entry.boundingClientRect;
-            const exitedTop = rect.bottom <= 0;
-            el.setAttribute("data-reveal", exitedTop ? "hidden-above" : "");
-          }
-        }
-      },
-      {
-        threshold: 0,
-        rootMargin: "0px",
-      }
-    );
-
-    enterObserver.observe(el);
-    exitObserver.observe(el);
+    observer.observe(el);
 
     return () => {
-      enterObserver.disconnect();
-      exitObserver.disconnect();
+      observer.disconnect();
     };
   }, []);
 
