@@ -23,11 +23,15 @@ export const BRAND = {
     "https://wa.me/917339568730?text=Hi%20Kibozera%2C%20I%27d%20like%20to%20discuss%20a%20project.",
   logoPath: "/kz.png",
   logoUrl: `${SITE_URL}/kz.png`,
-  instagram: "https://www.instagram.com/kibo_zera",
+  instagram: "https://www.instagram.com/kibozeraofficial/",
+  facebook: "https://www.facebook.com/kibozera/",
+  youtube: "https://www.youtube.com/@kibozeraofficial",
   linkedin: "https://www.linkedin.com/company/kibozera/",
   sameAs: [
     "https://www.linkedin.com/company/kibozera/",
-    "https://www.instagram.com/kibo_zera",
+    "https://www.instagram.com/kibozeraofficial/",
+    "https://www.facebook.com/kibozera/",
+    "https://www.youtube.com/@kibozeraofficial",
     "https://github.com/HS007-18/kibozera",
   ],
 } as const;
