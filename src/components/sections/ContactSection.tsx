@@ -1,8 +1,10 @@
 import { BRAND, type ProjectType } from "@/data/site";
 import ContactForm from "@/components/sections/ContactForm";
 import {
+  FacebookIcon,
   InstagramIcon,
   LinkedInIcon,
+  YouTubeIcon,
   LocationIcon,
   MailIcon,
   PhoneIcon,
@@ -136,6 +138,8 @@ export default function ContactSection({
                   <LinkedInIcon className="h-4 w-4" />
                   <span>LinkedIn</span>
                 </a>
+                <a href={BRAND.facebook} target="_blank" rel="noopener noreferrer" aria-label="Kibozera on Facebook" className="pressable inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[var(--border-medium)] bg-[var(--surface-card)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-ring)] hover:text-[var(--accent-ink)]"><FacebookIcon className="h-4 w-4" /><span>Facebook</span></a>
+                <a href={BRAND.youtube} target="_blank" rel="noopener noreferrer" aria-label="Kibozera on YouTube" className="pressable inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[var(--border-medium)] bg-[var(--surface-card)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-ring)] hover:text-[var(--accent-ink)]"><YouTubeIcon className="h-4 w-4" /><span>YouTube</span></a>
               </div>
             </Reveal>
           </div>

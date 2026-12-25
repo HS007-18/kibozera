@@ -110,3 +110,10 @@ export function WhatsAppIcon({ className = "h-4 w-4" }: IconProps) {
     </svg>
   );
 }
+
+export function FacebookIcon({ className = "h-4 w-4" }: IconProps) {
+  return (<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2H7v3.5h2.5V21H13v-6.5h2.5l.5-3.5h-3V9a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round"/></svg>);
+}
+export function YouTubeIcon({ className = "h-4 w-4" }: IconProps) {
+  return (<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}><rect x="2.5" y="6" width="19" height="12" rx="4" stroke="currentColor" strokeWidth="1.75"/><path d="m10.5 9.5 5 2.5-5 2.5v-5Z" fill="currentColor"/></svg>);
+}
