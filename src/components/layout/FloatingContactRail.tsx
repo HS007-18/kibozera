@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { BRAND } from "@/data/site";
 import {
+  FacebookIcon,
   InstagramIcon,
+  YouTubeIcon,
   LinkedInIcon,
   MailIcon,
   PhoneIcon,
@@ -79,6 +81,18 @@ export default function FloatingContactRail() {
       href: BRAND.instagram,
       external: true,
       icon: <InstagramIcon className="h-4 w-4" />,
+    },
+    {
+      label: "Facebook",
+      href: BRAND.facebook,
+      external: true,
+      icon: <FacebookIcon className="h-4 w-4" />,
+    },
+    {
+      label: "YouTube",
+      href: BRAND.youtube,
+      external: true,
+      icon: <YouTubeIcon className="h-4 w-4" />,
     },
     {
       label: "LinkedIn",
